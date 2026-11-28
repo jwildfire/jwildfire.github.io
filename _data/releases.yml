@@ -18,6 +18,18 @@
 # safety.viz ------------------------------------------------------------------
 
 - package: safety.viz
+  version: v1.13.0
+  date: 2026-11-28
+  blurb: "The demo app names the study in use, lists the studies you have, and builds simulated ones with study.builder"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/safety.viz/releases/tag/v1.13.0
+    - label: Demo
+      url: https://jwildfire.github.io/safety.viz/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/obot.roadmap/reports/sv-v1.13.0-demo/
+
+- package: safety.viz
   version: v1.12.0
   date: 2026-11-11
   blurb: "A release about time"
