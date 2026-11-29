@@ -29,14 +29,14 @@ The trial is drawn as a small city. The sites sit around the edge, and the spons
 
 ## Why?
 
-My big question from the keynote "What can we do with these tools right now?" is still bouncing around in my head, and I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) lately (TODO footnote: I also continue to be blown away by Opus 5.5, and wanted a good expriement to run with Fable 5.2). This [post](https://www.dwarkesh.com/p/rsi) and the associated video (TODO add link) from Dwarkesh anticipates increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So, I started wondering, How much of this can we build that for trials right now? Three days of prompts over between Thanksgiving dinner prep and cleanup (footnote: and 2 free Claude Fable resets. Faable 5.2 is indeed very impressive. It wrote all the code for this with fairly minimal oversight. I just prompted and steerd) later, I'm pretty convinced we can. 
+My big question from the keynote "What can we do with these tools right now?" is still bouncing around in my head, and I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) lately.[^models] This [post](https://www.dwarkesh.com/p/rsi) and the [associated video](https://youtu.be/1NHPDzpfR6Y) from Dwarkesh anticipate increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So I started wondering: how much of this can we build for trials right now? Three days of prompts between Thanksgiving dinner prep and cleanup[^fable] later, I'm pretty convinced we can.
 
 Putting the AI use cases aside, a simulated trial is useful now for a few very concrete reasons.
 
-- **Compliance.** {TODO paraphrase from builder posts on data sim - tease full post}
-- **Testing** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
-- **Demos** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
-- **Planning** Wiring the blocks together shows exactly which ones are missing and what we should build next.
+- **Compliance.** You can't build in the open on real patient data, so most of us share one frozen example study. Here every row is synthetic, so the whole trial can be shared, demoed and tested against in public. The next post is about how that data gets made.
+- **Testing.** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
+- **Demos.** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
+- **Planning.** Wiring the blocks together shows exactly which ones are missing and what we should build next.
 
 ## How it works: an open source pipeline
 
@@ -51,7 +51,7 @@ Sim Study is a simulation, not a mock-up. Every count on screen is a row of a si
 
 <p class="rm-key">Filled is wired in today. Dashed is not yet. Hover or tap a name for what it does.</p>
 
- Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest. There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
+Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest. There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
 
 ## Coming up
 
@@ -64,6 +64,10 @@ This is the first post in a short series. A lot of the puzzle pieces are from pu
 
 If you maintain an open-source clinical trial tool and want it in the city, tell me. The code is at [github.com/jwildfire/sim.study](https://github.com/jwildfire/sim.study).
 
-[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and this draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy has not yet edited it. [Update this note before publishing to say what Jeremy changed.]
+[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and this draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. [Update this note before publishing if more changes.]
 
 [^orange]: The stickers of Orange the cat are from my [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/). [JEREMY: keep, cut or reword.]
+
+[^models]: I also continue to be blown away by Opus 5.5, and wanted a good experiment to run with Fable 5.2.
+
+[^fable]: And two free Claude Fable resets. Fable 5.2 is indeed very impressive. It wrote all the code for this with fairly minimal oversight. I just prompted and steered.
