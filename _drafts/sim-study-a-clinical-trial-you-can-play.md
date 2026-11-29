@@ -53,37 +53,30 @@ Each building on the campus is a department, and each has a tab on the right.
 
 Click a building or its tab. Click a site to see how it is doing.
 
-## Every block is real
+## The roadmap
 
-This is the part I care about. Sim Study is a toy, but it is not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job.
+This is the part I care about. Sim Study is a toy, but it is not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. So the list of blocks is also the roadmap: a tick for what is wired in today, a cross for what a real study needs and Sim Study does not have yet.
 
-| Block | Its job here |
-|---|---|
-| **[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim)** | Simulates the study: every raw row, month by month [JEREMY: your wording on the modified copy goes here] |
-| **[study.builder](https://jwildfire.github.io/study.builder/)** | Builds the study in layers, from raw data to analysis results, and hands it to the page |
-| **[`{workr}`](https://github.com/Gilead-Public/workr)** | Runs each workflow that turns one layer into the next |
-| **[`{gsm}`](https://github.com/Gilead-Public/gsm.core)** | Works out the site risk metrics and flags |
-| **[gsm.viz](https://github.com/Gilead-Public/gsm.viz)** | Draws the site risk charts |
-| **[safety.viz](https://jwildfire.github.io/safety.viz/)** | Draws the safety charts; open one from the Safety tab |
-| **[CDISC USDM](https://www.cdisc.org/usdm)** | The protocol's schedule of visits, as data |
-| **[webR](https://docs.r-wasm.org/webr/latest/)** | Lets all that R run in a browser |
+| | Block | Its job here |
+|---|---|---|
+| ✓ | **[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim)** | Simulates the study: every raw row, month by month [JEREMY: your wording on the modified copy goes here] |
+| ✓ | **[study.builder](https://jwildfire.github.io/study.builder/)** | Builds the study in layers, from raw data to analysis results, and hands it to the page |
+| ✓ | **[`{workr}`](https://github.com/Gilead-Public/workr)** | Runs each workflow that turns one layer into the next |
+| ✓ | **[`{gsm}`](https://github.com/Gilead-Public/gsm.core)** | Works out the site risk metrics and flags |
+| ✓ | **[gsm.viz](https://github.com/Gilead-Public/gsm.viz)** | Draws the site risk charts |
+| ✓ | **[safety.viz](https://jwildfire.github.io/safety.viz/)** | Draws the safety charts; open one from the Safety tab |
+| ✓ | **[CDISC USDM](https://www.cdisc.org/usdm)** | The protocol's schedule of visits, as data |
+| ✓ | **[webR](https://docs.r-wasm.org/webr/latest/)** | Lets all that R run in a browser |
+| ✗ | **Queries and data entry** | Data cleaning is an empty building. `{gsm.datasim}` can make the records; none of the ready-made studies has them yet |
+| ✗ | **[study.viz](https://jwildfire.github.io/study.viz/)** | One home for every chart on one study, in place of the pop-up charts |
+| ✗ | **SDTM and define.xml** | The tabulation datasets a submission needs |
+| ✗ | **Submission-grade ADaM** | Today's analysis tables are a light form: enough for a chart, not for a submission. [pharmaverse](https://pharmaverse.org) is the obvious source |
+| ✗ | **Tables, listings and figures** | The outputs a statistician signs. pharmaverse again |
+| ✗ | **[open.csr](https://github.com/jwildfire/open.csr)** | The clinical study report at the end |
 
-Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest.
+Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest. There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
 
-There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
-
-## What is missing, on purpose
-
-The Regulatory tab is my favourite, because it is honest. It lists what a real submission needs and marks the gaps with a red cross:
-
-- No SDTM datasets.
-- No tables, listings and figures.
-- No clinical study report.
-- The ADaM tables are a light form: enough for a chart, not for a submission.
-
-And Data cleaning is an empty building. The simulator can make queries and data-entry records; none of the ready-made studies has them yet.
-
-Those crosses are the roadmap. Each one is a block that already exists somewhere in open source and is not plugged in yet. [JEREMY: name them (pharmaverse, open.csr, study.viz as one home for the charts) or keep it general.]
+The crosses are not hidden. The Regulatory tab is my favorite, because it is honest: it lists what a real submission needs and shows the same gaps. Each one is a block that already exists somewhere in open source and is not plugged in yet.
 
 Two more things to be straight about:
 
