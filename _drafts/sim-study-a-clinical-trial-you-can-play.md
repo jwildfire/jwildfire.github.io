@@ -17,7 +17,7 @@ Written for Sim Study v0.3.2 and study.builder v0.6.1.
 Gaps only Jeremy can fill are marked [JEREMY: ...].
 -->
 
-I've spent a decade building open-source tools for clinical trials, and I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So I built a simulator that puts them all in one place, on a clock.[^ai]
+There has been amazing progress in open source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So Claude and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
 
 > **Sim Study is a clinical trial you can play, pause and speed up.**
 
@@ -25,33 +25,22 @@ I've spent a decade building open-source tools for clinical trials, and I still 
 
 **[▶ Try it here](https://jwildfire.github.io/sim.study/)**. Nothing to install. Press Play.
 
-The trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time:
-
-- Sites open, and participants enroll.
-- Vans carry each day's data to the hub.
-- Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out.
-- Adverse events arrive, blinded.
-- The database locks, the treatment codes are released, and the results come out by arm.
-
-The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
-
-Each building on the campus is a department with its own tab: HQ, Data hub, Data cleaning, Monitoring, Safety, Statistics and Regulatory. Click a building to open it, or a site to see how it is doing. The later posts in this series take them one at a time.
+The trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time. Sites open, and participants enroll. Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out. The database locks, the treatment codes are released, and the results come out by arm. The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
 
 ## Why?
 
-I recently went through Dwarkesh Patel's essay on recursive self-improvement, [The avalanche that hit math is coming for AI development](https://www.dwarkesh.com/p/rsi). One of the pathways to rapid improvement he describes is simulation: AIs learning their way around huge numbers of virtual worlds, each far more difficult and realistic than any video game. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. And I thought: I can build that for trials. [JEREMY: your telling of this, and whether it was the essay or the follow-up video, "Responding to objections to recursive self-improvement". The passage is in the essay's section on hard-to-verify domains.]
+My big question from the keynote "What can we do with these tools right now?" is still bouncing around in my head, and I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) lately (TODO footnote: I also continue to be blown away by Opus 5.5, and wanted a good expriement to run with Fable 5.2). This [post](https://www.dwarkesh.com/p/rsi) and the associated video (TODO add link) from Dwarkesh anticipates increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So, I started wondering, How much of this can we build that for trials right now? Three days of prompts over between Thanksgiving dinner prep and cleanup (footnote: and 2 free Claude Fable resets. Faable 5.2 is indeed very impressive. It wrote all the code for this with fairly minimal oversight. I just prompted and steerd) later, I'm pretty convinced we can. 
 
-A simulated trial is useful well before any of that:
+Putting the AI use cases aside, a simulated trial is useful now for a few very concrete reasons.
 
-- **To explain.** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
-- **To test.** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
-- **To find the gaps.** Wiring the blocks together shows exactly which ones are missing.
-
-It also answers the question I keep asking in this blog: what can we do with these tools right now? The first version of Sim Study went up on 26 November. Two days and four releases later it had seven departments, ten studies and a cat giving the tour. I did not type the code; I said what I wanted and my agents built it.
+- **Compliance.** {TODO paraphrase from builder posts on data sim - tease full post}
+- **Testing** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
+- **Demos** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
+- **Planning** Wiring the blocks together shows exactly which ones are missing and what we should build next.
 
 ## How it works: an open source pipeline
 
-This is the part I care about. Sim Study is a simulation, not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. Here is the pipeline, in the order a study runs, from protocol to report: what is wired in today, and what a real study needs that Sim Study does not have yet.
+Sim Study is a simulation, not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. Here is the pipeline, in the order a study runs, from protocol to report: what is wired in today, and what a real study needs that Sim Study does not have yet.
 
 <div class="roadmap">
 <div class="rm-stage"><div class="rm-num">1</div><h4>Protocol</h4><p class="rm-job">Say what the study is</p><div class="rm-grp"><a class="rm-blk rm-ok" href="https://www.cdisc.org/usdm"><span class="rm-mk">✓</span>CDISC USDM<span class="rm-tip">The protocol&#x27;s schedule of visits, as data.</span></a><a class="rm-blk rm-ok" href="https://jwildfire.github.io/study.builder/"><span class="rm-mk">✓</span>study.builder<span class="rm-tip">Reads the schedule and plans the study on it.</span></a></div><div class="rm-grp rm-gap"><span class="rm-blk rm-no" tabindex="0"><span class="rm-mk">✗</span>ICH M11<span class="rm-tip">The rest of the protocol. Only the schedule is read today.</span></span></div></div>
@@ -62,20 +51,11 @@ This is the part I care about. Sim Study is a simulation, not a mock-up. Every c
 
 <p class="rm-key">Filled is wired in today. Dashed is not yet. Hover or tap a name for what it does.</p>
 
-[JEREMY: your wording on the modified copy of gsm.datasim goes here, as a sentence under the cards.]
-
-Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest. There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
-
-The dashed ones are not hidden. The Regulatory tab is my favorite, because it is honest: it lists what a real submission needs and shows the same gaps. Each one is a block that already exists somewhere in open source and is not plugged in yet.
-
-Two more things to be straight about:
-
-- **Every row is synthetic.** A red roof says nothing about any real site.
-- **Nothing here is qualified.** It is a prototype for showing how the pieces connect.
+ Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest. There are ten studies to pick from, five of them built on the schedules of example protocols. Press **Study** at the top to switch.
 
 ## Coming up
 
-This is the first post in a short series. Each of the next ones takes one block that exists today and shows what it does on its own:
+This is the first post in a short series. A lot of the puzzle pieces are from public work my teams have done over the years, but I'm excited to extend the framework to use {pharmaverse} and other tools. Each of the next ones takes one block that exists today and shows what it does on its own:
 
 1. **Sim Study** (this post).
 2. **The data**: why it is so hard to get decent fake clinical trial data, and how `{gsm.datasim}` and study.builder make a whole study in your browser.
