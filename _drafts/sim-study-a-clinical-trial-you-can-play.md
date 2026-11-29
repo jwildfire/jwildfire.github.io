@@ -25,11 +25,11 @@ There has been amazing progress in open source tools for clinical trials in the 
 
 **[▶ Try it here](https://jwildfire.github.io/sim.study/)**. Nothing to install. Press Play.
 
-The trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time. Sites open, and participants enroll. Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out. The database locks, the treatment codes are released, and the results come out by arm. The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
+Inspired by one of my favorite games (todo: link original simcity), the trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time. Sites open, and participants enroll. Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out. The database locks, the treatment codes are released, and the results come out by arm. The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
 
 ## Why?
 
-My big question from the keynote "What can we do with these tools right now?" is still bouncing around in my head, and I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) lately.[^models] This [post](https://www.dwarkesh.com/p/rsi) and the [associated video](https://youtu.be/1NHPDzpfR6Y) from Dwarkesh anticipate increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So I started wondering: how much of this can we build for trials right now? Three days of prompts between Thanksgiving dinner prep and cleanup[^fable] later, I'm pretty convinced we can.
+Over the last month, I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) and, like always, asking myself "What can we do with these tools right now?" (todo link to keynote). This [post](https://www.dwarkesh.com/p/rsi) and the [associated video](https://youtu.be/1NHPDzpfR6Y) from Dwarkesh (footnote: the whole thing is worth a read or watch. Dwarkish is highly bullish on RSI leading to extremely powerful AI models soon. I don't know what will happen, but I will say that the concept of a "software only singularity" doesn't feel like science fiction anymore.) anticipates increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So I started wondering if I could build a clinical trial simulator with Obot.[^models] After three days of prompts between Thanksgiving dinner prep and cleanup[^fable] later, I'm pretty convinced we can.
 
 Putting the AI use cases aside, a simulated trial is useful now for a few very concrete reasons.
 
@@ -55,19 +55,10 @@ Sim Study itself is the small part: a clock, a city and seven tabs. It places ea
 
 ## Coming up
 
-This is the first post in a short series. A lot of the puzzle pieces are from public work my teams have done over the years, but I'm excited to extend the framework to use {pharmaverse} and other tools. Each of the next ones takes one block that exists today and shows what it does on its own:
+This is the first post in a short series, and *might* serve as the start of a larger project. So far, sim study is a pretty simple framework that pulls together tools from the keynote and public work my teams have done over the years. For the next post, I'll write about the data simulation framework built using `gsm.datasim` and `workr` (TODO: links). I'm excited to extend the framework to use other tools. I'll likely start with adding ADAM and SDTM pipelines from {pharmaverse} and then who knows! I've got a bunch of ideas and would love to hear yours if you get a chance to play with the tool (TODO link to demo).   
 
-1. **Sim Study** (this post).
-2. **The data**: why it is so hard to get decent fake clinical trial data, and how `{gsm.datasim}` and study.builder make a whole study in your browser.
-3. **Monitoring**: `{gsm}` running a risk review on every site, every month, with no server.
-4. **Safety**: safety.viz on a study that is still enrolling.
+[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and this draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. [TODO: Update this note before publishing if more changes.]
 
-If you maintain an open-source clinical trial tool and want it in the city, tell me. The code is at [github.com/jwildfire/sim.study](https://github.com/jwildfire/sim.study).
+[^orange]: The stickers of Orange the cat are from my [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/). 
 
-[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and this draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. [Update this note before publishing if more changes.]
-
-[^orange]: The stickers of Orange the cat are from my [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/). [JEREMY: keep, cut or reword.]
-
-[^models]: I also continue to be blown away by Opus 5.5, and wanted a good experiment to run with Fable 5.2.
-
-[^fable]: And two free Claude Fable resets. Fable 5.2 is indeed very impressive. It wrote all the code for this with fairly minimal oversight. I just prompted and steered.
+[^models]: I also continue to be blown away by Opus 5.5, and wanted a good experiment to run with Fable 5.2. I built sim study in 2 days, and Fable 5.2 is indeed very impressive, but not cheap. It wrote all the code for sim study with fairly minimal oversight. I just prompted, steered and reviewed outputs. It did use *a bunch* of tokens, (TODO: can you estimate tokens spent from Tuesday to Sunday?) so I used 2 of the free Fable 5.2 resets  that I had to get everything done.
