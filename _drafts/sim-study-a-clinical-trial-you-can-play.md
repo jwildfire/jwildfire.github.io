@@ -37,21 +37,7 @@ The trial is drawn as a small city. The sites sit around the edge, and the spons
 
 The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
 
-## Seven departments
-
-Each building on the campus is a department, and each has a tab on the right.
-
-| Department | What it shows |
-|---|---|
-| **HQ** | The study at a glance: screened, enrolled, visits and adverse events so far, week by week |
-| **Data hub** | Each day's raw data cut, table by table |
-| **Data cleaning** | Queries and data entry. An empty building for now; see below |
-| **Monitoring** | Enrollment against plan, and each month's risk review of every site |
-| **Safety** | Adverse events as they arrive, pooled and blinded until lock |
-| **Statistics** | After lock: adverse events and efficacy, by arm |
-| **Regulatory** | What a submission needs, with a tick for what is built and a cross for what is not |
-
-Click a building or its tab. Click a site to see how it is doing.
+Each building on the campus is a department with its own tab: HQ, Data hub, Data cleaning, Monitoring, Safety, Statistics and Regulatory. Click a building to open it, or a site to see how it is doing. The later posts in this series take them one at a time.
 
 ## The roadmap
 
