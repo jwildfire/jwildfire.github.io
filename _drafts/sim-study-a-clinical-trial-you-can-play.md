@@ -57,16 +57,16 @@ Click a building or its tab. Click a site to see how it is doing.
 
 This is the part I care about. Sim Study is a toy, but it is not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job.
 
-| Block | Its job here | Whose |
-|---|---|---|
-| **[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim)** | Simulates the study: every raw row, month by month [JEREMY: your wording on the modified copy goes here] | Gilead Sciences |
-| **[study.builder](https://jwildfire.github.io/study.builder/)** | Builds the study in layers, from raw data to analysis results, and hands it to the page | Mine |
-| **[`{workr}`](https://github.com/Gilead-Public/workr)** | Runs each workflow that turns one layer into the next | Gilead Sciences |
-| **[`{gsm}`](https://github.com/Gilead-Public/gsm.core)** | Works out the site risk metrics and flags | Gilead Sciences |
-| **[gsm.viz](https://github.com/Gilead-Public/gsm.viz)** | Draws the site risk charts | Gilead Sciences |
-| **[safety.viz](https://jwildfire.github.io/safety.viz/)** | Draws the safety charts; open one from the Safety tab | Mine, from the [safetyGraphics](https://github.com/SafetyGraphics/safetyGraphics) renderers |
-| **[CDISC USDM](https://www.cdisc.org/usdm)** | The protocol's schedule of visits, as data | CDISC |
-| **[webR](https://docs.r-wasm.org/webr/latest/)** | Lets all that R run in a browser | The R and webR projects |
+| Block | Its job here |
+|---|---|
+| **[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim)** | Simulates the study: every raw row, month by month [JEREMY: your wording on the modified copy goes here] |
+| **[study.builder](https://jwildfire.github.io/study.builder/)** | Builds the study in layers, from raw data to analysis results, and hands it to the page |
+| **[`{workr}`](https://github.com/Gilead-Public/workr)** | Runs each workflow that turns one layer into the next |
+| **[`{gsm}`](https://github.com/Gilead-Public/gsm.core)** | Works out the site risk metrics and flags |
+| **[gsm.viz](https://github.com/Gilead-Public/gsm.viz)** | Draws the site risk charts |
+| **[safety.viz](https://jwildfire.github.io/safety.viz/)** | Draws the safety charts; open one from the Safety tab |
+| **[CDISC USDM](https://www.cdisc.org/usdm)** | The protocol's schedule of visits, as data |
+| **[webR](https://docs.r-wasm.org/webr/latest/)** | Lets all that R run in a browser |
 
 Sim Study itself is the small part: a clock, a city and seven tabs. It places each row of the study on its own date and lets the blocks do the rest.
 
