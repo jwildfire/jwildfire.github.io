@@ -5,17 +5,8 @@ excerpt: "Sim Study puts a clock on a simulated clinical trial. Press Play and w
 tags: ClinicalTrials OpenSource RBQM SafetyGraphics StudyBuilder SimStudy AI
 series: "Sim Study, block by block"
 series_part: 1
-date: "2026-11-29"  # set to the real publish date, and match the _posts/ filename, when publishing
+date: "2026-11-29"
 ---
-
-<!--
-DRAFT for Jeremy's edit, 29 November 2026. Written from the agreed outline
-(_drafts/sim-study-intro-outline.md) and his four answers that morning: a new series; the origin
-story kept short; the gsm.datasim wording left for him; this draft written by the chief agent.
-It borrows from builder.hq's earlier draft of the same post.
-Written for Sim Study v0.3.2 and study.builder v0.6.1.
-Gaps only Jeremy can fill are marked [JEREMY: ...].
--->
 
 There has been amazing progress in open source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So Claude and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
 
@@ -35,7 +26,7 @@ I imagine Sim Study being a modern open-source platform where agents and humans 
 
 Putting the AI use cases aside, a simulated trial is useful now for a few very concrete reasons.
 
-- **Compliance.** You can't build in the open on real patient data, so most of us share one frozen example study. Here every row is synthetic, so the whole trial can be shared, demoed and tested against in public. The next post is about how that data gets made.
+- **Compliance.** You can't build in the open on real patient data. Here every row is synthetic, so the whole trial can be shared, demoed and tested against in public.
 - **Testing.** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
 - **Demos.** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
 - **Planning.** Wiring the blocks together shows exactly which ones are missing and what we should build next.
@@ -59,7 +50,7 @@ Sim Study itself is the small part: a clock, a city and seven tabs. It places ea
 
 This is the first post in a short series, and *might* serve as the start of a larger project. So far, Sim Study is a pretty simple framework that pulls together tools from the keynote and public work my teams have done over the years. For the next post, I'll write about the data simulation framework built using [`gsm.datasim`](https://github.com/Gilead-Public/gsm.datasim) and [`workr`](https://github.com/Gilead-Public/workr). I'm excited to extend the framework to use other tools. I'll likely start with adding ADaM and SDTM pipelines from [{pharmaverse}](https://pharmaverse.org) and then who knows! I've got a bunch of ideas and would love to hear yours if you get a chance to [play with the tool](https://jwildfire.github.io/sim.study/).
 
-[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and this draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. Jeremy then rewrote the Why and Coming up sections again, and Claude filled in the links and the token count he asked for. He then added a paragraph to the Why section, and a second Claude Code session (also Fable 5.2) turned the two footnotes and the link he marked there into real ones, fixed one broken link and a few typos, and checked the post's links and numbers against the live app.
+[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and the first draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. Jeremy then rewrote the Why and Coming up sections again, and Claude filled in the links and the token count he asked for. He then added a paragraph to the Why section, and a second Claude Code session (also Fable 5.2) turned the two footnotes and the link he marked there into real ones, fixed one broken link and a few typos, checked the post's links and numbers against the live app, and at his pick trimmed one bullet and made the two counts of days agree.
 
 [^orange]: The stickers of Orange the cat are from my [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/).
 
@@ -69,4 +60,4 @@ This is the first post in a short series, and *might* serve as the start of a la
 
 [^dwarkesh]: The whole thing is worth a read or watch. Dwarkesh is highly bullish on RSI leading to extremely powerful AI models soon. I don't know what will happen, but I will say that the concept of a "software only singularity" doesn't feel like science fiction anymore.
 
-[^models]: I also continue to be blown away by Opus 5.5, and wanted a good experiment to run with Fable 5.2. I built Sim Study in 2 days, and Fable 5.2 is indeed very impressive, but not cheap. It wrote all the code for Sim Study with fairly minimal oversight. I just prompted, steered and reviewed outputs. It did use *a bunch* of tokens: about 3 billion from Tuesday to Sunday across all my agents, Sim Study and everything else they were doing. Nearly all of that is cached context being re-read on every step; about 10 million tokens were newly written. So I used 2 of the free Fable 5.2 resets that I had to get everything done.
+[^models]: I also continue to be blown away by Opus 5.5, and wanted a good experiment to run with Fable 5.2. I built Sim Study in three days, and Fable 5.2 is indeed very impressive, but not cheap. It wrote all the code for Sim Study with fairly minimal oversight. I just prompted, steered and reviewed outputs. It did use *a bunch* of tokens: about 3 billion from Tuesday to Sunday across all my agents, Sim Study and everything else they were doing. Nearly all of that is cached context being re-read on every step; about 10 million tokens were newly written. So I used 2 of the free Fable 5.2 resets that I had to get everything done.
