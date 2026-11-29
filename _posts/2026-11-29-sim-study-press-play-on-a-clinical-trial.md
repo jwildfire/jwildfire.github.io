@@ -6,9 +6,10 @@ tags: ClinicalTrials OpenSource RBQM SafetyGraphics StudyBuilder SimStudy AI
 series: "Sim Study, block by block"
 series_part: 1
 date: "2026-11-29"
+image: /assets/img/sim-study-share.png
 ---
 
-There has been amazing progress in open source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So OrangeBot[^orange] and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
+There has been amazing progress in open-source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So OrangeBot[^orange] and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
 
 > **Sim Study is a clinical trial you can play, pause and speed up.**
 
@@ -20,18 +21,18 @@ Inspired by one of my favorite [games](https://en.wikipedia.org/wiki/SimCity_(19
 
 ## Why?
 
-Over the last month, I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) and, like always, asking myself ["What can we do with these tools right now?"](https://jwildfire.github.io/keynote/) This [post](https://www.dwarkesh.com/p/rsi) and the [associated video](https://youtu.be/1NHPDzpfR6Y) from Dwarkesh[^dwarkesh] anticipate increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So I started wondering if I could build a clinical trial simulator with Obot.[^models] After three days of prompts,[^dinner] I'm convinced we can.
+Over the last month, I've been reading a lot about Reinforcement Learning (RL) and Recursive Self Improvement (RSI) and, like always, asking myself ["What can we do with these tools right now?"](https://jwildfire.github.io/keynote/) This [post](https://www.dwarkesh.com/p/rsi) and the [associated video](https://youtu.be/1NHPDzpfR6Y) from Dwarkesh Patel[^dwarkesh] anticipate increasingly sophisticated simulations for many different domains. His example is an AI dropped into "a thriving simulated digital economy full of millions of other AIs" and told to start a company. So I started wondering if OrangeBot and I could build a clinical trial simulator.[^models] After three days of prompts,[^dinner] I'm convinced we can.
 
-I imagine Sim Study being a modern open-source platform where agents and humans work together to run clinical trials. The tools needed to simulate a trial end-to-end mostly exist today (see [How it works](#how-it-works-an-open-source-pipeline) below for details), but current best practices involve massive amounts of siloed data, tools and information that make end-to-end simulation difficult or impossible. If and when agents become capable of autonomous data science tasks for clinical trials, Sim Study (or other tools like it) can provide an RL framework where humans can work with AI to improve how trials are run. Since the building blocks are open source, they quickly become available for real trials as well.[^validation]
+If I squint just a bit, I can envision this project (or one like it) evolving into a modern open-source platform where agents and humans work together to run clinical trials. The tools needed to simulate a trial end-to-end mostly exist today (see [How it works](#how-it-works-an-open-source-pipeline) below for details), but current best practices involve massive amounts of siloed data, tools and information that make end-to-end simulation difficult or impossible. As AI capabilities continue to improve, we will need a platform where humans and AI can practice on simulated trials (the kind of environment RL depends on) and improve how real ones are run. My hope is that building that platform on pre-competitive open-source tools provides a pathway where pipeline improvements can quickly transition from prototypes to production-ready tools.[^validation]
 
 Putting the AI use cases aside, a simulated trial is useful now for a few very concrete reasons.
 
-- **Compliance.** You can't build in the open on real patient data. Here every row is synthetic, so the whole trial can be shared, demoed and tested against in public.
+- **Privacy.** You can't build in the open on real patient data. Here every row is synthetic, so the whole trial can be shared, demoed and tested against in public.
 - **Testing.** A study that grows month by month is the right thing to build tools against. Most of us build against one frozen example study instead. More on that in the next post.
 - **Demos.** It is the quickest way I know to show a new colleague, or a student, what happens on a trial and who does what.
 - **Planning.** Wiring the blocks together shows exactly which ones are missing and what we should build next.
 
-## How it works: an open source pipeline
+## How it works: an open-source pipeline
 
 Sim Study is a simulation, not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. Here is the pipeline, in the order a study runs, from protocol to report: what is wired in today, and what a real study needs that Sim Study does not have yet.
 
@@ -50,9 +51,9 @@ Sim Study itself is the small part: a clock, a city and seven tabs. It places ea
 
 This is the first post in a short series, and *might* serve as the start of a larger project. So far, Sim Study is a pretty simple framework that pulls together tools from the keynote and public work my teams have done over the years. For the next post, I'll write about the data simulation framework built using [`gsm.datasim`](https://github.com/Gilead-Public/gsm.datasim) and [`workr`](https://github.com/Gilead-Public/workr). I'm excited to extend the framework to use other tools. I'll likely start with adding ADaM and SDTM pipelines from [{pharmaverse}](https://pharmaverse.org) and then who knows! I've got a bunch of ideas and would love to hear yours if you get a chance to [play with the tool](https://jwildfire.github.io/sim.study/).
 
-[^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and the first draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. Jeremy then rewrote the Why and Coming up sections again, and Claude filled in the links and the token count he asked for. He then added a paragraph to the Why section, and a second Claude Code session (also Fable 5.2) turned the two footnotes and the link he marked there into real ones, fixed one broken link and a few typos, checked the post's links and numbers against the live app, and at his pick trimmed one bullet and made the two counts of days agree. After publishing, Jeremy reworded the sentence about the three days and its footnote, and Claude counted the prompts and filled in the dates.
+[^ai]: **AI collaboration note** — Jeremy directed this post and wrote the opening, the Why section, the list of uses and Coming up, revising them again after publishing. Claude Code (using Fable 5.2) wrote the outline and the first draft, borrowing from an earlier draft by the Claude Code session that built much of Sim Study, and filled in the links, the pipeline cards and the numbers, including the prompt and token counts. A second Claude Code session checked the links and numbers against the live app, and Jeremy accepted a final copy edit from Claude.
 
-[^orange]: Checkout the [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/) for more on OrangeBot.
+[^orange]: Check out the [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/) for more on OrangeBot.
 
 [^dinner]: I worked in roughly a dozen prompts between Thanksgiving dinner prep and clean-up on November 26 and 28. I promise the phone was fully put away during dinner.
 
