@@ -20,14 +20,20 @@ before that draft is reworked.
 - **Voice:** the developer diary. Informal, concrete, honest about what is missing.
 - **One thing the reader should leave with:** the toy is built from real blocks, and the gaps it shows are the roadmap.
 
-## Decisions for Jeremy before drafting
+## Decisions
 
-1. **Title.** "Sim Study: a clinical trial you can play", or a diary-numbered title?
-2. **Series or diary.** A new series ("Sim Study, block by block"), or more entries in the R/Pharma developer diary?
-3. **The origin story.** Section 6 below: keep it, and which version (the keynote, the working group, a weekend idea)?
-4. **gsm.datasim wording.** Sim Study runs your modified copy. How should the post say so?
-5. **Orange.** One footnote crediting the keynote stickers, or nothing?
-6. **Timing.** Publish post 1 alone, or wait until post 2 is ready?
+Answered by Jeremy, 29 November 2026:
+
+- **Series:** a new series, "Sim Study, block by block".
+- **Origin story:** keep it, short, inside "Why build a toy".
+- **gsm.datasim wording:** his own; the draft leaves a marked gap.
+- **Drafting:** the full draft is `_drafts/sim-study-a-clinical-trial-you-can-play.md` on this branch.
+
+Still open:
+
+- **Orange.** One footnote crediting the keynote stickers, or nothing?
+- **Timing.** Publish post 1 alone, or wait until post 2 is ready?
+- **The gaps.** Name the missing blocks, or keep it general?
 
 ## 1. The hook (2 or 3 sentences, then the GIF)
 
