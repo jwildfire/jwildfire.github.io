@@ -43,3 +43,22 @@ hr {
   font-size: 2.5em;
   opacity: 0.3;
 }
+
+/* Roadmap cards (first used in the Sim Study series): four stages left to right, a pill per
+   project, filled when wired in and dashed when not yet, with what each does on hover or tap. */
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1.2em 0 .4em}
+.roadmap .rm-stage{position:relative;border:1px solid var(--kn-rule);border-radius:8px;padding:12px 12px 10px;background:var(--kn-card)}
+.roadmap .rm-stage:not(:last-child)::after{content:"\2192";position:absolute;right:-11px;top:12px;color:var(--kn-faint);font-size:15px;z-index:1}
+.roadmap .rm-num{font:500 11px var(--kn-mono);color:var(--kn-faint)}
+.roadmap h4{margin:0;font:600 15px var(--kn-sans)}
+.roadmap .rm-job{margin:2px 0 8px;font-size:12.5px;line-height:1.35;color:var(--kn-soft)}
+.roadmap .rm-gap{margin-top:6px;padding-top:6px;border-top:1px dashed var(--kn-rule)}
+.roadmap .rm-blk{position:relative;display:inline-flex;align-items:center;gap:6px;margin:3px 4px 3px 0;padding:3px 10px 3px 8px;border-radius:999px;font:500 13.5px/1.5 var(--kn-mono);text-decoration:none;white-space:nowrap;cursor:help;outline:0}
+.roadmap .rm-ok{background:var(--kn-accent-soft);color:var(--kn-accent-deep);border:1px solid var(--kn-accent-line)}
+.roadmap .rm-no{background:transparent;color:var(--kn-softer);border:1px dashed var(--kn-faint)}
+.roadmap .rm-mk{font-size:11px;opacity:.8}
+.roadmap .rm-tip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:5;width:230px;white-space:normal;background:var(--kn-ink);color:var(--kn-bg);padding:8px 10px;border-radius:6px;font:400 13px/1.4 var(--kn-sans);box-shadow:0 4px 14px var(--kn-shadow)}
+.roadmap .rm-stage:last-child .rm-tip{left:auto;right:0}
+.roadmap .rm-blk:hover .rm-tip,.roadmap .rm-blk:focus .rm-tip{display:block}
+.rm-key{font-size:.85em;color:var(--kn-soft);margin:0 0 1.2em}
+@media (max-width:640px){.roadmap{grid-template-columns:1fr 1fr}.roadmap .rm-stage::after{display:none}.roadmap .rm-blk{font-size:12px}.roadmap .rm-stage:nth-child(even) .rm-tip{left:auto;right:0}}
