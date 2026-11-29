@@ -39,9 +39,9 @@ The whole study takes about half a minute at a week a second. Orange gives the t
 
 Each building on the campus is a department with its own tab: HQ, Data hub, Data cleaning, Monitoring, Safety, Statistics and Regulatory. Click a building to open it, or a site to see how it is doing. The later posts in this series take them one at a time.
 
-## The roadmap
+## Open source pipeline
 
-This is the part I care about. Sim Study is a toy, but it is not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. So the list of blocks is also the roadmap. It runs the way a study does, from protocol to report, with what is wired in today and what a real study needs that Sim Study does not have yet.
+This is the part I care about. Sim Study is a toy, but it is not a mock-up. Every count on screen is a row of a simulated study, and every chart and metric comes from an open-source package doing its actual job. Here is the pipeline, in the order a study runs, from protocol to report: what is wired in today, and what a real study needs that Sim Study does not have yet.
 
 <div class="roadmap">
 <div class="rm-stage"><div class="rm-num">1</div><h4>Protocol</h4><p class="rm-job">Say what the study is</p><div class="rm-grp"><a class="rm-blk rm-ok" href="https://www.cdisc.org/usdm"><span class="rm-mk">✓</span>CDISC USDM<span class="rm-tip">The protocol&#x27;s schedule of visits, as data.</span></a><a class="rm-blk rm-ok" href="https://jwildfire.github.io/study.builder/"><span class="rm-mk">✓</span>study.builder<span class="rm-tip">Reads the schedule and plans the study on it.</span></a></div><div class="rm-grp rm-gap"><span class="rm-blk rm-no" tabindex="0"><span class="rm-mk">✗</span>ICH M11<span class="rm-tip">The rest of the protocol. Only the schedule is read today.</span></span></div></div>
