@@ -8,7 +8,7 @@ series_part: 1
 date: "2026-11-29"
 ---
 
-There has been amazing progress in open source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So Claude and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
+There has been amazing progress in open source tools for clinical trials in the last decade, but I still find it hard to show someone how the pieces fit together. A safety chart is one screen. A site risk report is another. The data behind them comes from somewhere else again. So OrangeBot[^orange] and I are building an end-to-end trial simulator that puts everything in one app.[^ai]
 
 > **Sim Study is a clinical trial you can play, pause and speed up.**
 
@@ -16,7 +16,7 @@ There has been amazing progress in open source tools for clinical trials in the 
 
 **[▶ Try it here](https://jwildfire.github.io/sim.study/)**. Nothing to install. Press Play.
 
-Inspired by one of my favorite games, the original [SimCity](https://en.wikipedia.org/wiki/SimCity_(1989_video_game)), the trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time. Sites open, and participants enroll. Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out. The database locks, the treatment codes are released, and the results come out by arm. The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.[^orange]
+Inspired by one of my favorite [games](https://en.wikipedia.org/wiki/SimCity_(1989_video_game)), the trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time. Sites open, and participants enroll. Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out. The database locks, the treatment codes are released, and the results come out by arm. The whole study takes about half a minute at a week a second. Orange gives the tour in the clip above.
 
 ## Why?
 
@@ -52,7 +52,7 @@ This is the first post in a short series, and *might* serve as the start of a la
 
 [^ai]: **AI collaboration note** — Jeremy asked for an outline of this post, answered four questions about it (a new series, a short origin story, his own wording for one credit), and asked for a draft. He then reshaped it over a morning: the pipeline cards, the order of the sections, the reason for building it. Claude Code (using Fable 5.2) wrote the outline and the first draft, borrowing from an earlier draft by another Claude Code session that built much of Sim Study on Jeremy's direction. Jeremy then edited the draft directly: the opening, the Why section and the list of uses are his wording, and Claude filled in the links, footnotes and one bullet he marked as to-do. Jeremy then rewrote the Why and Coming up sections again, and Claude filled in the links and the token count he asked for. He then added a paragraph to the Why section, and a second Claude Code session (also Fable 5.2) turned the two footnotes and the link he marked there into real ones, fixed one broken link and a few typos, checked the post's links and numbers against the live app, and at his pick trimmed one bullet and made the two counts of days agree.
 
-[^orange]: The stickers of Orange the cat are from my [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/).
+[^orange]: Checkout the [R/Pharma 2026 keynote](https://jwildfire.github.io/keynote/) for more on OrangeBot.
 
 [^dinner]: I didn't talk to Claude once during dinner, I promise.
 
