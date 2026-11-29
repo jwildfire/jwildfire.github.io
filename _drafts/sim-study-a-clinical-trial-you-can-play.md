@@ -1,5 +1,5 @@
 ---
-title: "Sim Study: a clinical trial you can play"
+title: "Press Play on a clinical trial"
 author: "Jeremy Wildfire"
 excerpt: "Sim Study puts a clock on a simulated clinical trial. Press Play and watch sites open, data arrive, risk reviews flag sites and the analysis come out, all built from open-source blocks running in your browser."
 tags: ClinicalTrials OpenSource RBQM SafetyGraphics StudyBuilder SimStudy AI
