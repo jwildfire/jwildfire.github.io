@@ -29,7 +29,7 @@ I've spent a decade building open-source tools for clinical trials, and I still 
 
 The trial is drawn as a small city. The sites sit around the edge, and the sponsor's campus is in the middle. Press Play and the study runs a day at a time:
 
-- Sites open, and participants enrol.
+- Sites open, and participants enroll.
 - Vans carry each day's data to the hub.
 - Once a month, every site gets a risk review. A site's roof turns amber or red when it stands out.
 - Adverse events arrive, blinded.
@@ -46,7 +46,7 @@ Each building on the campus is a department, and each has a tab on the right.
 | **HQ** | The study at a glance: screened, enrolled, visits and adverse events so far, week by week |
 | **Data hub** | Each day's raw data cut, table by table |
 | **Data cleaning** | Queries and data entry. An empty building for now; see below |
-| **Monitoring** | Enrolment against plan, and each month's risk review of every site |
+| **Monitoring** | Enrollment against plan, and each month's risk review of every site |
 | **Safety** | Adverse events as they arrive, pooled and blinded until lock |
 | **Statistics** | After lock: adverse events and efficacy, by arm |
 | **Regulatory** | What a submission needs, with a tick for what is built and a cross for what is not |

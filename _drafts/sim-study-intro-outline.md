@@ -47,7 +47,7 @@ Still open:
 
 - A small city: sites around the edge, the sponsor's campus in the middle.
 - Press Play and the study runs a day at a time:
-  - sites open, participants enrol
+  - sites open, participants enroll
   - each day's data travels to the hub
   - once a month every site gets a risk review; a roof turns amber or red
   - adverse events arrive, blinded
