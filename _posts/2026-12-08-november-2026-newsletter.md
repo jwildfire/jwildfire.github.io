@@ -22,12 +22,13 @@ Three angles you could take, drawn from the month:
 
 ## Intro
 
-I'm going to experiment with a monthly newsletter about AI and open source in clinical trials. This is the first one! I felt like working on the keynote (TODO Link) provided a really fun way to learn a lot about working with AI and want to keep that up! For the newsletter, I'll write this intro about whatever's on my mind, work with OrangeBot (TODO: I want to add an about page to jwildfire.github.io introducing myself and OrangeBot) to recap my posts and releases from the last month and finally,  I'll share some recommended readling and maybe a book or movie rec as well. 
+I'm going to experiment with a monthly newsletter about AI and open source in clinical trials. This is the first one! I felt like working on the [keynote](/keynote/) provided a really fun way to learn a lot about working with AI and want to keep that up! For the newsletter, I'll write this intro about whatever's on my mind, work with [OrangeBot](/about/#orangebot) to recap my posts and releases from the last month and finally,  I'll share some recommended readling and maybe a book or movie rec as well. 
 
 Before heading to the recap, here are quick hit updates: 
-- My team at work is making tons of updates to the {gsm} family of pacakges and OpenRBQM. Lots of release blurbs below (TODO links to releases), but it really deserves a full post - will work on that!
+
+- My team at work is making tons of updates to the {gsm} family of pacakges and OpenRBQM. Lots of [release blurbs below](#releases-openrbqm), but it really deserves a full post - will work on that!
 - As a follow up to the keynote, we're actively discussing re-launching the safetyGraphics working group! More on that soon.
-- I released of sim.study (link) and made a lot over Thanksgiving weekend, and have a lot more ideas about improvements. 
+- I released [sim.study](https://jwildfire.github.io/sim.study/) and made a lot over Thanksgiving weekend, and have a lot more ideas about improvements. 
 
 
 ## Posts

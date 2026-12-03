@@ -16,6 +16,7 @@ scholar_url: "https://scholar.google.com/citations?user=Hn0AnpIAAAAJ"
 
 # Pages listed in the header nav on posts and interior pages (order matters).
 header_pages:
+  - about.md
   - projects.html
   - links.html
   - archive.md
