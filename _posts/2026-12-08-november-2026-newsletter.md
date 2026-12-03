@@ -20,9 +20,15 @@ Three angles you could take, drawn from the month:
 3. Code review and working with agents (the 13 November post), seen from the other side: 27 releases in my own projects this month, most of them in one week.
 -->
 
-[INTRO — Jeremy writes]
+## Intro
 
-This is the first of a monthly round-up. Here's what I wrote, what we released, and what I've been reading.
+I'm going to experiment with a monthly newsletter about AI and open source in clinical trials. This is the first one! I felt like working on the keynote (TODO Link) provided a really fun way to learn a lot about working with AI and want to keep that up! For the newsletter, I'll write this intro about whatever's on my mind, work with OrangeBot (TODO: I want to add an about page to jwildfire.github.io introducing myself and OrangeBot) to recap my posts and releases from the last month and finally,  I'll share some recommended readling and maybe a book or movie rec as well. 
+
+Before heading to the recap, here are quick hit updates: 
+- My team at work is making tons of updates to the {gsm} family of pacakges and OpenRBQM. Lots of release blurbs below (TODO links to releases), but it really deserves a full post - will work on that!
+- As a follow up to the keynote, we're actively discussing re-launching the safetyGraphics working group! More on that soon.
+- I released of sim.study (link) and made a lot over Thanksgiving weekend, and have a lot more ideas about improvements. 
+
 
 ## Posts
 
@@ -112,14 +118,14 @@ My [November reading list post](https://jwildfire.github.io/2026/11/13/ai-readin
 
 <!-- More candidates in questions.md (links not confirmed, or not sure they're from November). -->
 
-## Recommendation
+## Recommendations
 
-<!-- TODO (Jeremy): a book or movie you've read or watched.
-- What it is, in one line:
-- Why it stuck:
--->
+I've got 4 offical recommendations from across the media spectrum this month! Go forth and consume! 
 
-[RECOMMENDATION — Jeremy writes]
+- A Book - I just finished listening to **Exit Party by Emily St. John Mandel** and really liked it right up until the ending, which was a slight let down! Great book from a one of my favorite authors overall.
+- A Movie - I finally watched **You Can See Everything** and it was as good as advertised and definitely changed the way I think about the Theranos situation. Ask me about it if you want to hear me ramble on even more than I usually do about AI. 
+- A Show - **Slow Horses** the most recent season was an 9 out of 10 on the "this is just totally ridicuous" scale, which is just the perfect place for grumpy Gary Oldman and friends to operate. So good. 
+- A Game - I really want to play the new Zelda but haven't had time, so for now, I'll recommend this mindless puzzle called **Get Color** from apple arcade that scratches my ADHD for 5 minute bursts in just the right way
 
 ---
 
