@@ -22,11 +22,7 @@
           <nav class="wf-nav" aria-label="Site sections">
             <a href="#news">News <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
             <a href="{{ "/links/" | relative_url }}">Links <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
-            <a href="{{ "/projects/" | relative_url }}">Projects <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
-            <a href="{{ "/keynote/" | relative_url }}">R/Pharma keynote <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
-            {%- if site.cv_url -%}
-            <a href="{{ site.cv_url }}" rel="noopener">Read my CV <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
-            {%- endif -%}
+            <a href="{{ "/about/" | relative_url }}">About &amp; projects <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
           </nav>
         </div>
 
@@ -54,10 +50,10 @@
 
           {{ content }}
 
-          <a class="wf-keynote" href="{{ "/keynote/" | relative_url }}">
-            <span class="wf-keynote-kicker">R/Pharma 2026 &middot; Keynote &middot; October</span>
-            <span class="wf-keynote-headline">What can we actually do with <em>AI agents</em> right now?</span>
-            <span class="wf-keynote-cta">Prepared in the open &mdash; follow the developer diary &rarr;</span>
+          <a class="wf-keynote" href="https://jwildfire.github.io/sim.study/" rel="noopener">
+            <span class="wf-keynote-kicker">Sim Study &middot; New &middot; Try it</span>
+            <span class="wf-keynote-headline">Press <em>Play</em> on a clinical trial</span>
+            <span class="wf-keynote-cta">A simulated trial that runs in your browser &rarr;</span>
           </a>
 
           {%- comment -%}

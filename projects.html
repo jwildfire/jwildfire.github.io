@@ -1,49 +1,18 @@
 ---
-layout: page
-title: Projects
+layout: null
 permalink: /projects/
-description: "Open-source projects for clinical trials: gsm, safety.viz, safetyGraphics and OpenRBQM — what each one is, and what Jeremy Wildfire did on it."
+sitemap: false
 ---
-
-<p class="projects-intro">Open-source tools for running and monitoring clinical trials. Most of this work is still active — the links go to live docs, demos and source.</p>
-
-<div class="card-grid">
-  {%- for project in site.data.projects -%}
-  <article class="card" id="{{ project.name | slugify }}">
-    <a class="card-thumb" href="{{ project.url }}" rel="noopener">
-      <img src="{{ project.thumb | relative_url }}" alt="{{ project.alt }}" width="800" height="500" loading="lazy">
-    </a>
-    <h2><a href="{{ project.url }}" rel="noopener">{{ project.name }}</a></h2>
-    <p class="card-role">{{ project.role }}</p>
-    <p>{{ project.blurb }}</p>
-    <p class="card-links">
-      {%- for link in project.links -%}
-      <a href="{{ link.url }}" rel="noopener">{{ link.label }} <span aria-hidden="true">&rarr;</span></a>
-      {%- endfor -%}
-    </p>
-  </article>
-  {%- endfor -%}
-</div>
-
-<section class="card-section" id="games">
-  <h2>Games</h2>
-  <p class="projects-intro">Sometimes I make games with my kids using AI. Here are our favorites.</p>
-
-  <div class="card-grid">
-    {%- for game in site.data.games -%}
-    <article class="card" id="{{ game.name | slugify }}">
-      <a class="card-thumb" href="{{ game.url }}" rel="noopener">
-        <img src="{{ game.thumb | relative_url }}" alt="{{ game.alt }}" width="800" height="500" loading="lazy">
-      </a>
-      <h3><a href="{{ game.url }}" rel="noopener">{{ game.name }}</a></h3>
-      <p>{{ game.blurb }}</p>
-      <p class="card-links">
-        <a href="{{ game.url }}" rel="noopener">Play <span aria-hidden="true">&rarr;</span></a>
-        <a href="{{ game.source }}" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a>
-      </p>
-    </article>
-    {%- endfor -%}
-  </div>
-</section>
-
-<p class="projects-more">More repositories, including the R/Pharma keynote experiments, on <a href="https://github.com/{{ site.github_username }}" rel="noopener">GitHub</a>. Publication list on <a href="{{ site.scholar_url }}" rel="noopener">Google Scholar</a>.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects | {{ site.title | escape }}</title>
+<link rel="canonical" href="{{ "/about/" | absolute_url }}">
+<meta http-equiv="refresh" content="0; url={{ "/about/#projects" | relative_url }}">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<p>Projects now live on the <a href="{{ "/about/#projects" | relative_url }}">About page</a>.</p>
+</body>
+</html>

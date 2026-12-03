@@ -1,9 +1,9 @@
 ---
 layout: page
 title: About Jeremy
-nav_title: About
+nav_title: "About & Projects"
 permalink: /about/
-description: "About Jeremy Wildfire, who builds open-source software for clinical trials, and OrangeBot, the AI agents and hex stickers that help him run this site."
+description: "About Jeremy Wildfire and OrangeBot, and the open-source projects for clinical trials he builds: gsm, safety.viz, safetyGraphics and OpenRBQM."
 ---
 
 <div class="ab ab-wide">
@@ -32,7 +32,7 @@ description: "About Jeremy Wildfire, who builds open-source software for clinica
         <li><strong>Sim Study and study.builder.</strong> A simulated trial in the browser, and its tools.</li>
       </ul>
       <p class="ab-note">Lately: what AI agents can actually do for this work. It's most of what I write about here.</p>
-      <p class="ab-more"><a href="/projects/">All projects &rarr;</a><a href="/keynote/">R/Pharma 2026 keynote &rarr;</a></p>
+      <p class="ab-more"><a href="#projects">All projects &darr;</a><a href="/keynote/">R/Pharma 2026 keynote &rarr;</a></p>
     </section>
     <section class="ab-panel">
       <img class="ab-hex" src="/keynote/assets/hex/obot-v4.png" alt="An OrangeBot hex sticker" width="150">
@@ -51,3 +51,8 @@ description: "About Jeremy Wildfire, who builds open-source software for clinica
     </section>
   </div>
 </div>
+
+<section class="card-section ab-projects" id="projects" markdown="0">
+<h2>Projects</h2>
+{% include projects.html %}
+</section>

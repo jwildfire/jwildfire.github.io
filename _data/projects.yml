@@ -55,3 +55,19 @@
       url: "https://jwildfire.shinyapps.io/safetyGraphics/"
     - label: "GitHub"
       url: "https://github.com/SafetyGraphics/safetyGraphics"
+
+- name: "R/Pharma 2026 keynote"
+  url: "/keynote/"
+  thumb: "/assets/img/projects/keynote.jpg"
+  alt: "The keynote's home page: What can we actually do with AI agents right now?"
+  role: "Keynote speaker · R/Pharma 2026 · October"
+  blurb: >-
+    What can we actually do with AI agents right now? A keynote prepared in the open,
+    with OrangeBot: the slides, the demo and the developer diary.
+  links:
+    - label: "Keynote page"
+      url: "/keynote/"
+    - label: "Slides"
+      url: "/keynote/keynote.html"
+    - label: "GitHub"
+      url: "https://github.com/jwildfire/RPharma2026-AIKeynote"
