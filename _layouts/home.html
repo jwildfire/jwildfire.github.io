@@ -22,7 +22,7 @@
           <nav class="wf-nav" aria-label="Site sections">
             <a href="#news">News <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
             <a href="{{ "/links/" | relative_url }}">Links <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
-            <a href="{{ "/about/" | relative_url }}">About &amp; projects <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
+            <a href="{{ "/about/" | relative_url }}">About <span class="wf-arr" aria-hidden="true">&rarr;</span></a>
           </nav>
         </div>
 
@@ -31,6 +31,7 @@
           {%- if site.github_username -%}<li><a href="https://github.com/{{ site.github_username }}" rel="noopener">github.com/{{ site.github_username }}</a></li>{%- endif -%}
           {%- if site.linkedin_username -%}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" rel="noopener">linkedin.com/in/{{ site.linkedin_username }}</a></li>{%- endif -%}
           {%- if site.scholar_url -%}<li><a href="{{ site.scholar_url }}" rel="noopener">Google Scholar</a></li>{%- endif -%}
+          {%- if site.substack_url -%}<li><a href="{{ site.substack_url }}" rel="noopener">wildfiring.substack.com</a></li>{%- endif -%}
           <li><a href="{{ "/feed.xml" | relative_url }}">Subscribe via RSS</a></li>
         </ul>
       </aside>
@@ -197,12 +198,12 @@
           <!-- The tagline sits in the rail on this page, so the footer is just links. -->
           <p class="wf-foot-links">
             <a href="{{ "/links/" | relative_url }}">Links</a>
-            <a href="{{ "/projects/" | relative_url }}">Projects</a>
-            {%- if site.cv_url -%}<a href="{{ site.cv_url }}" rel="noopener">CV</a>{%- endif -%}
+            <a href="{{ "/about/" | relative_url }}">About</a>
             <a href="mailto:{{ site.email }}">Email</a>
             <a href="https://github.com/{{ site.github_username }}" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" rel="noopener">LinkedIn</a>
             {%- if site.scholar_url -%}<a href="{{ site.scholar_url }}" rel="noopener">Google Scholar</a>{%- endif -%}
+            {%- if site.substack_url -%}<a href="{{ site.substack_url }}" rel="noopener">Substack</a>{%- endif -%}
             <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
           </p>
         </footer>
