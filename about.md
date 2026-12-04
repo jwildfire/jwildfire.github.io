@@ -1,7 +1,7 @@
 ---
 layout: page
 title: About Jeremy
-nav_title: "About & Projects"
+nav_title: "About"
 permalink: /about/
 description: "About Jeremy Wildfire and OrangeBot, and the open-source projects for clinical trials he builds: gsm, safety.viz, safetyGraphics and OpenRBQM."
 ---
@@ -18,6 +18,7 @@ description: "About Jeremy Wildfire and OrangeBot, and the open-source projects 
         <li><a class="ab-chip" href="https://github.com/jwildfire/cv">CV</a></li>
         <li><a class="ab-chip" href="https://github.com/jwildfire">GitHub</a></li>
         <li><a class="ab-chip" href="https://www.linkedin.com/in/jeremy-wildfire/">LinkedIn</a></li>
+        <li><a class="ab-chip" href="https://wildfiring.substack.com/">Substack</a></li>
         <li><a class="ab-chip" href="https://scholar.google.com/citations?user=Hn0AnpIAAAAJ">Google Scholar</a></li>
       </ul>
     </div>
