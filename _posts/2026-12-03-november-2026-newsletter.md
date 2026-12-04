@@ -113,7 +113,7 @@ My team at work is in the midst of a massive sprint to finish up our 2026 [OpenR
 
 ### Articles
 
-I read about AI all the time and have cobbled together a reading list of articles I like in Apple Reminders, saved via (1) a little Chrome plugin I vibed up or (2) a text to Claude. The Chrome plugin also lets me post articles to my website, but I haven't done that much yet. The 3 places I visit directly most days are [Hacker News](https://news.ycombinator.com/) and [Simon Willison's blog](https://simonwillison.net/) (on laptop) and [Substack](https://substack.com/) (on phone).
+I read about AI all the time and have cobbled together a reading list of articles I like in Apple Reminders, saved via (1) a little Chrome plugin I vibed up or (2) a text to Claude. The Chrome plugin also lets me post articles to my website, but I haven't done that much yet. The 3 places I visit directly most days are [Hacker News](https://news.ycombinator.com/) and [Simon Willison's blog](https://simonwillison.net/) (on laptop) and [Substack](https://substack.com/@jeremy542764) (on phone).
 
 For this month, I'll mostly just redirect you to this article: **[AI Reading List: New Ways of Working](/2026/11/13/ai-reading-list-ways-of-working.html)** (13 November). It's a round-up of what I'd saved over the last few months on how people work with AI agents, in three parts: code review at volume, agentic engineering practices (skills, CLIs, MCP, memory, loops), and agents as co-workers.
 
