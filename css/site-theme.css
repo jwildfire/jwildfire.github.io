@@ -1005,3 +1005,16 @@ body:has(.ab-wide) .wrapper { max-width: 60rem; }   /* header, page and footer w
 .nl-links .nl-rel { color: var(--kn-soft); }
 .nl-links .nl-rel a { margin-left: 0.35em; }
 @media (max-width: 34rem) { .nl-pkg { grid-template-columns: 1fr; } .nl-thumb { max-width: 16rem; } }
+
+/* Newsletter featured release: ribbon, tinted box, prompts as a chat */
+.nl-feat { margin: 0 0 2rem; }
+.nl-feat-c { border: 2px solid var(--kn-accent); border-radius: 12px; overflow: hidden; background: var(--kn-accent-soft); }
+.post-content .nl-ribbon { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.55rem 1.1rem; background: var(--kn-accent); color: var(--kn-card); font-family: var(--kn-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.nl-feat .nl-feat-img { display: block; }
+.post-content .nl-feat .nl-feat-img img { display: block; width: 100%; height: auto; margin: 0; }
+.nl-feat-c .nl-feat-text { padding: 1.1rem 1.2rem 0.4rem; }
+.nl-chat { display: flex; flex-direction: column; gap: 0.6rem; margin: 0 0 1.2rem; }
+.post-content .nl-msg { margin: 0; padding: 0.7rem 0.9rem; border-radius: 12px; font-size: 0.92rem; line-height: 1.5; max-width: 88%; background: var(--kn-card); border: 1px solid var(--kn-rule); }
+.nl-me { align-self: flex-end; border-bottom-right-radius: 3px; }
+.nl-bot { align-self: flex-start; border-bottom-left-radius: 3px; }
+.nl-who { display: block; font-family: var(--kn-mono); font-size: 0.68rem; color: var(--kn-soft); margin-bottom: 0.25rem; }
