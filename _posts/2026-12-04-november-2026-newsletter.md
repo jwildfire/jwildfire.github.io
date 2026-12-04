@@ -3,7 +3,7 @@ title: "November 2026 Newsletter"
 author: "Jeremy Wildfire"
 excerpt: "The first monthly newsletter: 36 releases across my side projects and OpenRBQM, how Sim Study started with one prompt on Thanksgiving morning, and what I'm reading, watching and playing."
 tags: Newsletter ClinicalTrials OpenSource RBQM AI
-date: "2026-12-08"
+date: "2026-12-04"
 image: /assets/img/sim-study-share.png
 ---
 
@@ -35,7 +35,7 @@ I'd stayed up late listening to podcasts about Recursive Self Improvement (like 
 
 > Love it. Wire in the frameworks. Set up sim.study on my GitHub and work it into my builder blog post.
 
-Then I proceeded to iterate for the next 3 days, burning through something like 3 billion tokens with Fable 5, before posting about it Monday morning. Doing this a year ago would've been ... well, it would've been impossible. I find it disorienting that this is how programming works now. But it's also pretty cool sometimes.
+Then I proceeded to iterate for the next 3 days with Fable 5.2 before posting about it on Sunday. All told, my agents burned through something like 3 billion tokens that week. Doing this a year ago would've been ... well, it would've been impossible. I find it disorienting that this is how programming works now. But it's also pretty cool sometimes.
 
 <div class="nl-pkg">
 <a class="nl-thumb" href="https://jwildfire.github.io/study.builder/" rel="noopener"><img src="/assets/img/projects/study-builder.jpg" alt="The study.builder home page: a six-step diagram of how a simulated study is made" width="800" height="500" loading="lazy"></a>
