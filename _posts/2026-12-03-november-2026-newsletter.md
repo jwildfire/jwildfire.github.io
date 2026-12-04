@@ -3,7 +3,7 @@ title: "November 2026 Newsletter"
 author: "Jeremy Wildfire"
 excerpt: "The first monthly newsletter: 36 releases across my side projects and OpenRBQM, how Sim Study started with one prompt on Thanksgiving morning, and what I'm reading, watching and playing."
 tags: Newsletter ClinicalTrials OpenSource RBQM AI
-date: "2026-12-04"
+date: "2026-12-03"
 image: /assets/img/sim-study-share.png
 ---
 
