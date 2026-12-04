@@ -79,7 +79,7 @@ Then I proceeded to iterate for the next 3 days with Fable 5.2 before posting ab
 
 ### OpenRBQM
 
-My team at work is in the midst of a massive sprint to finish up our 2026 OpenRBQM[^rbqm] roadmap. We had 2 major releases across multiple packages, with another even bigger release planned in December. Planning more posts and a website refresh for the project soon, hopefully early next year. The whole team working on this is just incredible, by the way. I'll be sharing some of their posts here in the future as well. Total of 10 releases across 5 packages.
+My team at work is in the midst of a massive sprint to finish up our 2026 [OpenRBQM](https://openrbqm.github.io/)[^rbqm] roadmap. We had 2 major releases across multiple packages, with another even bigger release planned in December. Planning more posts and a website refresh for the project soon, hopefully early next year. The whole team working on this is just incredible, by the way. I'll be sharing some of their posts here in the future as well. Total of 10 releases across 5 packages.
 
 <div class="nl-pkg">
 <a class="nl-thumb" href="https://gilead-public.github.io/gsm.kri/" rel="noopener"><img src="/assets/img/projects/gsm-kri.jpg" alt="The gsm.kri documentation site" width="800" height="500" loading="lazy"></a>
@@ -125,7 +125,7 @@ My team at work is in the midst of a massive sprint to finish up our 2026 OpenRB
 
 ### Articles
 
-I read about AI all the time and have cobbled together a reading list of articles I like in Apple Reminders, saved via (1) a little Chrome plugin I vibed up or (2) a text to Claude. The Chrome plugin also lets me post articles to my website, but I haven't done that much yet. The 3 places I visit directly most days are Hacker News and Simon Willison's blog (on laptop) and Substack (on phone).
+I read about AI all the time and have cobbled together a reading list of articles I like in Apple Reminders, saved via (1) a little Chrome plugin I vibed up or (2) a text to Claude. The Chrome plugin also lets me post articles to my website, but I haven't done that much yet. The 3 places I visit directly most days are [Hacker News](https://news.ycombinator.com/) and [Simon Willison's blog](https://simonwillison.net/) (on laptop) and [Substack](https://substack.com/) (on phone).
 
 For this month, I'll mostly just redirect you to this article: **[AI Reading List: New Ways of Working](/2026/11/13/ai-reading-list-ways-of-working.html)** (13 November). It's a round-up of what I'd saved over the last few months on how people work with AI agents, in three parts: code review at volume, agentic engineering practices (skills, CLIs, MCP, memory, loops), and agents as co-workers.
 
