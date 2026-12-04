@@ -7,7 +7,7 @@ date: "2026-12-03"
 image: /assets/img/sim-study-share.png
 ---
 
-## Intro
+<h2 id="intro">Intro</h2>
 
 I'm going to experiment with a monthly newsletter about AI and open source in clinical trials. This is the first one! Working on the [keynote](/keynote/) was a really fun way to learn a lot about working with AI, and I want to keep that up! For the newsletter, I'll write this intro about whatever's on my mind, work with [OrangeBot](/about/#orangebot) to provide updates on active projects, and share recommended reading (and maybe a book or movie rec as well).[^ai]
 
