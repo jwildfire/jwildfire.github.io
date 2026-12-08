@@ -107,27 +107,25 @@ Here's how I'd compare the pilot and datasim:
 | | The pilot | datasim |
 |---|---|---|
 | **Validity** | 🟡 Yellow. It's a real study and most of the core domains are there. But it's 20 years old with a fixed set of domains, so it won't work if you need more recent data standards or other domains. | 🟢 Green. The tables and columns come from the same specs our tools read. |
-| **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red/yellow. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented. |
-| **Extensibility** | 🔴 Red. None. | 🟢 Green/yellow. New domains and study sizes are easy. Different kinds of studies are harder. |
+| **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[Footnote: Fortunately, this is exactly where coding agents accel ... ] |
+| **Extensibility** | 🔴 Red. None. | 🟡 Yellow. New domains and study sizes are easy. Different kinds of studies, missing data and dynamic simulation are harder. |
 
 I think datasim is a great start. It's allowed us to test our monitoring framework on longitudinal clinical trial data with all of the correct tables and columns. When needed, we can go in and create highly custom domain-level data that is quite realistic, but it's a time-consuming process, and there's really no great way to have a lot of different scenarios.
 
 There's room for a ton of improvement. Things that I've at least thought about include:
 
-- adding support for synthetic patients and sites
-- custom hooks for adding detailed data issues
-- visit-by-visit simulation
-- adding an API or MCP server for more reactive applications
-- adding support for study configuration via the M11 protocol model[^fork]
-- performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
+- Adding support for synthetic patients and sites
+- Custom hooks for adding detailed data issues
+- Visit-by-visit simulation
+- Adding an API or MCP server for more reactive applications
+- Adding support for study configuration via the M11 protocol model[^fork]
+- Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning. 
 
 There's lots more to do, and the team should have some more details about the inner workings of datasim in the coming months.
 
-## What's next
+## What's Next: From Raw Data to a full study 
 
-The package builds the shared example data that the OpenRBQM packages are tested and documented with, and it is the core of the data engine in Sim Study.
-
-This post describes how Sim Study generates raw data. The next step is to integrate the upstream and downstream data streams that are needed for an end-to-end trial simulation.
+This post describes how {gsm.datasim} generates the raw data used in Sim Study. The next posts will describe how to create upstream and downstream data pipelines that are needed for an end-to-end trial simulation.
 
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Protocol</strong><br>ICH M11</div>
