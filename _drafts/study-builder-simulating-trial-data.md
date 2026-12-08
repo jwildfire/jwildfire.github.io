@@ -40,34 +40,73 @@ Things only Jeremy can settle are marked [JEREMY: ...]. Nothing here is publishe
 _drafts/ on a branch.
 -->
 
-[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I showed [Sim Study](https://jwildfire.github.io/sim.study/), a clinical trial you can play, and promised a post on the data simulation underneath it. This is that post: where the data comes from.
-
-If you build open-source tools for clinical trials, you know this problem. You need data to build against, and you can't use real data. So you go looking for an example study, and you find the same one everybody else found.[^ai]
+[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/), this post starts to break down how it's built in more detail - starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data. [Footnote: Developing new software typically isn't covered as primary use under patient consent. TODO add links of footnotes explaining the terms and key regulations]. So, you go looking for an example study, and you find the same one everybody else found. You start with that and then, you head down the rabbit hole ... [^ai]
 
 ## The one study we all use
 
-Most of the open-source clinical trial world runs on a single example: the CDISC pilot study, a trial of xanomeline in Alzheimer's disease whose data Eli Lilly made public, and which PHUSE has kept in usable shape for years. [JEREMY: check this is the example you meant, and how you want to credit Lilly and PHUSE.]
+Most of the open-source clinical trial world runs on a single example: the CDISC pilot study, a trial of xanomeline in Alzheimer's disease whose data Eli Lilly made public, and which PHUSE has kept in usable shape for years. [TODO add link to phuse repo]
 
-It is a gift, and I've leaned on it for a decade. The demos for the `safety.viz` charts run on it. So does most of pharmaverse. But it is one study: 254 participants, one indication, one design, one set of quirks. Every chart we build is tuned, without our meaning to, to that one dataset.
+It is a gift, and I've leaned on it for a decade. The demos for the `safety.viz` charts [TODO link] run on it. So does most of pharmaverse. But it is one study: 254 participants, one indication, one design, one set of quirks, and it's XX years old. Every chart we build is tuned, without our meaning to, to that one study.
 
-And it stops where the public release stops. There are no site-level operational data, so it is no use for risk-based monitoring. There is one snapshot, so you can't watch a study grow. If you want a Phase 1 oncology study with twelve sites, you are out of luck.
+And it stops where the public release stops. There are no site-level operational data, so it is of limited use for risk-based monitoring. There is one snapshot, so you can't watch a study grow. If you want a Phase 1 oncology study with twelve sites, you are out of luck.
 
-## Four packages later
+My teams have tried to expand the universe of development data several times over the years: [TODO add links to all]
 
-My teams have tried to fix this at least four times.
-
-- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some simulated and some published and released, in SDTM, ADaM and the shapes each chart wanted.
+- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some basic hand-rolled simulatations, some published and released, in SDTM, ADaM and the shapes each chart wanted.
 - **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot study's SDTM and ADaM data for R, so `{safetyGraphics}` had something to open on.
-- **`{clindata}`** gave `{gsm}` a set of raw clinical and operational tables to monitor.
-- **`{gsm.datasim}`** is the current attempt: a real simulator, which makes a study of any size and grows it month by month.
+- **`{clindata}`** was raw data for a new one-off trial that combines data from pooled and annonomized studies with simulated operational (e.g. Queries) and metadata (e.g. Site characteristics). This expands the upon the domains provided in the CDISC Lily study in several ways are useful for monitoring tools[Footnote: we used this clindata to test the first several iterations of {gsm}]. 
 
-[JEREMY: check my one-line description of `{clindata}` above. It is from memory, not from the package.]
+While I do think `{clindata}` offered some useful improvements over the xanomeline baseline, these were all stopgap solutions the we built so that we could build specific projects. None were close to serving as a dynamic source for test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew {clindata} and moved towards a more flexible framework. 
 
-Each one solved the problem in front of us and left the next one open. Simulated data is easy to make and hard to make *decent*: the tables have to agree with each other, the dates have to make sense, and somebody has to turn the raw tables into the shapes each tool actually reads.
+## {gsm.datasim}
+
+{gsm.datasim} is our latest attempt at a raw data simulation framework. The package adds a bunch of features that aren't available in the static anonomyzed studies above: 
+
+- configurable study metadata including arms, visit schedule, population, etc
+- extensible domains 
+- timed data snapshots
+- dynamic data pipelines
+[TODO: review datasim in detail and build out this list]
+
+The pacakge generates all of our test data for OpenRBQM and is the core engine driving the data engine in sim.study [Footnote desribe the fork]. We've got extensive documentation on the package site [TODO add data]
+
+I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package including Zelos Zhu and Laura Maxwell (the lead developer of v2) from Atorus.  
+
+[TODO: add a demo allowing users to explore a standard datasim study snapshot by snasphot and domain by domain - probably using a tweaked version of study.builder's overview tool. Might want to work on some improvements there too ...]
+
+## Making simulated data realistic
+
+- gsm.datasim provides the toolkit, but that's just the first step. 
+- making realitic test data needs work
+- describe the process for the vitals sign domain (credit Jon)
+- There's lots more to do, but AI agents have become really good at this, and I've got lots of ideas for next steps in sim.study ... 
+
+## Whats next
+
+This post describes how sim.study generates raw data, the next step is to integrate the upstream and downstream data streams that are needed for an end-to-end trial simulation. 
+
+[TODO add a diagram showing M11 -> Raw data (this post) -> Standard CDISC data with {workr} (Raw+, SDTM,ADAM) -> ARD Data]
+
+The next post in the series introduces {workr} and shows a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline, then we'll dig in to more details about how a simulated study can add data from other domains using these tools. 
+
+
+_______________
+
+[TODO - reserve the rest of this for future posts]
+I think the outline is likely to be something like
+
+1 - {sim.study} (out)
+2 - data.sim (this post)
+3 - workr (next week)
+4 - protocol model + study.builder
+5 - gsm pipeline (metrics + reporting layer + study snapshots)
+7 - reporting layer (gsm reports, safety.viz)
+8 - study configuration 
+9 - grail and actions 
 
 ## study.builder
 
-So here is attempt number five, and the first one you can use without installing anything.
+Each one solved the problem in front of us and left the next one open. Simulated data is easy to make and hard to make *decent*: the tables have to agree with each other, the dates have to make sense, and somebody has to turn the raw tables into the shapes each tool actually reads.So here is attempt number five, and the first one you can use without installing anything.
 
 > **study.builder simulates a clinical trial in your browser and hands the data to any page.**
 
