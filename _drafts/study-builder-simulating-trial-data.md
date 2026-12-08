@@ -25,11 +25,19 @@ Updated 28 November for study.builder v0.6.1, as part 2 of the series that opens
 the pages' new names, ten ready-made studies, what phase and area now do, real-looking adverse
 event terms, the efficacy model, the simulator named as a modified copy, and the limits again.
 
+Updated 7 December for study.builder v0.8.1 (released that evening), at Jeremy's word ("go ahead and
+update the blog post to make it current. also add this as another 'test data framework' my team has
+built: https://rhoinc.github.io/data-library/"): Rho's data library added as the first of the four;
+part 1 linked now that it is published; eleven ready-made studies; the SDTM and admiral layers and
+the pharmaverse check page; twelve site metrics and the monitoring study; the limits brought up to
+v0.8.1 (lab dates, the flat data quality metrics, what the SDTM layer lacks). `{safetyData}`'s line
+was checked against its README. `{clindata}`'s line is still from memory.
+
 Things only Jeremy can settle are marked [JEREMY: ...]. Nothing here is published: it is in
 _drafts/ on a branch.
 -->
 
-[Last time](/) I showed [Sim Study](https://jwildfire.github.io/sim.study/), a clinical trial you can play. [JEREMY: this link becomes a post_url link to part 1 once it has a date.] This post is about the block underneath it: where the data comes from.
+[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I showed [Sim Study](https://jwildfire.github.io/sim.study/), a clinical trial you can play, and promised a post on the data simulation underneath it. This is that post: where the data comes from.
 
 If you build open-source tools for clinical trials, you know this problem. You need data to build against, and you can't use real data. So you go looking for an example study, and you find the same one everybody else found.[^ai]
 
@@ -45,12 +53,12 @@ And it stops where the public release stops. There are no site-level operational
 
 My teams have tried to fix this at least four times.
 
-- **`{safetyData}`** packaged the pilot study's SDTM and ADaM data so `{safetyGraphics}` had something to open on.
+- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some simulated and some published and released, in SDTM, ADaM and the shapes each chart wanted.
+- **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot study's SDTM and ADaM data for R, so `{safetyGraphics}` had something to open on.
 - **`{clindata}`** gave `{gsm}` a set of raw clinical and operational tables to monitor.
 - **`{gsm.datasim}`** is the current attempt: a real simulator, which makes a study of any size as it grows month by month.
-- [JEREMY: the fourth package. You said "at least 4" and named three.]
 
-[JEREMY: check my one-line descriptions of `{safetyData}` and `{clindata}` above. They are from memory, not from the packages.]
+[JEREMY: check my one-line description of `{clindata}` above. It is from memory, not from the package.]
 
 Each one solved the problem in front of us and left the next one open. Simulated data is easy to make and hard to make *decent*: the tables have to agree with each other, the dates have to make sense, and somebody has to turn the raw tables into the shapes each tool actually reads.
 
@@ -62,7 +70,7 @@ So here is attempt number five, and the first one you can use without installing
 
 It has three parts, and each has [a page of its own](https://jwildfire.github.io/study.builder/):
 
-- A [**study list**](https://jwildfire.github.io/study.builder/studies.html): the studies you can have. Ten come ready-made and open at once.
+- A [**study list**](https://jwildfire.github.io/study.builder/studies.html): the studies you can have. Eleven come ready-made and open at once.
 - A [**study builder**](https://jwildfire.github.io/study.builder/builder.html): describe a trial and press Build.
 - A [**study viewer**](https://jwildfire.github.io/study.builder/study.html): one study, looked through, table by table and participant by participant.
 
@@ -86,8 +94,14 @@ What you get back is a study in layers:
 | **Raw** | Up to 20 domains, as a study database would give them: participants, sites, visits, adverse events, labs, vital signs, ECGs, deviations and more |
 | **Raw.RBQM** | What `{gsm}`'s own mapping changes in raw, ready for its site metrics |
 | **ADaM** | Analysis-ready tables for charts of participants: ADSL, ADAE, ADLB, ADVS, ADEG, and ADQS when a score is simulated |
-| **Analysis** | Statistics worked out from the data: eight site-level risk metrics, adverse events by arm, and efficacy by arm with a model |
+| **SDTM** | Tabulation tables by pharmaverse's `{sdtm.oak}`: DM, AE and LB. Only when you ask for it |
+| **ADaM (admiral)** | Analysis tables by pharmaverse's `{admiral}`, built off that SDTM: ADSL, ADAE, ADLB and a Hy's Law table. Only when you ask for it |
+| **Analysis** | Statistics worked out from the data: up to twelve site-level risk metrics, adverse events by arm, and efficacy by arm with a model |
 | **Reporting** | Results in the shape a chart reads |
+
+Two of those layers are new. Last time I said I'd likely start by adding SDTM and ADaM pipelines from `{pharmaverse}`, and they are in: press SDTM or ADaM (admiral) before you build. They sit beside the light ADaM tables, not in place of them, and there is [a page](https://jwildfire.github.io/study.builder/pharmaverse.html) that runs the same functions on pharmaverse's own example data and compares the results.
+
+The site metrics grew too. `{gsm}` has twelve, and four of them read queries, data entry and data changes. One ready-made study, built for monitoring, carries those three tables, so all twelve run on it. Every other study gets eight.
 
 Every table says which workflow built it and what that workflow read. Every study comes with a manifest, with a checksum for each table and one key for the whole study, so the same seed always gives the same study.
 
@@ -131,7 +145,9 @@ I want to be straight about the limits, because fake data that oversells itself 
 - Adverse event terms are a short list written by hand. They read like real terms, and they are not MedDRA.
 - Efficacy is one score by arm and visit, with one model at the last visit. Nothing is adjusted for more than one comparison.
 - Nobody leaves the study early unless you ask for a share who do, and then who leaves does not depend on how they are doing.
-- The ADaM tables are a light form: enough for a chart, not for a submission. There is no SDTM layer yet.
+- The ADaM tables are a light form: enough for a chart, not for a submission. The SDTM layer is three domains, with no define.xml and no transport file.
+- In a study built from a size and a phase, the raw labs table dates every result at a monthly snapshot, not at its visit, and most visits fall after the last snapshot. The SDTM and admiral tables read each lab's date from its visit instead. A study built on a protocol has the right lab dates all the way down.
+- The four data quality metrics are flat. The simulator makes queries, data entry and data changes alike at every site, so nothing is ever flagged on them. They show that the workflows run.
 - It is experimental. Nothing here is qualified.
 
 Most of those are gaps in what we simulate, not in the idea, and they are next on the list.
@@ -170,10 +186,10 @@ const studies = await StudyBuilder.listStudies(
 const { study } = await StudyBuilder.openListed(studies[0]);
 ```
 
-That is how [Sim Study](https://jwildfire.github.io/sim.study/) fills its Study menu, and how [study.viz](https://jwildfire.github.io/study.viz/) puts simulated studies beside the pilot study under `safety.viz`'s charts. [JEREMY: check the study.viz sentence against what study.viz v0.1.0 does on the day you publish; oss.hq has the facts.]
+That is how [Sim Study](https://jwildfire.github.io/sim.study/) fills its Study menu, and how [study.viz](https://jwildfire.github.io/study.viz/) puts simulated studies beside the pilot study under `safety.viz`'s charts.
 
 If you maintain an open-source clinical trial tool and you are tired of the pilot study, try pointing it at this. Tell me what's missing. The code is at [github.com/jwildfire/study.builder](https://github.com/jwildfire/study.builder).
 
 [JEREMY: closing. A line on where this goes next (safety.viz adoption, the working group), if you want one.]
 
-[^ai]: **AI collaboration note** — Jeremy gave the idea and the outline for this post in a few lines of chat: the pain of simulating study data, the one example everyone uses, and the packages his teams have built. Claude Code (using Fable 5.2) wrote this draft overnight from those lines and from the `study.builder` repository, which it had also built that week on Jeremy's direction, updated it the next evening after study.builder v0.3.1 was released, and again on 28 November for v0.6.1, when it became part 2 of this series. Jeremy has not yet edited it. [Update this note before publishing to say what Jeremy changed.]
+[^ai]: **AI collaboration note** — Jeremy gave the idea and the outline for this post in a few lines of chat: the pain of simulating study data, the one example everyone uses, and the packages his teams have built. Claude Code (using Fable 5.2) wrote this draft overnight from those lines and from the `study.builder` repository, which it had also built that week on Jeremy's direction, updated it the next evening after study.builder v0.3.1 was released, and again on 28 November for v0.6.1, when it became part 2 of this series. On 7 December Jeremy asked for it to be brought up to v0.8.1 and named Rho's data library as the fourth framework; Claude checked each statement against that release and made those changes. Jeremy has not yet edited it. [Update this note before publishing to say what Jeremy changed.]
