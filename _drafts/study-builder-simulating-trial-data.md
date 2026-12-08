@@ -46,7 +46,10 @@ Still Jeremy's, marked in the text as [JEREMY: n]
    on a pull request preview address that will move when it merges, and only browses the prebuilt test data (no
    settings, no R in the page). So the demo is study.builder's embed (webR, your modified copy, said so in the
    caption), and Jon's explorer gets one line and a link. Swap, keep, or drop the line; fix the link after it merges.
-Also yours: the footnote on coding agents (your stub, marked TODO), the date above, and the AI note at the end.
+8. The coding agents footnote: drafted by Claude at your request (8 Dec, 7:45 AM), in your voice. Check it.
+- 8 December, 7:45 AM: Jeremy answered: keep the study.builder embed plus the line on Jon's explorer; fix Jon's link
+  after pull request 221 merges; Claude to draft the agents footnote; not pushed yet, he has changes.
+Also yours, the date above, and the AI note at the end.
 -->
 
 [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
@@ -172,7 +175,7 @@ The next post in the series introduces [`{workr}`](https://github.com/Gilead-Pub
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
 
-[^agents]: Fortunately, this is exactly where coding agents excel ... [TODO: Jeremy to finish this footnote]
+[^agents]: Fortunately, this is exactly where coding agents excel. Making one domain realistic is slow, detail-heavy work: read the spec, work out what the metric expects, build the data, then check it a second way. Agents are great at that loop, as long as someone who knows the domain reviews what comes out. [JEREMY: 8]
 
 [^fork]: Claude did this on a branch! Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. The copy adds protocol-style visit schedules, treatment arms, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
