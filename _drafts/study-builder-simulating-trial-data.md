@@ -41,27 +41,25 @@ Still Jeremy's, marked in the text as [JEREMY: ...]
 8. The demo (your TODO, left as it is), the date above, and the AI note at the end.
 -->
 
-[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built in more detail, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
+[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
 
 ## The one study we all use
 
-Most of the open-source clinical trial world runs on a single example: the CDISC pilot study, a trial of xanomeline in Alzheimer's disease. Eli Lilly provided the data for [CDISC's SDTM/ADaM pilot project](https://github.com/cdisc-org/sdtm-adam-pilot-project), and PHUSE has kept it in [usable shape](https://github.com/phuse-org/phuse-scripts/tree/master/data/sdtm/cdiscpilot01) for years. [JEREMY: 2]
+Most of the open-source clinical trial world runs on a single example: the CDISC pilot study [Footnote: I'll just call it the pilot for the rest of the post], a trial of xanomeline in Alzheimer's disease. Eli Lilly provided the data for [CDISC's SDTM/ADaM pilot project](https://github.com/cdisc-org/sdtm-adam-pilot-project), and PHUSE has kept it in [usable shape](https://github.com/phuse-org/phuse-scripts/tree/master/data/sdtm/cdiscpilot01) for years. [JEREMY: 2] It's a *great* tool, and I've leaned on it for a decade. 
 
-It is a gift, and I've leaned on it for a decade. The demos for the [safety.viz](https://jwildfire.github.io/safety.viz/) charts run on it. So does most of pharmaverse. But it is one study: 254 participants, one indication, one design, one set of quirks, and it's about 20 years old. Every chart we build is tuned, without our meaning to, to that one study.
+That said, it is just one study: 254 participants, one indication, one design, one set of quirks. Plus, it's about 20 years old and the data only goes so far. No operational data. No metadata. One end-of-study snapshot. If you want a Phase 1 oncology study with twelve sites, you are out of luck. Same deal if you need a portfolio of studies to run meta-analysis. 
 
-And it stops where the public release stops. There are no site-level operational data, so it is of limited use for risk-based monitoring. There is one snapshot, so you can't watch a study grow. If you want a Phase 1 oncology study with twelve sites, you are out of luck.
+As the scope of our projects have grown, my teams have worked to expand the universe of development data several times over the years:
 
-My teams have tried to expand the universe of development data several times over the years:
+- **Rho's [data library](https://rhoinc.github.io/data-library/)** was a public set of datasets we used to test our graphics at Rho, some basic hand-rolled simulations along side pieces of pilot circa 20XX [Add date].
+- **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot study's as an R, so `{safetyGraphics}` had something to open on. Released in 20XX. [Footnote: look up the name of the current r package and note that it largely superceeds safetydata]
+- **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** provides test data from a different study and is intended for testing operational tools. It pools anonymized across three studies and adds simulated operational data (e.g. queries) and metadata (e.g. site characteristics). This expands on the domains in the CDISC pilot study in several ways that are useful for monitoring tools.[^clindata]. Released 20XX [JEREMY: 3]
 
-- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some basic hand-rolled simulations, some published and released, in SDTM, ADaM and the shapes each chart wanted.
-- **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot study's SDTM and ADaM data for R, so `{safetyGraphics}` had something to open on.
-- **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** was raw data for a new one-off trial that combines data from pooled and anonymized studies with simulated operational data (e.g. queries) and metadata (e.g. site characteristics). This expands on the domains in the CDISC pilot study in several ways that are useful for monitoring tools.[^clindata] [JEREMY: 3]
-
-While I do think `{clindata}` offered some useful improvements over the xanomeline baseline, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.
+While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.
 
 ## {gsm.datasim}
 
-[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) is our latest attempt at a raw data simulation framework. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
+[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) is our current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
 
 ```r
 study <- quick_longitudinal_study(
@@ -78,33 +76,67 @@ nrow(snap$Raw_SUBJ)
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
 - **A study the size you want.** You pick the number of participants and sites, how many snapshots there are, how far apart they are, and which domains to include.
-- **Extensible domains.** About two dozen come built in, from participants, sites and visits to adverse events, labs, vital signs, protocol deviations, queries and data entry. The columns for each one come from the same YAML specs our monitoring pipeline reads, so a new domain is a spec plus a short registry entry.
+- **Extensible domains.** About two dozen clinical and operational tables come built in, from participants, sites and visits to adverse events, labs, vital signs, protocol deviations, queries and data entry. A new domain is a spec plus a short registry entry.
 - **Timed data snapshots.** The study grows month by month. Each snapshot builds on the one before it, so participants, sites and enrollment carry forward.
-- **Data pipelines.** The same YAML workflows that run `{gsm}`'s metrics and reports can run on every snapshot, so you can get analysis and reporting output right next to the raw data.
+- **Data pipelines.**  The simulated tables can be extended via YAML workflows powered by `{workr}`. More on this in the next post in this series. 
 
-What the released package doesn't have yet: treatment arms, a protocol's visit schedule, or a phase and therapeutic area that change the data. Those are in the copy that Sim Study runs.[^fork] [JEREMY: 4]
-
-The package builds the shared example data that the OpenRBQM packages are tested and documented with, and it is the core of the data engine in Sim Study. [JEREMY: 5] We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
-
-I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell (the lead developer of v2) from [Atorus](https://www.atorusresearch.com). [JEREMY: 6]
+I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). [JEREMY: 6] We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
 [TODO: add a demo allowing users to explore a standard datasim study snapshot by snapshot and domain by domain - probably using a tweaked version of study.builder's overview tool. Might want to work on some improvements there too ...]
 
-## Making simulated data realistic
+## 20 tables and counting
 
-`{gsm.datasim}` provides the toolkit, but that's just the first step. Getting from tables with the right columns to data that behaves like a trial takes real work, one domain at a time.
+[todo: I believe our strategy right now is essentially to start with a basic framework and then simulate data domain by domain rewrite this as 2 paragraphs describing thed domain store framework (link to vignette) and then tighten up the vital signs example. maybe grab a screenshot of the gsm.kri report showing the participant details for repeat vitals]
+
+Clinical data is complicated and there are a million details to work Getting from tables with the right columns to data that behaves like a trial takes real work, one domain at a time.
 
 Vital signs are a good example. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up again and again, and we had no data to test them on. I wrote [the first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115): eight vitals, each one an independent random draw, with about one value in ten copied from an earlier visit. It was too simple. The metrics look for *consecutive* identical values, so my scattered copies scored near zero and every site looked the same.
 
 Jon Harmon [fixed that](https://github.com/Gilead-Public/gsm.datasim/pull/148). Now each site gets a risk band (red, amber or normal) that it keeps for the life of the study, and the repeated runs are built on purpose, at a set rate for each band, instead of being left to chance. Vital sign dates follow the visit schedule. And the tests count the repeats a second, independent way to check the first. [JEREMY: 7]
 
-That makes the data realistic in one specific way: a monitoring tool has something to find, and it finds it at the same sites month after month. It's still not real data. A participant's blood pressure doesn't trend from visit to visit, and it doesn't move with their weight or their pulse.
+## From random to realistic 
 
-There's lots more to do, but AI agents have become really good at this, and I've got lots of ideas for next steps in Sim Study ...
+[TODO: add a reference to the domain registry here. tighten up the vitals example to one paragraph.]
+
+I'd propose 3 high-level metrics for evaluating test data we use for developing clinical trial tools:
+
+1. **Validity** Is the data valid? Are the tables you need available? Are the columns what you expect? Do they have the right correct types?
+2. **Realism** Are the values within a realistic range? Are participants and sites consistent from visit to visit and domain to domain? Are the edge cases covered? Is the missing data realistic? 
+3. **Extensibility** Can I add new domains and columns? Can I change the shape of the data to match different kinds of studies? 
+
+Here's how I'd compare the pilot and data sim: 
+
+- Pilot
+  - validity: Yellow. it's a real study and most of the core domains are there, it's 20 years old in a single domain though, so won't work if you need to test on more recent data standards or other domains. 
+  - realism: Green. it's real data. You see real trends. 
+  - extensibility: Red. None 
+- gsm.datasim
+  - validty: Green. 
+  - realism: Red/Yellow. This is the hard part. We're in decent shape in some domains Simulating realistic data realsitic data is time consuming and detail oriented. More on this below 
+  - extensibility: Green/yellow
+
+[todo make a table]
+
+I think data.sim is a great start. It's allowed us to test our monitoring framework on longitudinal clinical trial data with all of the correct tables and columns. When needed, we can go in and create highly custom domain level data that is quite realistic, but it's a time consuming process, and there's really no great way to have a lot of different scenarios. 
+
+There's room for a ton of improvement. Things that I've at least thought about include: 
+
+- adding support for synthetic patients and sites
+- custom hooks for adding detailed data issues 
+- visit-by-visit simulation
+- adding an api/mcp for more reactive applications
+- adding support for study configuration via the M11 procol model [footnote: claude did this on the branch!]
+- performance improvements so that the tool can be used to simulate 1000s of studies at a rate that could be used for Reinforcement learning 
+
+There's lots more to do, and the team should have some more details about the inner workings of data sim in the coming months. 
 
 ## What's next
 
+The package builds the shared example data that the OpenRBQM packages are tested and documented with, and it is the core of the data engine in Sim Study. [JEREMY: 5] 
+
 This post describes how Sim Study generates raw data. The next step is to integrate the upstream and downstream data streams that are needed for an end-to-end trial simulation.
+
+[todo: show rawdata in green and the workr component in blue with "up next"]
 
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.75;"><strong>Protocol</strong><br>ICH M11</div>
