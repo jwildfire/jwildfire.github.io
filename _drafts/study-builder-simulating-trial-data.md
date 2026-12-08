@@ -73,6 +73,10 @@ snap <- get_snapshot_data(study, 1)
 nrow(snap$Raw_SUBJ)
 ```
 
+Here's a little data explorer where you can tweak the parameters and see the outputs: 
+
+[Add a WASM data explorer with header letting you configure the study, a sidebar showing the domains and a table letting users explore.]
+
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
 - **A study the size you want.** You pick the number of participants and sites, how many snapshots there are, how far apart they are, and which domains to include.
@@ -82,17 +86,16 @@ The package adds a bunch of features that aren't available in the static anonymi
 
 I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). [JEREMY: 6] We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
-[TODO: add a demo allowing users to explore a standard datasim study snapshot by snapshot and domain by domain - probably using a tweaked version of study.builder's overview tool. Might want to work on some improvements there too ...]
-
 ## 20 tables and counting
 
 Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. [JEREMY: 4] The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
 
 That gets you more than 20 tables with the right columns and matching keys, and the next one is a spec plus a registry entry. Hand the package a spec with no entry at all, and it will take a best guess from the column names. What the registry can't give you is data that behaves like a trial. Clinical data is complicated and there are a million details to work out. Getting from tables with the right columns to realistic data takes real work, one domain at a time.
 
-Vital signs are a good example. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
+[TODO: create a gif showing the repeat measures report in action]
 
-[TODO: maybe grab a screenshot of the gsm.kri report showing the participant details for repeat vitals]
+Vital signs are a good example. The gif above shows the recently released repeat measures report from gsm.kri drawn on gsm.datasim data. [add link] This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
+
 
 ## From random to realistic
 
