@@ -46,9 +46,15 @@ Still Jeremy's, marked in the text as [JEREMY: n]
    on a pull request preview address that will move when it merges, and only browses the prebuilt test data (no
    settings, no R in the page). So the demo is study.builder's embed (webR, your modified copy, said so in the
    caption), and Jon's explorer gets one line and a link. Swap, keep, or drop the line; fix the link after it merges.
+   8 Dec, about 7:50 AM, his word: no webR demo for now, just a sidebar of domains and a basic table. Now a
+   script-free explorer of one test data release (_includes/datasim-explorer.html). Check the new lead-in
+   sentence and the line on Jon's explorer, both reworded.
 8. The coding agents footnote: drafted by Claude at your request (8 Dec, 7:45 AM), in your voice. Check it.
 - 8 December, 7:45 AM: Jeremy answered: keep the study.builder embed plus the line on Jon's explorer; fix Jon's link
   after pull request 221 merges; Claude to draft the agents footnote; not pushed yet, he has changes.
+- 8 December, about 7:50 AM: b165764 pushed at his word. Then, at his word, the gif re-recorded as a drilldown
+  (participant listing, measure listing, data table) with orange captions, and the study.builder embed replaced by
+  a script-free table explorer. study.builder's webR demo is parked for a later post about study.builder.
 Also yours, the date above, and the AI note at the end.
 -->
 
@@ -84,20 +90,13 @@ snap <- get_snapshot_data(study, 1)
 nrow(snap$Raw_SUBJ)
 ```
 
-Here's a little data explorer where you can tweak the parameters and see the outputs:
+Here's a little data explorer with the raw tables from one simulated study. Click a domain in the sidebar to see its first few rows:
 
-<div id="datasim-demo" style="margin:1.5rem 0;"></div>
-<script src="https://jwildfire.github.io/study.builder/study.builder.js"></script>
-<script>
-  StudyBuilder.mount('#datasim-demo', {
-    // Opens on a list of ready-made studies; "New study" opens the form.
-    settings: { phase: 'P2', participants: 60, sites: 6, months: 6 }
-  });
-</script>
+{% include datasim-explorer.html %}
 
-<p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This all runs in your browser with <a href="https://docs.r-wasm.org/webr/latest/">webR</a>, and nothing is sent anywhere. A ready-made study opens at once. Press <strong>New study</strong> to pick a size and build your own: the first build downloads R and its packages (about 60 MB, around 20 seconds on a fast connection), and later builds take seconds. It's <a href="https://jwildfire.github.io/study.builder/">study.builder</a>, which runs my own modified copy of datasim 2.1.0, not the released package (more on that copy below).</p>
+<p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This is one snapshot of the shared test data that datasim builds for the <code>{gsm}</code> packages (test data release data-c8b16a00cb99, 7 December 2026): 1,000 participants at 150 sites, 19 raw tables. It shows the first 8 rows of each table, with the full row count beside each domain.</p>
 
-If you'd rather browse the data the released package builds for the `{gsm}` packages, Jon Harmon is adding a [Test Data Explorer](https://gilead-public.github.io/gsm.datasim/pr/221/dev/testdata-explorer/) to the package site. [JEREMY: 7]
+If you want to dig into all of it, Jon Harmon is adding a fuller [Test Data Explorer](https://gilead-public.github.io/gsm.datasim/pr/221/dev/testdata-explorer/) to the package site. [JEREMY: 7]
 
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
@@ -115,8 +114,8 @@ Our strategy so far has been to start with a basic framework and then simulate t
 That gets you more than 20 tables with the right columns and matching keys, and the next one is a spec plus a registry entry. Hand the package a spec with no entry at all, and it will take a best guess from the column names. What the registry can't give you is data that behaves like a trial. Clinical data is complicated and there are a million details to work out. Getting from tables with the right columns to realistic data takes real work, one domain at a time.
 
 <figure style="margin:1.5em 0;">
-  <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html"><img src="/assets/img/gsm-kri-repeat-measurements.gif" alt="The gsm.kri Repeat Measurements report: a study overview of flagged sites for each vital sign, the site table filtered to red flags, one site picked, and that site's participants with the same weight or height recorded at all eight visits." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
-  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">From the study overview to one flagged site, then to its participants' values, visit by visit. Recorded from the <code>{gsm.kri}</code> package site's <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html">example report</a>.</figcaption>
+  <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html"><img src="/assets/img/gsm-kri-repeat-measurements.gif" alt="The gsm.kri Repeat Measurements report, with orange captions: the participant listing, where red tiles mark a vital sign repeated visit after visit; a click on participant S061, which filters the whole report; the measure listing, where S061's weight is 69.8 at all 8 visits; and the data table, with every visit and the repeated values in dark red." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">One participant, three levels down: the participant listing, then that participant's measures, then the raw visits. Recorded from the <code>{gsm.kri}</code> package site's <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html">example report</a>, which runs on datasim's test data; the orange notes are mine.</figcaption>
 </figure>
 
 Vital signs are a good example. The gif above shows the recently released [Repeat Measurements report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html) from `{gsm.kri}`, drawn on datasim data. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
@@ -179,4 +178,4 @@ The next post in the series introduces [`{workr}`](https://github.com/Gilead-Pub
 
 [^fork]: Claude did this on a branch! Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. The copy adds protocol-style visit schedules, treatment arms, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
-[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report, set up the embedded study.builder demo, checked the links and fixed a few typos. [Update this note before publishing to say what Jeremy changed after that.]
+[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report and added its captions, built the table explorer from the package's shared test data, drafted the footnote on coding agents, checked the links and fixed a few typos. [Update this note before publishing to say what Jeremy changed after that.]
