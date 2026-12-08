@@ -1,237 +1,127 @@
 ---
 title: "Why is it so hard to get decent fake clinical trial data?"
 author: "Jeremy Wildfire"
-excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. study.builder simulates a new one in your browser: in layers, on a protocol's schedule, month by month."
-tags: ClinicalTrials OpenSource RBQM SafetyGraphics StudyBuilder SimStudy AI
+excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. Here's how {gsm.datasim} simulates raw trial data instead, one snapshot at a time, and what it takes to make that data realistic."
+tags: ClinicalTrials OpenSource RBQM SimStudy AI
 series: "Sim Study, block by block"
 series_part: 2
 date: "2026-11-25"  # set to the actual publish date (and match the _posts/ filename) when publishing
 ---
 
 <!--
-DRAFT for Jeremy, written overnight on 24-25 November 2026 from his note:
-"Post is about how much of a pain it is to simulate decent study data for development of oss
-clinical trial tools. everyone just pulls from a handful of examples (the phuse example from
-eli lilly) my teams have built at least 4 packages to solve the problem (safetydata, clindata
-and now gsm.datasim)."
+DRAFT. Nothing here is published: it is in _drafts/ on a branch.
+REMOVE THIS COMMENT AND EVERY [JEREMY: ...] AND [TODO ...] MARK BEFORE PUBLISHING: comments show in a page's source.
 
-Updated 25 November, evening, for study.builder v0.3.1 (released that day): protocols and the
-schedule of activities, the Design and Efficacy views, monthly snapshots, arms, lab results
-and ECGs, the three demo pages, and the safety.viz pull request. The limits section is
-rewritten to match.
+History
+- 24-25 November 2026: first draft by Claude from Jeremy's note: "Post is about how much of a pain it is to
+  simulate decent study data for development of oss clinical trial tools. everyone just pulls from a handful of
+  examples (the phuse example from eli lilly) my teams have built at least 4 packages to solve the problem
+  (safetydata, clindata and now gsm.datasim)." Updated 25 and 28 November and 7 December for study.builder
+  v0.3.1, v0.6.1 and v0.8.1; Rho's data library added and a copy edit on 7 December, at Jeremy's word.
+- 7 December, 11:36 PM: Jeremy rewrote the opening and the first half, narrowed the post to raw data generation,
+  outlined the rest as bullet points and TODOs, and asked for the rest to be moved out for later posts.
+- 7-8 December, overnight: Claude filled in the TODOs it could, wrote the {gsm.datasim} and "Making simulated
+  data realistic" sections from Jeremy's bullet points after reading the package's code and history, added the
+  diagram, and moved the study.builder, protocol, snapshot viewer, {workr}, limits and embedding sections out
+  of this file. Jeremy has not read this version.
 
-Updated 28 November for study.builder v0.6.1, as part 2 of the series that opens with
-"Sim Study: a clinical trial you can play" (_drafts/sim-study-a-clinical-trial-you-can-play.md):
-the pages' new names, ten ready-made studies, what phase and area now do, real-looking adverse
-event terms, the efficacy model, the simulator named as a modified copy, and the limits again.
-
-Updated 7 December for study.builder v0.8.1 (released that evening), at Jeremy's word ("go ahead and
-update the blog post to make it current. also add this as another 'test data framework' my team has
-built: https://rhoinc.github.io/data-library/"): Rho's data library added as the first of the four;
-part 1 linked now that it is published; eleven ready-made studies; the SDTM and admiral layers and
-the pharmaverse check page; twelve site metrics and the monitoring study; the limits brought up to
-v0.8.1 (lab dates, the flat data quality metrics, what the SDTM layer lacks). `{safetyData}`'s line
-was checked against its README. `{clindata}`'s line is still from memory.
-
-Copy edited 7 December, late evening, at Jeremy's word: fourteen small wording changes, no fact, link,
-number or code changed.
-
-Things only Jeremy can settle are marked [JEREMY: ...]. Nothing here is published: it is in
-_drafts/ on a branch.
+Still Jeremy's, marked in the text as [JEREMY: ...]
+1. The consent footnote. "Primary use" is not a standard term; the footnote is reworded around consent and reuse.
+2. The pilot study. The source read says Lilly "provided the legacy data" to CDISC's pilot project, so the sentence
+   says that, not "made public". "20 years old" counts from the 2006 submission package. 254 is the number
+   randomized (counted in ADSL); the DM table has 306 with screen failures.
+3. {clindata}: your description is kept. Its README says only "anonymized clinical trial data".
+4. The first bullet of your {gsm.datasim} list. Arms, a protocol's visit schedule, and phase or therapeutic area
+   that shape the data are in your copy only, not in the released package. Said that way here.
+5. "generates all of our test data for OpenRBQM": softened to the shared example data, which is what the
+   packages' own release notes say.
+6. Credits: Zelos Zhu and Laura Maxwell as you wrote them. The package's author list also has Roman Rogoza.
+   "Jon" is taken to be Jon Harmon, the only Jon in the repository.
+7. The vital signs story: you wrote the first version (July), Jon rewrote it (October). Check it reads right.
+8. The demo (your TODO, left as it is), the date above, and the AI note at the end.
 -->
 
-[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/), this post starts to break down how it's built in more detail - starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data. [Footnote: Developing new software typically isn't covered as primary use under patient consent. TODO add links of footnotes explaining the terms and key regulations]. So, you go looking for an example study, and you find the same one everybody else found. You start with that and then, you head down the rabbit hole ... [^ai]
+[Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built in more detail, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
 
 ## The one study we all use
 
-Most of the open-source clinical trial world runs on a single example: the CDISC pilot study, a trial of xanomeline in Alzheimer's disease whose data Eli Lilly made public, and which PHUSE has kept in usable shape for years. [TODO add link to phuse repo]
+Most of the open-source clinical trial world runs on a single example: the CDISC pilot study, a trial of xanomeline in Alzheimer's disease. Eli Lilly provided the data for [CDISC's SDTM/ADaM pilot project](https://github.com/cdisc-org/sdtm-adam-pilot-project), and PHUSE has kept it in [usable shape](https://github.com/phuse-org/phuse-scripts/tree/master/data/sdtm/cdiscpilot01) for years. [JEREMY: 2]
 
-It is a gift, and I've leaned on it for a decade. The demos for the `safety.viz` charts [TODO link] run on it. So does most of pharmaverse. But it is one study: 254 participants, one indication, one design, one set of quirks, and it's XX years old. Every chart we build is tuned, without our meaning to, to that one study.
+It is a gift, and I've leaned on it for a decade. The demos for the [safety.viz](https://jwildfire.github.io/safety.viz/) charts run on it. So does most of pharmaverse. But it is one study: 254 participants, one indication, one design, one set of quirks, and it's about 20 years old. Every chart we build is tuned, without our meaning to, to that one study.
 
 And it stops where the public release stops. There are no site-level operational data, so it is of limited use for risk-based monitoring. There is one snapshot, so you can't watch a study grow. If you want a Phase 1 oncology study with twelve sites, you are out of luck.
 
-My teams have tried to expand the universe of development data several times over the years: [TODO add links to all]
+My teams have tried to expand the universe of development data several times over the years:
 
-- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some basic hand-rolled simulatations, some published and released, in SDTM, ADaM and the shapes each chart wanted.
+- **Rho's [data library](https://rhoinc.github.io/data-library/)** came first: a public set of datasets we used to test our graphics at Rho, some basic hand-rolled simulations, some published and released, in SDTM, ADaM and the shapes each chart wanted.
 - **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot study's SDTM and ADaM data for R, so `{safetyGraphics}` had something to open on.
-- **`{clindata}`** was raw data for a new one-off trial that combines data from pooled and annonomized studies with simulated operational (e.g. Queries) and metadata (e.g. Site characteristics). This expands the upon the domains provided in the CDISC Lily study in several ways are useful for monitoring tools[Footnote: we used this clindata to test the first several iterations of {gsm}]. 
+- **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** was raw data for a new one-off trial that combines data from pooled and anonymized studies with simulated operational data (e.g. queries) and metadata (e.g. site characteristics). This expands on the domains in the CDISC pilot study in several ways that are useful for monitoring tools.[^clindata] [JEREMY: 3]
 
-While I do think `{clindata}` offered some useful improvements over the xanomeline baseline, these were all stopgap solutions the we built so that we could build specific projects. None were close to serving as a dynamic source for test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew {clindata} and moved towards a more flexible framework. 
+While I do think `{clindata}` offered some useful improvements over the xanomeline baseline, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.
 
 ## {gsm.datasim}
 
-{gsm.datasim} is our latest attempt at a raw data simulation framework. The package adds a bunch of features that aren't available in the static anonomyzed studies above: 
+[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) is our latest attempt at a raw data simulation framework. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
 
-- configurable study metadata including arms, visit schedule, population, etc
-- extensible domains 
-- timed data snapshots
-- dynamic data pipelines
-[TODO: review datasim in detail and build out this list]
+```r
+study <- quick_longitudinal_study(
+  study_name       = "DEMO-001",
+  participants     = 200,
+  sites            = 15,
+  months_duration  = 6,
+  study_type       = "standard"
+)
+snap <- get_snapshot_data(study, 1)
+nrow(snap$Raw_SUBJ)
+```
 
-The pacakge generates all of our test data for OpenRBQM and is the core engine driving the data engine in sim.study [Footnote desribe the fork]. We've got extensive documentation on the package site [TODO add data]
+The package adds a bunch of features that aren't available in the static anonymized studies above:
 
-I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package including Zelos Zhu and Laura Maxwell (the lead developer of v2) from Atorus.  
+- **A study the size you want.** You pick the number of participants and sites, how many snapshots there are, how far apart they are, and which domains to include.
+- **Extensible domains.** About two dozen come built in, from participants, sites and visits to adverse events, labs, vital signs, protocol deviations, queries and data entry. The columns for each one come from the same YAML specs our monitoring pipeline reads, so a new domain is a spec plus a short registry entry.
+- **Timed data snapshots.** The study grows month by month. Each snapshot builds on the one before it, so participants, sites and enrollment carry forward.
+- **Data pipelines.** The same YAML workflows that run `{gsm}`'s metrics and reports can run on every snapshot, so you can get analysis and reporting output right next to the raw data.
 
-[TODO: add a demo allowing users to explore a standard datasim study snapshot by snasphot and domain by domain - probably using a tweaked version of study.builder's overview tool. Might want to work on some improvements there too ...]
+What the released package doesn't have yet: treatment arms, a protocol's visit schedule, or a phase and therapeutic area that change the data. Those are in the copy that Sim Study runs.[^fork] [JEREMY: 4]
+
+The package builds the shared example data that the OpenRBQM packages are tested and documented with, and it is the core of the data engine in Sim Study. [JEREMY: 5] We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
+
+I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell (the lead developer of v2) from [Atorus](https://www.atorusresearch.com). [JEREMY: 6]
+
+[TODO: add a demo allowing users to explore a standard datasim study snapshot by snapshot and domain by domain - probably using a tweaked version of study.builder's overview tool. Might want to work on some improvements there too ...]
 
 ## Making simulated data realistic
 
-- gsm.datasim provides the toolkit, but that's just the first step. 
-- making realitic test data needs work
-- describe the process for the vitals sign domain (credit Jon)
-- There's lots more to do, but AI agents have become really good at this, and I've got lots of ideas for next steps in sim.study ... 
+`{gsm.datasim}` provides the toolkit, but that's just the first step. Getting from tables with the right columns to data that behaves like a trial takes real work, one domain at a time.
 
-## Whats next
+Vital signs are a good example. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up again and again, and we had no data to test them on. I wrote [the first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115): eight vitals, each one an independent random draw, with about one value in ten copied from an earlier visit. It was too simple. The metrics look for *consecutive* identical values, so my scattered copies scored near zero and every site looked the same.
 
-This post describes how sim.study generates raw data, the next step is to integrate the upstream and downstream data streams that are needed for an end-to-end trial simulation. 
+Jon Harmon [fixed that](https://github.com/Gilead-Public/gsm.datasim/pull/148). Now each site gets a risk band (red, amber or normal) that it keeps for the life of the study, and the repeated runs are built on purpose, at a set rate for each band, instead of being left to chance. Vital sign dates follow the visit schedule. And the tests count the repeats a second, independent way to check the first. [JEREMY: 7]
 
-[TODO add a diagram showing M11 -> Raw data (this post) -> Standard CDISC data with {workr} (Raw+, SDTM,ADAM) -> ARD Data]
+That makes the data realistic in one specific way: a monitoring tool has something to find, and it finds it at the same sites month after month. It's still not real data. A participant's blood pressure doesn't trend from visit to visit, and it doesn't move with their weight or their pulse.
 
-The next post in the series introduces {workr} and shows a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline, then we'll dig in to more details about how a simulated study can add data from other domains using these tools. 
+There's lots more to do, but AI agents have become really good at this, and I've got lots of ideas for next steps in Sim Study ...
 
+## What's next
 
-_______________
+This post describes how Sim Study generates raw data. The next step is to integrate the upstream and downstream data streams that are needed for an end-to-end trial simulation.
 
-[TODO - reserve the rest of this for future posts]
-I think the outline is likely to be something like
+<div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
+  <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.75;"><strong>Protocol</strong><br>ICH M11</div>
+  <div style="align-self:center;" aria-hidden="true">&rarr;</div>
+  <div style="flex:1 1 8rem;border:3px solid currentColor;border-radius:6px;padding:0.6rem;"><strong>Raw data</strong><br>{gsm.datasim}<br><em>this post</em></div>
+  <div style="align-self:center;" aria-hidden="true">&rarr;</div>
+  <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.75;"><strong>Standard data</strong><br>{workr}<br>Raw+, SDTM, ADaM</div>
+  <div style="align-self:center;" aria-hidden="true">&rarr;</div>
+  <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.75;"><strong>Results</strong><br>ARD</div>
+</div>
 
-1 - {sim.study} (out)
-2 - data.sim (this post)
-3 - workr (next week)
-4 - protocol model + study.builder
-5 - gsm pipeline (metrics + reporting layer + study snapshots)
-7 - reporting layer (gsm reports, safety.viz)
-8 - study configuration 
-9 - grail and actions 
+The next post in the series introduces [`{workr}`](https://github.com/Gilead-Public/workr) and shows how a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline. Then we'll dig into more detail about how a simulated study can add data from other domains using these tools.
 
-## study.builder
+[^consent]: Participants consent to specific uses of their data, and research and data-protection rules generally restrict reusing identifiable data beyond what that consent covers (see [45 CFR 46.116](https://www.law.cornell.edu/cfr/text/45/46.116) in the US and [GDPR Article 5(1)(b)](https://gdpr-info.eu/art-5-gdpr/) in Europe). Developing new software typically isn't one of the uses a trial's consent covers, so most teams keep real participant data out of it. [JEREMY: 1]
 
-Each one solved the problem in front of us and left the next one open. Simulated data is easy to make and hard to make *decent*: the tables have to agree with each other, the dates have to make sense, and somebody has to turn the raw tables into the shapes each tool actually reads.So here is attempt number five, and the first one you can use without installing anything.
+[^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
 
-> **study.builder simulates a clinical trial in your browser and hands the data to any page.**
+[^fork]: Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. I changed the copy in November 2026 to add treatment arms, protocol-style visit schedules, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
-It has three parts, and each has [a page of its own](https://jwildfire.github.io/study.builder/):
-
-- A [**study list**](https://jwildfire.github.io/study.builder/studies.html): the studies you can have. Eleven come ready-made and open at once.
-- A [**study builder**](https://jwildfire.github.io/study.builder/builder.html): describe a trial and press Build.
-- A [**study viewer**](https://jwildfire.github.io/study.builder/study.html): one study, looked through, table by table and participant by participant.
-
-All three together, right here:
-
-<div id="study-builder-demo" style="margin: 1.5rem 0;"></div>
-<script src="https://jwildfire.github.io/study.builder/study.builder.js"></script>
-<script>
-  StudyBuilder.mount('#study-builder-demo', {
-    // A small study, so the first build is quick.
-    settings: { phase: 'P1', participants: 40, sites: 4, months: 6 }
-  });
-</script>
-
-Opening a ready-made study takes a second. The first build takes about a minute, because it downloads R itself (about 55 MB) and starts it in the page. After that a study takes a few seconds. No study data is sent anywhere; it all runs on your machine.
-
-What you get back is a study in layers:
-
-| Layer | What it is |
-|---|---|
-| **Raw** | Up to 20 domains, as a study database would give them: participants, sites, visits, adverse events, labs, vital signs, ECGs, deviations and more |
-| **Raw.RBQM** | What `{gsm}`'s own mapping changes in raw, ready for its site metrics |
-| **ADaM** | Analysis-ready tables for charts of participants: ADSL, ADAE, ADLB, ADVS, ADEG, and ADQS when a score is simulated |
-| **SDTM** | Tabulation tables by pharmaverse's `{sdtm.oak}`: DM, AE and LB. Only when you ask for it |
-| **ADaM (admiral)** | Analysis tables by pharmaverse's `{admiral}`, built from that SDTM: ADSL, ADAE, ADLB and a Hy's Law table. Only when you ask for it |
-| **Analysis** | Statistics worked out from the data: up to twelve site-level risk metrics, adverse events by arm, and efficacy by arm with a model |
-| **Reporting** | Results in the shape a chart reads |
-
-Two of those layers are new. Last time I said I'd likely start by adding SDTM and ADaM pipelines from pharmaverse, and they are in: press SDTM or ADaM (admiral) before you build. They sit beside the light ADaM tables, not in place of them, and there is [a page](https://jwildfire.github.io/study.builder/pharmaverse.html) that runs the same functions on pharmaverse's own example data and compares the results.
-
-The site metrics grew too. `{gsm}` has twelve, and four of them read queries, data entry and data changes. One ready-made study, built for monitoring, carries those three tables, so all twelve run on it. Every other study gets eight.
-
-Every table says which workflow built it and what that workflow read. Every study comes with a manifest, with a checksum for each table and one key for the whole study, so the same seed always gives the same study.
-
-## Give it a protocol
-
-A size and a phase make a generic study. A protocol makes a particular one.
-
-Open a [CDISC USDM](https://www.cdisc.org/usdm) study definition, the data form of an ICH M11 protocol, and the builder reads its schedule of activities: every visit, its study day and window, and what is collected there. Visits, vital signs and labs are then simulated on that schedule. You can change a visit's day or untick an activity before you build.
-
-The pilot study's own protocol comes ready-made, which closes a small loop: the one study we all use is now also the first protocol this can follow. Four more of CDISC's example protocols come ready-made too, and each has a study already built on it. Open one in the [study viewer](https://jwildfire.github.io/study.builder/study.html):
-
-- **Design** holds the protocol as it was read, and the schedule: the grid of visits and activities the build followed.
-- **Reporting** holds efficacy, a score simulated by arm, ending in an analysis of covariance against placebo. The protocol says which score and where it is measured. The size of the effect is yours to type, because no protocol standard carries it; for the pilot, the 3.0 point difference and the 6.5 standard deviation come from the protocol's own sample size sentence.
-
-A study built on a real protocol is still made up, and its name says so: each one starts `SIM-`.
-
-## Watch it grow
-
-`{gsm.datasim}` makes a study one snapshot a month. Ask for every month and the study viewer gets a snapshot picker: the same study as it stood at month two, with 24 participants, or at month seven, with 120. Every layer is rebuilt for each snapshot, site metrics included. That is the thing the pilot study can never give you.
-
-## Standing on two packages
-
-study.builder is a thin layer over two things my team at Gilead has open-sourced.
-
-**[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim)** does the simulating. It is plain R with no compiled code, which turns out to matter: it runs in the browser as it is, through [webR](https://docs.r-wasm.org/webr/latest/). The rule I've held to is that the builder makes no data. Every row is the simulator's; the builder is screens and glue.
-
-One caveat. What study.builder runs is a modified copy of `{gsm.datasim}` 2.1.0: the released simulator, plus protocol schedules, arms, lab results, ECGs, scores and a little shaping by phase and area. Those additions are mine, kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim), and have not been reviewed by the simulator's maintainers. Every page of study.builder says so. [JEREMY: this is how the app and its README word it since v0.5.1. Change it here if you want it said differently, or if the additions have been proposed at Gilead by the time you publish.]
-
-**[`{workr}`](https://github.com/Gilead-Public/workr)** does everything after that. It is a very simple pipeline framework: a workflow is a YAML file that says which tables it reads and which steps it runs. We built it for `{gsm}` and expected to replace it with a "real" pipeline tool. We never did. In study.builder, every table that isn't raw is made by a `{workr}` workflow, so the answer to "where did this column come from?" is always a file you can read.
-
-That last part is the bit I'm most pleased with. The ADaM tables here are not written by code buried in a package. Each one is a short workflow file, and each column in it says where it came from and how.
-
-## What it is not
-
-I want to be straight about the limits, because fake data that oversells itself is worse than none.
-
-- Every row is synthetic. A flag on a simulated site says nothing about any real one.
-- Phase and therapeutic area shape the results a little: how often a lab is out of range, which adverse events are more common, how many are serious. The sizes are guesses at what is believable. They are not fitted to data and no clinician has reviewed them.
-- The simulator names three therapeutic areas. A study built on an Alzheimer's protocol still says "Oncology".
-- Arms, lab results and ECGs are simulated simply: a few participants on an active arm have a rise in liver tests, creatinine or QTc. A lab's toxicity grade is not worked out from its result.
-- Adverse event terms are a short list written by hand. They read like real terms, and they are not MedDRA.
-- Efficacy is one score by arm and visit, with one model at the last visit. Nothing is adjusted for more than one comparison.
-- Nobody leaves the study early unless you ask for a share of them to, and then who leaves does not depend on how they are doing.
-- The ADaM tables are a light form: enough for a chart, not for a submission. The SDTM layer is three domains, with no define.xml and no transport file.
-- In a study built from a size and a phase, the raw labs table dates every result at a monthly snapshot, not at its visit, and most visits fall after the last snapshot. The SDTM and admiral tables read each lab's date from its visit instead. A study built on a protocol has the right lab dates all the way down.
-- The four data quality metrics are flat. The simulator makes queries, data entry and data changes alike at every site, so nothing is ever flagged on them. They show that the workflows run.
-- It is experimental. Nothing here is qualified.
-
-Most of those are gaps in what we simulate, not in the idea, and they are next on the list.
-
-## Use it in your own tool
-
-This is the part I'd most like other people to pick up. One script gives any page a study:
-
-```html
-<script src="https://jwildfire.github.io/study.builder/study.builder.js"></script>
-<script type="module">
-  const study = await StudyBuilder.buildStudy({ participants: 200, sites: 15, months: 6 });
-  study.table('adam', 'ADAE').text; // a CSV, ready for your chart
-</script>
-```
-
-Or show one study in your own page, with no builder around it:
-
-```html
-<div id="study"></div>
-<script type="module">
-  const [preset] = await StudyBuilder.fetchPresets(
-    'https://jwildfire.github.io/study.builder/presets/index.json'
-  );
-  const { study } = await StudyBuilder.openPreset(preset);
-  StudyBuilder.mountStudy('#study', { study });
-</script>
-```
-
-There is also one list of every ready-made study, for a page that only wants to offer a choice:
-
-```js
-const studies = await StudyBuilder.listStudies(
-  'https://jwildfire.github.io/study.builder/studies/index.json'
-);
-const { study } = await StudyBuilder.openListed(studies[0]);
-```
-
-That is how [Sim Study](https://jwildfire.github.io/sim.study/) fills its Study menu, and how [study.viz](https://jwildfire.github.io/study.viz/) puts simulated studies beside the pilot study under `safety.viz`'s charts.
-
-If you maintain an open-source clinical trial tool and you are tired of the pilot study, try pointing it at this. Tell me what's missing. The code is at [github.com/jwildfire/study.builder](https://github.com/jwildfire/study.builder).
-
-[JEREMY: closing. A line on where this goes next (safety.viz adoption, the working group), if you want one.]
-
-[^ai]: **AI collaboration note** — Jeremy gave the idea and the outline for this post in a few lines of chat: the pain of simulating study data, the one example everyone uses, and the packages his teams have built. Claude Code (using Fable 5.2) wrote this draft overnight from those lines and from the study.builder repository, which it had also built that week on Jeremy's direction, updated it the next evening after study.builder v0.3.1 was released, and again on 28 November for v0.6.1, when it became part 2 of this series. On 7 December Jeremy asked for it to be brought up to v0.8.1 and named Rho's data library as a fourth framework; Claude checked each statement against that release and made those changes. Jeremy has not yet edited it. [Update this note before publishing to say what Jeremy changed.]
+[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, and outlined the rest as bullet points and to-dos. Claude then looked up the links and footnotes, read the `{gsm.datasim}` code and its history, wrote the `{gsm.datasim}` and "Making simulated data realistic" sections from Jeremy's bullet points, and drew the diagram. [Update this note before publishing to say what Jeremy changed after that. As of this draft he has not read those sections.]
