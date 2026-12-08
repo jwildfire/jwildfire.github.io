@@ -32,13 +32,21 @@ History
 - 8 December, about 7:05 AM: Jeremy answered four questions. "datasim" is the nickname in running text; the vital
   signs credit stays as written; four rewordings accepted (Lilly "provided the data", the consent footnote,
   "the shared example data", the table's reasons) and their marks removed.
+- 8 December, 7:20 to 7:29 AM: Jeremy's two commits ("more tweaks", "add demo placeholders"), then a Claude Opus 5.5
+  worker at his word ("handoff to an opus 5.5 for the last tweaks"): the repeat measurements gif (recorded from the
+  public gsm.kri example page), the study.builder embed for the explorer placeholder, the link for the report,
+  his footnote stub made a footnote, typos, link check. Not built with Jekyll.
 
 Still Jeremy's, marked in the text as [JEREMY: n]
 3. {clindata}: "pools anonymized data across three studies" is your statement; its README says only
    "anonymized clinical trial data". First release on GitHub: February 2022.
 4. "Our strategy so far ...": your todo said "I believe". Confirm that is the strategy.
 6. Credits: Zelos Zhu and Laura Maxwell as you wrote them. The package's author list also has Roman Rogoza.
-Also yours: the screenshot and the demo (your TODOs, left in place), the date above, and the AI note at the end.
+7. The explorer demo: Jon Harmon's Test Data Explorer (gsm.datasim pull request 221) is public but not merged, lives
+   on a pull request preview address that will move when it merges, and only browses the prebuilt test data (no
+   settings, no R in the page). So the demo is study.builder's embed (webR, your modified copy, said so in the
+   caption), and Jon's explorer gets one line and a link. Swap, keep, or drop the line; fix the link after it merges.
+Also yours: the footnote on coding agents (your stub, marked TODO), the date above, and the AI note at the end.
 -->
 
 [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
@@ -73,9 +81,20 @@ snap <- get_snapshot_data(study, 1)
 nrow(snap$Raw_SUBJ)
 ```
 
-Here's a little data explorer where you can tweak the parameters and see the outputs: 
+Here's a little data explorer where you can tweak the parameters and see the outputs:
 
-[Add a WASM data explorer with header letting you configure the study, a sidebar showing the domains and a table letting users explore.]
+<div id="datasim-demo" style="margin:1.5rem 0;"></div>
+<script src="https://jwildfire.github.io/study.builder/study.builder.js"></script>
+<script>
+  StudyBuilder.mount('#datasim-demo', {
+    // Opens on a list of ready-made studies; "New study" opens the form.
+    settings: { phase: 'P2', participants: 60, sites: 6, months: 6 }
+  });
+</script>
+
+<p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This all runs in your browser with <a href="https://docs.r-wasm.org/webr/latest/">webR</a>, and nothing is sent anywhere. A ready-made study opens at once. Press <strong>New study</strong> to pick a size and build your own: the first build downloads R and its packages (about 60 MB, around 20 seconds on a fast connection), and later builds take seconds. It's <a href="https://jwildfire.github.io/study.builder/">study.builder</a>, which runs my own modified copy of datasim 2.1.0, not the released package (more on that copy below).</p>
+
+If you'd rather browse the data the released package builds for the `{gsm}` packages, Jon Harmon is adding a [Test Data Explorer](https://gilead-public.github.io/gsm.datasim/pr/221/dev/testdata-explorer/) to the package site. [JEREMY: 7]
 
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
@@ -92,9 +111,12 @@ Our strategy so far has been to start with a basic framework and then simulate t
 
 That gets you more than 20 tables with the right columns and matching keys, and the next one is a spec plus a registry entry. Hand the package a spec with no entry at all, and it will take a best guess from the column names. What the registry can't give you is data that behaves like a trial. Clinical data is complicated and there are a million details to work out. Getting from tables with the right columns to realistic data takes real work, one domain at a time.
 
-[TODO: create a gif showing the repeat measures report in action]
+<figure style="margin:1.5em 0;">
+  <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html"><img src="/assets/img/gsm-kri-repeat-measurements.gif" alt="The gsm.kri Repeat Measurements report: a study overview of flagged sites for each vital sign, the site table filtered to red flags, one site picked, and that site's participants with the same weight or height recorded at all eight visits." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">From the study overview to one flagged site, then to its participants' values, visit by visit. Recorded from the <code>{gsm.kri}</code> package site's <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html">example report</a>.</figcaption>
+</figure>
 
-Vital signs are a good example. The gif above shows the recently released repeat measures report from gsm.kri drawn on gsm.datasim data. [add link] This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
+Vital signs are a good example. The gif above shows the recently released [Repeat Measurements report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html) from `{gsm.kri}`, drawn on datasim data. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
 
 
 ## From random to realistic
@@ -110,7 +132,7 @@ Here's how I'd compare the pilot and datasim:
 | | The pilot | datasim |
 |---|---|---|
 | **Validity** | 🟡 Yellow. It's a real study and most of the core domains are there. But it's 20 years old with a fixed set of domains, so it won't work if you need more recent data standards or other domains. | 🟢 Green. The tables and columns come from the same specs our tools read. |
-| **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[Footnote: Fortunately, this is exactly where coding agents accel ... ] |
+| **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[^agents] |
 | **Extensibility** | 🔴 Red. None. | 🟡 Yellow. New domains and study sizes are easy. Different kinds of studies, missing data and dynamic simulation are harder. |
 
 I think datasim is a great start. It's allowed us to test our monitoring framework on longitudinal clinical trial data with all of the correct tables and columns. When needed, we can go in and create highly custom domain-level data that is quite realistic, but it's a time-consuming process, and there's really no great way to have a lot of different scenarios.
@@ -122,11 +144,11 @@ There's room for a ton of improvement. Things that I've at least thought about i
 - Visit-by-visit simulation
 - Adding an API or MCP server for more reactive applications
 - Adding support for study configuration via the M11 protocol model[^fork]
-- Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning. 
+- Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
 
 There's lots more to do, and the team should have some more details about the inner workings of datasim in the coming months.
 
-## What's Next: From Raw Data to a full study 
+## What's next: from raw data to a full study
 
 This post describes how {gsm.datasim} generates the raw data used in Sim Study. The next posts will describe how to create upstream and downstream data pipelines that are needed for an end-to-end trial simulation.
 
@@ -150,6 +172,8 @@ The next post in the series introduces [`{workr}`](https://github.com/Gilead-Pub
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
 
+[^agents]: Fortunately, this is exactly where coding agents excel ... [TODO: Jeremy to finish this footnote]
+
 [^fork]: Claude did this on a branch! Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. The copy adds protocol-style visit schedules, treatment arms, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
-[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. [Update this note before publishing to say what Jeremy changed after that.]
+[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report, set up the embedded study.builder demo, checked the links and fixed a few typos. [Update this note before publishing to say what Jeremy changed after that.]
