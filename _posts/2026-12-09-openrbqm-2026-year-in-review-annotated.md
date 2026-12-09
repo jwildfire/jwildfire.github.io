@@ -6,7 +6,7 @@ tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
 date: "2026-12-09"
 ---
 
-We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and we've done so much this year that I'd kind of forgotten about a lot of it! This post is an annotated version of the deck I presented. Let's get into it![^slides]
+We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and we've done so much this year that I'd kind of forgotten about a lot of it! This post is an annotated version of [the deck](https://openrbqm.github.io/slides/year-in-review/2026/) I presented. Let's get into it![^slides]
 
 [![OpenRBQM: 2026 Year in Review. Releases, pull requests, new metrics, new reports. December 2026, data through December 3, 2026.](/assets/img/openrbqm-2026-year-in-review/slide-01.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#1)
 
