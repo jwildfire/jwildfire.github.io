@@ -110,9 +110,9 @@ We're not done yet. A few big things are in review for our Q4 release, and you c
 
 The [action-weighted Site Risk Score](https://gilead-public.github.io/gsm.kri/pr/281/dev/examples/Example_SiteReport.html) ([pull request](https://github.com/Gilead-Public/gsm.kri/pull/281)) adjusts each site's risk score for its open and recent actions, and shows the original and adjusted scores side by side, with recent actions highlighted. If a team is already acting on a risk, the score should say so.
 
-[![gsm.dash CTQ Oversight Dashboard, in review: one portfolio table across studies and metrics, on simulated data.](/assets/img/openrbqm-2026-year-in-review/slide-15.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#15)
+[![Animated tour, with short notes from Orange the cat, through the gsm.dash CTQ Oversight Dashboard preview: the portfolio is grouped by therapeutic area, then one study opens into its own view.](https://openrbqm.github.io/slides/year-in-review/2026/img/gsm-dash.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#15)
 
-And the [gsm.dash CTQ Oversight Dashboard](https://gilead-public.github.io/gsm.dash/preview/portfolio.html) ([pull request](https://github.com/Gilead-Public/gsm.dash/pull/57)): one portfolio table across studies and metrics, with study views underneath, covering 20 metrics.
+And the [gsm.dash CTQ Oversight Dashboard](https://gilead-public.github.io/gsm.dash/preview/portfolio.html) ([pull request](https://github.com/Gilead-Public/gsm.dash/pull/57)): one portfolio table across studies and 20 metrics. You can group the studies, here by therapeutic area, then drill down to any study for a card on each CTQ metric.
 
 That's the year. Thanks to everyone on the team, and to our collaborators in the IMPALA Consortium and the PHUSE working group. If you want to get involved, everything is on [openrbqm.github.io](https://openrbqm.github.io/).[^ai]
 
