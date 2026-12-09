@@ -19,7 +19,7 @@ The headline numbers, for people who use these tools for central monitoring:
 - **28 new metrics.** Nine released in [gsm.kri](https://gilead-public.github.io/gsm.kri/), four more coming in Q4, and 15 from the community.
 - **10 new reports.** Four released, four coming in Q4, and two from the community.
 - **7 presentations.** Two of them won best in stream at PHUSE US Connect.
-- **61 open-source releases** and 1,340 merged pull requests.
+- **61 open-source releases** and 1,340 merged pull requests (across public and internal repos).
 
 The pink everywhere in this deck is the work from the community. The development team at Gilead is still leading development of the core {gsm} pipeline, but this year the RBQM team from [IMPALA Consortium](https://github.com/IMPALA-Consortium) has also made all of thier tools available as part of the {gsm} ecosystem! More than half of this year's new metrics came from outside our Gilead team, which is exactly what we hoped for when we made all of this open source! Very excited to build upon this collaboration and do even more with the IMPALA team in 2027. 
 
@@ -76,7 +76,11 @@ We also got out and talked about this work a lot:
 
 Behind the scenes, the pace picked up a lot. We shipped 61 open-source releases across the gsm packages, with gsm.kri leading at ten, plus five from the community. Our releases ship with their qualification evidence, built by [qcthat](https://gilead-public.github.io/qcthat/).
 
-Merged pull requests went from about 50 a month in Q1 to about 250 a month in October and November, 4.7 times as many. A lot of that is coding agents, which we adopted across the team in Q2; I talked about how we use them in [my keynote](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html). People still own the process and every deliverable. The agents just let us get a lot more done.
+Merged pull requests went from about 50 a month in Q1 to about 250 a month in October and November, 4.7 times as many. These counts cover all 23 core gsm repositories, public and internal.
+
+The automation bars are pull requests opened by bots rather than people, and they're most of the jump since September. Most come from bots that save routine data snapshots and planning updates in an internal project-tracking repo. The rest are routine maintenance, like dependency and workflow updates, which a person still merges.
+
+Pull requests opened by people more than doubled too. A lot of that is coding agents, which we adopted across the team in Q2; I talked about how we use them in [my keynote](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html). People still own the process and every deliverable. The agents just let us get a lot more done.
 
 [![Examples: the four new gsm.kri reports, live, built from simulated data.](/assets/img/openrbqm-2026-year-in-review/slide-08.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#8)
 
