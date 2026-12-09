@@ -6,11 +6,11 @@ tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
 date: "2026-12-09"
 ---
 
-We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and as it turns out, we did a lot this year! This post is an annotated version of the deck I presented. Let's get into it![^slides]
+We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and we've done so much this year that I'd kind of forgotten about a lot of it! This post is an annotated version of the deck I presented. Let's get into it![^slides]
 
 [![OpenRBQM: 2026 Year in Review. Releases, pull requests, new metrics, new reports. December 2026, data through December 3, 2026.](/assets/img/openrbqm-2026-year-in-review/slide-01.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#1)
 
-It's been a huge year for OpenRBQM, with tons of improvements released in the open source {gsm} packages the monitoring framework, a bunch of well-received talks and our first robust external collaboration. Everything here is public, and the numbers come straight from GitHub, through December 3.[^q4]
+It's been a huge year for OpenRBQM, with tons of improvements released in the open source {gsm} packages, a bunch of well-received talks and our first robust external collaboration. Everything here is public, and the numbers come straight from GitHub, through December 3.[^q4]
 
 [![What's new for central monitoring: 28 metrics (9 released, 4 in Q4, 15 community), 10 reports (4 released, 4 in Q4, 2 community), 7 presentations (2 best in stream, 1 community) and 61 open-source releases (56 gsm, 5 community, 1,340 PRs).](/assets/img/openrbqm-2026-year-in-review/slide-02.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#2)
 
@@ -21,7 +21,7 @@ The headline numbers, for people who use these tools for central monitoring:
 - **7 presentations.** Two of them won best in stream at PHUSE US Connect.
 - **61 open-source releases** and 1,340 merged pull requests (across public and internal repos).
 
-The pink everywhere in this deck is the work from the community. The development team at Gilead is still leading development of the core {gsm} pipeline, but this year the RBQM team from [IMPALA Consortium](https://github.com/IMPALA-Consortium) has also made all of their tools available as part of the {gsm} ecosystem! More than half of this year's new metrics came from outside our Gilead team, which is exactly what we hoped for when we made all of this open source! Very excited to build upon this collaboration and do even more with the IMPALA team in 2027. 
+The pink everywhere in this deck is the work from the community. The development team at Gilead is still leading development of the core {gsm} pipeline, but this year the RBQM team from the [IMPALA Consortium](https://github.com/IMPALA-Consortium) has also made all of their tools available as part of the {gsm} ecosystem! More than half of this year's new metrics came from outside the Gilead team, which is exactly what we hoped for when we made all of this open source! Very excited to build upon this collaboration and do even more with IMPALA in 2027. 
 
 [![28 new metrics: 9 released in gsm.kri, 4 coming in Q4, 15 from the community. A table of each metric with its ID, levels and release.](/assets/img/openrbqm-2026-year-in-review/slide-03.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#3)
 
@@ -84,7 +84,7 @@ Pull requests opened by people more than doubled too. A lot of that is coding ag
 
 [![Examples: the four new gsm.kri reports, live, built from simulated data.](/assets/img/openrbqm-2026-year-in-review/slide-08.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#8)
 
-Now the fun part: the four new gsm.kri reports, live. All of them run on simulated data, so you can click around as much as you like. Orange, our cat and longtime collaborator, adds a few notes along the way.
+Now the fun part: the four new gsm.kri reports, live. All of them run on simulated data, so you can click around as much as you like. OrangeBot [Add a link to the about page on jwildfire.github.io] adds a few notes along the way.
 
 [![Animated tour, with short notes from Orange the cat, through the Eligibility (CTQ) example report.](https://openrbqm.github.io/slides/year-in-review/2026/img/eligibility.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#9)
 
