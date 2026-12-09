@@ -78,7 +78,7 @@ Behind the scenes, the pace picked up a lot. We shipped 61 open-source releases 
 
 Merged pull requests went from about 50 a month in Q1 to about 250 a month in October and November, 4.7 times as many. These counts cover all 23 core gsm repositories, public and internal.
 
-The automation bars are pull requests opened by bots rather than people, and they're most of the jump since September. Most come from bots that save routine data snapshots and planning updates in an internal project-tracking repo. The rest are routine maintenance, like dependency and workflow updates, which a person still merges.
+The purple "opened by bots" bars are pull requests a bot opened rather than a person, and they're most of the jump since September. Most come from bots that save routine data snapshots and planning updates in an internal project-tracking repo. The rest are routine maintenance, like dependency and workflow updates, which a person still merges.
 
 Pull requests opened by people more than doubled too. A lot of that is coding agents, which we adopted across the team in Q2; I talked about how we use them in [my keynote](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html). People still own the process and every deliverable. The agents just let us get a lot more done.
 
