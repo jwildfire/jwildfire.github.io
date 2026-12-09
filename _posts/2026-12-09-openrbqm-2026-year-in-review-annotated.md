@@ -6,11 +6,11 @@ tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
 date: "2026-12-09"
 ---
 
-We had our Year in Review meeting for the Phuse OpenRBQM working group [Add phuse working group page link] this morning, and as it turns out, we did a lot this year! This post is an annotated version of the deck I presented. Let's get into it! [Footnote: The slides live on the OpenRBQM site: [OpenRBQM: 2026 Year in Review](https://openrbqm.github.io/slides/year-in-review/2026/) (arrow keys to move; each image below links to its slide). Same format as [my keynote post](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html), which I borrowed from Simon Willison's [annotated talks](https://simonwillison.net/tags/annotated-talks/).]
+We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and as it turns out, we did a lot this year! This post is an annotated version of the deck I presented. Let's get into it![^slides]
 
 [![OpenRBQM: 2026 Year in Review. Releases, pull requests, new metrics, new reports. December 2026, data through December 3, 2026.](/assets/img/openrbqm-2026-year-in-review/slide-01.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#1)
 
-It's been a huge year for OpenRBQM, with tons of improvements released in the open source {gsm} packages the monitoring framework, a bunch of well-recieved talks and our first robust external collaboration. Everything here is public, and the numbers come straight from GitHub, through December 3. [Footnote: I've noted some planned Q4 releases here as well. I'll try to remember to update after those go out!]
+It's been a huge year for OpenRBQM, with tons of improvements released in the open source {gsm} packages the monitoring framework, a bunch of well-received talks and our first robust external collaboration. Everything here is public, and the numbers come straight from GitHub, through December 3.[^q4]
 
 [![What's new for central monitoring: 28 metrics (9 released, 4 in Q4, 15 community), 10 reports (4 released, 4 in Q4, 2 community), 7 presentations (2 best in stream, 1 community) and 61 open-source releases (56 gsm, 5 community, 1,340 PRs).](/assets/img/openrbqm-2026-year-in-review/slide-02.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#2)
 
@@ -21,20 +21,20 @@ The headline numbers, for people who use these tools for central monitoring:
 - **7 presentations.** Two of them won best in stream at PHUSE US Connect.
 - **61 open-source releases** and 1,340 merged pull requests (across public and internal repos).
 
-The pink everywhere in this deck is the work from the community. The development team at Gilead is still leading development of the core {gsm} pipeline, but this year the RBQM team from [IMPALA Consortium](https://github.com/IMPALA-Consortium) has also made all of thier tools available as part of the {gsm} ecosystem! More than half of this year's new metrics came from outside our Gilead team, which is exactly what we hoped for when we made all of this open source! Very excited to build upon this collaboration and do even more with the IMPALA team in 2027. 
+The pink everywhere in this deck is the work from the community. The development team at Gilead is still leading development of the core {gsm} pipeline, but this year the RBQM team from [IMPALA Consortium](https://github.com/IMPALA-Consortium) has also made all of their tools available as part of the {gsm} ecosystem! More than half of this year's new metrics came from outside our Gilead team, which is exactly what we hoped for when we made all of this open source! Very excited to build upon this collaboration and do even more with the IMPALA team in 2027. 
 
 [![28 new metrics: 9 released in gsm.kri, 4 coming in Q4, 15 from the community. A table of each metric with its ID, levels and release.](/assets/img/openrbqm-2026-year-in-review/slide-03.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#3)
 
-[Add links to everything in this section] Here are the metrics. The released ones in gsm.kri:
+Here are the metrics. Each name links to its workflow, the YAML file that defines it. The released ones in gsm.kri:
 
-- **Premature Death Rate (90 days)**, at site, country and subject level.
-- **IP Non-Starter Rate**: participants who never started investigational product.
-- **Premature Treatment Discontinuation Rate**, version 2.
-- **Six Repeat Measure KRIs** for vital signs (weight, heart rate, both blood pressures, respiratory rate and temperature). These flag sites that enter the same value over and over, which is a data-integrity signal.
+- **[Premature Death Rate (90 days)](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0015.yaml)**, at site, country and [subject](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/pat0015.yaml) level.
+- **[IP Non-Starter Rate](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0019.yaml)**: participants who never started investigational product.
+- **[Premature Treatment Discontinuation Rate](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0007-2.yaml)**, version 2.
+- **Six Repeat Measure KRIs** for vital signs ([weight](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020a.yaml), [heart rate](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020b.yaml), [systolic](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020c.yaml) and [diastolic](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020d.yaml) blood pressure, [respiratory rate](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020e.yaml) and [temperature](https://github.com/Gilead-Public/gsm.kri/blob/main/inst/workflow/2_metrics/kri0020f.yaml)). These flag sites that enter the same value over and over, which is a data-integrity signal.
 
-Coming in Q4, each an open pull request: Site Burden (active trials per PI), Enrollment Share flagged by rank within a study, and high- and low-grade AE proportions for severity grading.
+Coming in Q4, each an open pull request: [Site Burden](https://github.com/Gilead-Public/gsm.kri/pull/386) (active trials per PI), [Enrollment Share](https://github.com/Gilead-Public/gsm.kri/pull/387) flagged by rank within a study, and [high- and low-grade AE proportions](https://github.com/Gilead-Public/gsm.kri/pull/302) for severity grading.
 
-And from the community: ten study-level KRIs with bootstrapped limits in [gsm.studykri](https://impala-consortium.github.io/gsm.studykri/), four anomaly-detection analyses in [gsm.ctas](https://impala-consortium.github.io/gsm.ctas/), and a cumulative AE rate funnel score in [gsm.timez](https://impala-consortium.github.io/gsm.timez/).
+And from the community: [ten study-level KRIs](https://github.com/IMPALA-Consortium/gsm.studykri/tree/main/inst/workflow/2_metrics) with bootstrapped limits in [gsm.studykri](https://impala-consortium.github.io/gsm.studykri/), [four anomaly-detection analyses](https://github.com/IMPALA-Consortium/gsm.ctas/tree/main/inst/workflow/2_metrics) in [gsm.ctas](https://impala-consortium.github.io/gsm.ctas/), and a [cumulative AE rate funnel score](https://github.com/IMPALA-Consortium/gsm.timez/blob/main/inst/workflow/2_metrics/kri_TimeZFunnel.yaml) in [gsm.timez](https://impala-consortium.github.io/gsm.timez/).
 
 [![10 new reports: 4 released in gsm.kri, 4 coming in Q4, 2 from the community. Report names link to live examples.](/assets/img/openrbqm-2026-year-in-review/slide-04.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#4)
 
@@ -115,5 +115,9 @@ The [action-weighted Site Risk Score](https://gilead-public.github.io/gsm.kri/pr
 And the [gsm.dash CTQ Oversight Dashboard](https://gilead-public.github.io/gsm.dash/preview/portfolio.html) ([pull request](https://github.com/Gilead-Public/gsm.dash/pull/57)): one portfolio table across studies and 20 metrics. You can group the studies, here by therapeutic area, then drill down to any study for a card on each CTQ metric.
 
 That's the year. Thanks to everyone on the team, and to our collaborators in the IMPALA Consortium and the PHUSE working group. If you want to get involved, everything is on [openrbqm.github.io](https://openrbqm.github.io/).[^ai]
+
+[^slides]: The slides live on the OpenRBQM site: [OpenRBQM: 2026 Year in Review](https://openrbqm.github.io/slides/year-in-review/2026/) (arrow keys to move; each image in this post links to its slide). Same format as [my keynote post](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html), which I borrowed from Simon Willison's [annotated talks](https://simonwillison.net/tags/annotated-talks/).
+
+[^q4]: I've noted some planned Q4 releases here as well. I'll try to remember to update this post after those go out!
 
 [^ai]: **AI collaboration note**: Obot (Claude Code, using Opus 5.5) and I turned our end-of-year PowerPoint into the web deck together. It pulled the numbers from GitHub, tracked down the community packages and talks, and recorded the demo GIFs with Orange's notes. It then drafted this post from the slides, and I edited it from there.
