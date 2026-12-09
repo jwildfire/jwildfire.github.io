@@ -1,7 +1,7 @@
 ---
 title: "OpenRBQM: 2026 Year in Review, annotated"
 author: "Jeremy Wildfire"
-excerpt: "Our end-of-year readout for the OpenRBQM working group, slide by slide: 28 new metrics, 10 new reports, 61 open-source releases, six talks, and a big year for community collaboration with the IMPALA Consortium."
+excerpt: "Our end-of-year readout for the OpenRBQM working group, slide by slide: 28 new metrics, 10 new reports, 61 open-source releases, seven talks, and a big year for community collaboration with the IMPALA Consortium."
 tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
 date: "2026-12-09"
 ---
@@ -14,13 +14,13 @@ The slides live on the OpenRBQM site: [OpenRBQM: 2026 Year in Review](https://op
 
 It's been a huge year for OpenRBQM. This is the readout I put together for the working group: what we shipped, what's coming before the end of the year, and who we built it with. Everything here is public, and the numbers come straight from GitHub, through December 3.
 
-[![What's new for central monitoring: 28 metrics (9 released, 4 in Q4, 15 community), 10 reports (4 released, 4 in Q4, 2 community), 6 presentations (2 best in stream, 1 community) and 61 open-source releases (56 gsm, 5 community, 1,340 PRs).](/assets/img/openrbqm-2026-year-in-review/slide-02.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#2)
+[![What's new for central monitoring: 28 metrics (9 released, 4 in Q4, 15 community), 10 reports (4 released, 4 in Q4, 2 community), 7 presentations (2 best in stream, 1 community) and 61 open-source releases (56 gsm, 5 community, 1,340 PRs).](/assets/img/openrbqm-2026-year-in-review/slide-02.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#2)
 
 The headline numbers, for people who use these tools for central monitoring:
 
 - **28 new metrics.** Nine released in [gsm.kri](https://gilead-public.github.io/gsm.kri/), four more coming in Q4, and 15 from the community.
 - **10 new reports.** Four released, four coming in Q4, and two from the community.
-- **6 presentations.** Two of them won best in stream at PHUSE US Connect.
+- **7 presentations.** Two of them won best in stream at PHUSE US Connect.
 - **61 open-source releases** and 1,340 merged pull requests.
 
 The pink everywhere in this deck is the community: work built on the gsm framework by the [IMPALA Consortium](https://github.com/IMPALA-Consortium). More than half of this year's new metrics came from outside our team, which is exactly what we hoped for when we made all of this open source.
@@ -60,7 +60,7 @@ This is the slide I'm proudest of. The [IMPALA Consortium](https://github.com/IM
 
 This is what pre-competitive collaboration is supposed to look like: different companies building on one shared framework, in public.
 
-[![Presentations: three talks at PHUSE US Connect in Austin (two best in stream), the IMPALA Consortium's talk at PHUSE EU Connect in Glasgow, the R/Pharma keynote, and a talk at the PHUSE Single Day Event in Foster City.](/assets/img/openrbqm-2026-year-in-review/slide-06.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#6)
+[![Presentations: three talks at PHUSE US Connect in Austin (two best in stream), the IMPALA Consortium's talk at PHUSE EU Connect in Glasgow, two talks at R/Pharma (the keynote and qcthat), and a talk at the PHUSE Single Day Event in Foster City.](/assets/img/openrbqm-2026-year-in-review/slide-06.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#6)
 
 We also got out and talked about this work a lot:
 
@@ -70,7 +70,9 @@ We also got out and talked about this work a lot:
   - [Audit-Ready R Package Qualification with {qcthat}](https://gilead-public.github.io/qcthat/slides/introduction.html), from Natalia Andriychuk and Jon Harmon.
 - **PHUSE Single Day Event, Foster City, 6 August.** Zelos Zhu on Reshaping, Not Replacing: Declarative Workflows with {workr} at the Human-Agent Boundary.
 - **PHUSE EU Connect, Glasgow, November.** Bjoern Koneswarakantha (Roche) and Allan Hummer (Boehringer Ingelheim) presented [Cross-Industry Evaluation of Open-Source R Packages for Clinical Trial Quality Management](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2026/Connect/EU/Glasgow/PRE_OS09.pdf) for the IMPALA Consortium ([paper](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2026/Connect/EU/Glasgow/PAP_OS09.pdf)).
-- **R/Pharma.** My [keynote](https://jwildfire.github.io/keynote/) on building open-source clinical trial tools with agentic AI.
+- **R/Pharma.**
+  - My [keynote](https://jwildfire.github.io/keynote/) on building open-source clinical trial tools with agentic AI.
+  - Natalia Andriychuk and Jon Harmon on Audit-Ready R Package Qualification with [{qcthat}](https://gilead-public.github.io/qcthat/).
 
 [![Releases and pull requests: 61 open-source releases, 5 from the community, and 1,340 PRs merged, 4.7 times as many a month in October and November as in Q1. Bar charts of releases by package and merged pull requests per month.](/assets/img/openrbqm-2026-year-in-review/slide-07.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#7)
 
