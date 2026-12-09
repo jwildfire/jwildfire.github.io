@@ -1,0 +1,115 @@
+---
+title: "OpenRBQM: 2026 Year in Review, annotated"
+author: "Jeremy Wildfire"
+excerpt: "Our end-of-year readout for the OpenRBQM working group, slide by slide: 28 new metrics, 10 new reports, 61 open-source releases, six talks, and a big year for community collaboration with the IMPALA Consortium."
+tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
+date: "2026-12-09"
+---
+
+*This is our end-of-year readout for the [OpenRBQM](https://openrbqm.github.io/) working group, slide by slide, with what I'd say about each one.*
+
+The slides live on the OpenRBQM site: [OpenRBQM: 2026 Year in Review](https://openrbqm.github.io/slides/year-in-review/2026/) (arrow keys to move; each image below links to its slide). Same format as [my keynote post](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html), which I borrowed from Simon Willison's [annotated talks](https://simonwillison.net/tags/annotated-talks/).
+
+[![OpenRBQM: 2026 Year in Review. Releases, pull requests, new metrics, new reports. December 2026, data through December 3, 2026.](/assets/img/openrbqm-2026-year-in-review/slide-01.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#1)
+
+It's been a huge year for OpenRBQM. This is the readout I put together for the working group: what we shipped, what's coming before the end of the year, and who we built it with. Everything here is public, and the numbers come straight from GitHub, through December 3.
+
+[![What's new for central monitoring: 28 metrics (9 released, 4 in Q4, 15 community), 10 reports (4 released, 4 in Q4, 2 community), 6 presentations (2 best in stream, 1 community) and 61 open-source releases (56 gsm, 5 community, 1,340 PRs).](/assets/img/openrbqm-2026-year-in-review/slide-02.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#2)
+
+The headline numbers, for people who use these tools for central monitoring:
+
+- **28 new metrics.** Nine released in [gsm.kri](https://gilead-public.github.io/gsm.kri/), four more coming in Q4, and 15 from the community.
+- **10 new reports.** Four released, four coming in Q4, and two from the community.
+- **6 presentations.** Two of them won best in stream at PHUSE US Connect.
+- **61 open-source releases** and 1,340 merged pull requests.
+
+The pink everywhere in this deck is the community: work built on the gsm framework by the [IMPALA Consortium](https://github.com/IMPALA-Consortium). More than half of this year's new metrics came from outside our team, which is exactly what we hoped for when we made all of this open source.
+
+[![28 new metrics: 9 released in gsm.kri, 4 coming in Q4, 15 from the community. A table of each metric with its ID, levels and release.](/assets/img/openrbqm-2026-year-in-review/slide-03.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#3)
+
+Here are the metrics. The released ones in gsm.kri:
+
+- **Premature Death Rate (90 days)**, at site, country and subject level.
+- **IP Non-Starter Rate**: participants who never started investigational product.
+- **Premature Treatment Discontinuation Rate**, version 2.
+- **Six Repeat Measure KRIs** for vital signs (weight, heart rate, both blood pressures, respiratory rate and temperature). These flag sites that enter the same value over and over, which is a data-integrity signal.
+
+Coming in Q4, each an open pull request: Site Burden (active trials per PI), Enrollment Share flagged by rank within a study, and high- and low-grade AE proportions for severity grading.
+
+And from the community: ten study-level KRIs with bootstrapped limits in [gsm.studykri](https://impala-consortium.github.io/gsm.studykri/), four anomaly-detection analyses in [gsm.ctas](https://impala-consortium.github.io/gsm.ctas/), and a cumulative AE rate funnel score in [gsm.timez](https://impala-consortium.github.io/gsm.timez/).
+
+[![10 new reports: 4 released in gsm.kri, 4 coming in Q4, 2 from the community. Report names link to live examples.](/assets/img/openrbqm-2026-year-in-review/slide-04.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#4)
+
+Metrics are only useful if someone can act on them, so most new metrics come with a report. Four shipped in gsm.kri this year: [Eligibility (CTQ)](https://gilead-public.github.io/gsm.kri/examples/Example_Eligibility.html), [Premature Deaths](https://gilead-public.github.io/gsm.kri/examples/Example_PrematureDeaths.html), [IP Monitoring](https://gilead-public.github.io/gsm.kri/examples/Example_IPMonitoring.html) and [Repeat Measurements](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html). Each has a live example on simulated data; I'll walk through them below.
+
+Four more are in review for Q4: an action-weighted Site Risk Score, the gsm.dash CTQ Oversight Dashboard, updates to the Eligibility report, and an AE Grading report. The community added two: the [Site CTAS Report](https://impala-consortium.github.io/gsm.ctas/examples/Example_SiteCTASReport.html) and the TimeZ Funnel Report.
+
+[![Built with the IMPALA Consortium: gsm.studykri v0.3.1, gsm.ctas v0.1.0, gsm.timez (in development) and gsm.simaerep v0.3.1, beside an animated tour of the Site CTAS example report.](/assets/img/openrbqm-2026-year-in-review/slide-05.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#5)
+
+<figure class="kn-anim">
+  <img src="https://openrbqm.github.io/slides/year-in-review/2026/img/ctas.gif" alt="Animated tour, with short notes from Orange the cat, through the gsm.ctas Site CTAS example report: anomaly scores for vital signs and labs, by site." loading="lazy">
+  <figcaption>The <a href="https://impala-consortium.github.io/gsm.ctas/examples/Example_SiteCTASReport.html">Site CTAS example report</a> from gsm.ctas.</figcaption>
+</figure>
+
+This is the slide I'm proudest of. The [IMPALA Consortium](https://github.com/IMPALA-Consortium) builds open-source extensions on the same gsm workflow framework we use, so their metrics drop into the same pipelines and reports as ours:
+
+- **[gsm.studykri](https://impala-consortium.github.io/gsm.studykri/)** sets study-level KRI limits by bootstrapping. Ten new metrics this year.
+- **[gsm.ctas](https://impala-consortium.github.io/gsm.ctas/)** is new this year. It runs the ctas anomaly-detection engine inside gsm: four analyses and a site report.
+- **[gsm.timez](https://impala-consortium.github.io/gsm.timez/)** is still in development. It scores cumulative AE trajectories across months with funnel plots.
+- **[gsm.simaerep](https://impala-consortium.github.io/gsm.simaerep/)** brings simaerep's under-reporting detection for AEs, SAEs and protocol deviations.
+
+This is what pre-competitive collaboration is supposed to look like: different companies building on one shared framework, in public.
+
+[![Presentations: three talks at PHUSE US Connect in Austin (two best in stream), the IMPALA Consortium's talk at PHUSE EU Connect in Glasgow, the R/Pharma keynote, and a talk at the PHUSE Single Day Event in Foster City.](/assets/img/openrbqm-2026-year-in-review/slide-06.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#6)
+
+We also got out and talked about this work a lot:
+
+- **PHUSE US Connect, Austin, March.**
+  - {gsm} Operations: Implementing an Open Central Monitoring Framework, with Spencer Childress and Jenn Krohn. Best in stream.
+  - [{workr}: a very simple R data pipeline](https://github.com/Gilead-Public/workr/blob/dev/slides/index.qmd), with Zelos Zhu ([paper](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2026/Connect/US/Austin/PAP_OS17.pdf), [article](https://gilead-public.github.io/workr/articles/Overview.html)). Also best in stream.
+  - [Audit-Ready R Package Qualification with {qcthat}](https://gilead-public.github.io/qcthat/slides/introduction.html), from Natalia Andriychuk and Jon Harmon.
+- **PHUSE Single Day Event, Foster City, 6 August.** Zelos Zhu on Reshaping, Not Replacing: Declarative Workflows with {workr} at the Human-Agent Boundary.
+- **PHUSE EU Connect, Glasgow, November.** Bjoern Koneswarakantha (Roche) and Allan Hummer (Boehringer Ingelheim) presented [Cross-Industry Evaluation of Open-Source R Packages for Clinical Trial Quality Management](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2026/Connect/EU/Glasgow/PRE_OS09.pdf) for the IMPALA Consortium ([paper](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2026/Connect/EU/Glasgow/PAP_OS09.pdf)).
+- **R/Pharma.** My [keynote](https://jwildfire.github.io/keynote/) on building open-source clinical trial tools with agentic AI.
+
+[![Releases and pull requests: 61 open-source releases, 5 from the community, and 1,340 PRs merged, 4.7 times as many a month in October and November as in Q1. Bar charts of releases by package and merged pull requests per month.](/assets/img/openrbqm-2026-year-in-review/slide-07.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#7)
+
+Behind the scenes, the pace picked up a lot. We shipped 61 open-source releases across the gsm packages, with gsm.kri leading at ten, plus five from the community. Our releases ship with their qualification evidence, built by [qcthat](https://gilead-public.github.io/qcthat/).
+
+Merged pull requests went from about 50 a month in Q1 to about 250 a month in October and November, 4.7 times as many. A lot of that is coding agents, which we adopted across the team in Q2; I talked about how we use them in [my keynote](https://jwildfire.github.io/2026/10/21/rpharma-2026-keynote-annotated.html). People still own the process and every deliverable. The agents just let us get a lot more done.
+
+[![Examples: the four new gsm.kri reports, live, built from simulated data.](/assets/img/openrbqm-2026-year-in-review/slide-08.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#8)
+
+Now the fun part: the four new gsm.kri reports, live. All of them run on simulated data, so you can click around as much as you like. Orange, our cat and longtime collaborator, adds a few notes along the way.
+
+[![Animated tour, with short notes from Orange the cat, through the Eligibility (CTQ) example report.](https://openrbqm.github.io/slides/year-in-review/2026/img/eligibility.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#9)
+
+The [Eligibility (CTQ) Report](https://gilead-public.github.io/gsm.kri/examples/Example_Eligibility.html), new in gsm.kri v1.4.0, answers three questions: who may be ineligible, at which sites, and why.
+
+[![Animated tour, with short notes from Orange the cat, through the Premature Deaths example report.](https://openrbqm.github.io/slides/year-in-review/2026/img/premature-deaths.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#10)
+
+The [Premature Deaths Report](https://gilead-public.github.io/gsm.kri/examples/Example_PrematureDeaths.html), from v1.6.0, looks at deaths within 90 days of enrollment, by site and country. It's built on the new Premature Death Rate metric.
+
+[![Animated tour, with short notes from Orange the cat, through the IP Monitoring example report.](https://openrbqm.github.io/slides/year-in-review/2026/img/ip-monitoring.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#11)
+
+The [IP Monitoring Report](https://gilead-public.github.io/gsm.kri/examples/Example_IPMonitoring.html), from v1.8.0, covers investigational product: participants who never started it, and participants who stopped early. It pairs the new IP Non-Starter metric with version 2 of Premature Treatment Discontinuation.
+
+[![Animated tour, with short notes from Orange the cat, through the Repeat Measurements example report.](https://openrbqm.github.io/slides/year-in-review/2026/img/repeat-measurements.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#12)
+
+The [Repeat Measurements Report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html), from v1.9.0, finds identical vital-sign values entered again and again. Real measurements vary from visit to visit, so a site that records the same blood pressure every time is worth a closer look.
+
+[![Upcoming Q4 releases: open pull requests, with live previews.](/assets/img/openrbqm-2026-year-in-review/slide-13.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#13)
+
+We're not done yet. A few big things are in review for our Q4 release, and you can already try them out: every pull request publishes a live preview.
+
+[![Animated tour, with short notes from Orange the cat, through the action-weighted Site Risk Score preview.](https://openrbqm.github.io/slides/year-in-review/2026/img/site-risk-score-pr.gif)](https://openrbqm.github.io/slides/year-in-review/2026/#14)
+
+The [action-weighted Site Risk Score](https://gilead-public.github.io/gsm.kri/pr/281/dev/examples/Example_SiteReport.html) ([pull request](https://github.com/Gilead-Public/gsm.kri/pull/281)) adjusts each site's risk score for its open and recent actions, and shows the original and adjusted scores side by side, with recent actions highlighted. If a team is already acting on a risk, the score should say so.
+
+[![gsm.dash CTQ Oversight Dashboard, in review: one portfolio table across studies and metrics, on simulated data.](/assets/img/openrbqm-2026-year-in-review/slide-15.jpg)](https://openrbqm.github.io/slides/year-in-review/2026/#15)
+
+And the [gsm.dash CTQ Oversight Dashboard](https://gilead-public.github.io/gsm.dash/preview/portfolio.html) ([pull request](https://github.com/Gilead-Public/gsm.dash/pull/57)): one portfolio table across studies and metrics, with study views underneath, covering 20 metrics.
+
+That's the year. Thanks to everyone on the team, and to our collaborators in the IMPALA Consortium and the PHUSE working group. If you want to get involved, everything is on [openrbqm.github.io](https://openrbqm.github.io/).[^ai]
+
+[^ai]: **AI collaboration note**: Obot (Claude Code, using Opus 5.5) and I turned our end-of-year PowerPoint into the web deck together. It pulled the numbers from GitHub, tracked down the community packages and talks, and recorded the demo GIFs with Orange's notes. It then drafted this post from the slides, and I edited it from there.
