@@ -4,6 +4,8 @@ author: "Jeremy Wildfire"
 excerpt: "Our end-of-year readout for the OpenRBQM working group, slide by slide: 28 new metrics, 10 new reports, 61 open-source releases, eight talks, and a big year for community collaboration with the IMPALA Consortium."
 tags: OpenRBQM RBQM OpenSource PHUSE IMPALA
 date: "2026-12-09"
+description: "Our end-of-year readout for the OpenRBQM working group, slide by slide: 28 new metrics, 10 new reports, 61 open-source releases, eight talks, and a big year for community collaboration with the IMPALA Consortium."
+image: /assets/img/openrbqm-2026-year-in-review/share.png
 ---
 
 We had our Year in Review meeting for the [PHUSE OpenRBQM working group](https://advance.hub.phuse.global/wiki/spaces/WEL/pages/26811224/OpenRBQM+Pre-Competitive+Collaboration+on+Open-Source+Software+for+RBQM) this morning, and we've done so much this year that I'd kind of forgotten about a lot of it! This post is an annotated version of [the deck](https://openrbqm.github.io/slides/year-in-review/2026/) I presented. Let's get into it![^slides]
