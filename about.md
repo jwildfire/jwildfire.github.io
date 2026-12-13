@@ -45,10 +45,10 @@ description: "About Jeremy Wildfire and OrangeBot, and the open-source projects 
         <li><a class="ab-chip" href="https://github.com/jwildfire/obot.agent" title="The agent instructions and the GxP-oriented workflow it follows">obot.agent</a></li>
         <li><a class="ab-chip" href="https://github.com/jwildfire/obot.roadmap" title="The roadmap and requirements for the safety-graphics work it does">obot.roadmap</a></li>
         <li><a class="ab-chip" href="https://github.com/jwildfire/RPharma2026-AIKeynote" title="The keynote slides, which tell the story of OrangeBot's first few versions">RPharma2026-AIKeynote</a></li>
-        <li><a class="ab-chip" href="https://github.com/jwildfire/ohm" title="The Orange Hex Machine, for mixing hex stickers of Orange">ohm</a></li>
+        <li><a class="ab-chip" href="https://github.com/jwildfire/hexmachine" title="The Orange Hex Machine, for mixing hex stickers of Orange">hexmachine</a></li>
         <li><a class="ab-chip" href="https://github.com/jwildfire/rainbow-hex" title="The small style sheet its pages share">rainbow-hex</a></li>
       </ul>
-      <p class="ab-note">Mix a sticker in the <a href="https://jwildfire.github.io/ohm/">Orange Hex Machine</a>. Posts it helped write say so, and how, in their footer.</p>
+      <p class="ab-note">Mix a sticker in the <a href="https://jwildfire.github.io/hexmachine/">Orange Hex Machine</a>. Posts it helped write say so, and how, in their footer.</p>
     </section>
   </div>
 </div>
