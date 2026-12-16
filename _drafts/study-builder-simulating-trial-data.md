@@ -37,19 +37,6 @@ History
   public gsm.kri example page), the study.builder embed for the explorer placeholder, the link for the report,
   his footnote stub made a footnote, typos, link check. Not built with Jekyll.
 
-Still Jeremy's, marked in the text as [JEREMY: n]
-3. {clindata}: "pools anonymized data across three studies" is your statement; its README says only
-   "anonymized clinical trial data". First release on GitHub: February 2022.
-4. "Our strategy so far ...": your todo said "I believe". Confirm that is the strategy.
-6. Credits: Zelos Zhu and Laura Maxwell as you wrote them. The package's author list also has Roman Rogoza.
-7. The explorer demo: Jon Harmon's Test Data Explorer (gsm.datasim pull request 221) is public but not merged, lives
-   on a pull request preview address that will move when it merges, and only browses the prebuilt test data (no
-   settings, no R in the page). So the demo is study.builder's embed (webR, your modified copy, said so in the
-   caption), and Jon's explorer gets one line and a link. Swap, keep, or drop the line; fix the link after it merges.
-   8 Dec, about 7:50 AM, his word: no webR demo for now, just a sidebar of domains and a basic table. Now a
-   script-free explorer of one test data release (_includes/datasim-explorer.html). Check the new lead-in
-   sentence and the line on Jon's explorer, both reworded.
-8. The coding agents footnote: drafted by Claude at your request (8 Dec, 7:45 AM), in your voice. Check it.
 - 8 December, 7:45 AM: Jeremy answered: keep the study.builder embed plus the line on Jon's explorer; fix Jon's link
   after pull request 221 merges; Claude to draft the agents footnote; not pushed yet, he has changes.
 - 8 December, about 7:50 AM: b165764 pushed at his word. Then, at his word, the gif re-recorded as a drilldown
@@ -59,6 +46,9 @@ Still Jeremy's, marked in the text as [JEREMY: n]
   for the demo"), the gif re-recorded in the style of Sim Study's README gif: cursor, click rings, an outline, and
   caption bubbles beside Orange's hex stickers (from keynote/assets/hex). The explorer's accent color now matches.
 Also yours, the date above, and the AI note at the end.
+- 15 December, evening: Jeremy settled the last five marked points by dialog: {clindata} described only as its README
+  does; credits as he wrote them; "Our strategy so far" kept; the line on the Test Data Explorer dropped (its preview
+  link died when the pull request merged); the coding agents footnote shortened.
 -->
 
 [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data simulator. If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
@@ -73,7 +63,7 @@ As the scope of our projects has grown, my teams have worked to expand the unive
 
 - **Rho's [data library](https://rhoinc.github.io/data-library/)** was a public set of datasets we used to test our graphics at Rho: some basic hand-rolled simulations alongside pieces of the pilot. Released in 2018.
 - **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot as an R package, so `{safetyGraphics}` had something to open on. Released in 2021.[^pharmaverse]
-- **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** provides test data from a different study and is intended for testing operational tools. It pools anonymized data across three studies and adds simulated operational data (e.g. queries) and metadata (e.g. site characteristics). This expands on the domains in the pilot in several ways that are useful for monitoring tools.[^clindata] Released in 2022. [JEREMY: 3]
+- **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** provides anonymized clinical trial data along with operational data (e.g. queries) and metadata (e.g. site characteristics) that the pilot lacks and monitoring tools need.[^clindata] Released in 2022.
 
 While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.
 
@@ -99,7 +89,7 @@ Here's a little data explorer with the raw tables from one simulated study. Clic
 
 <p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This is one snapshot of the shared test data that datasim builds for the <code>{gsm}</code> packages (test data release data-c8b16a00cb99, 7 December 2026): 1,000 participants at 150 sites, 19 raw tables. It shows the first 8 rows of each table, with the full row count beside each domain.</p>
 
-If you want to dig into all of it, Jon Harmon is adding a fuller [Test Data Explorer](https://gilead-public.github.io/gsm.datasim/pr/221/dev/testdata-explorer/) to the package site. [JEREMY: 7]
+
 
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
@@ -108,11 +98,11 @@ The package adds a bunch of features that aren't available in the static anonymi
 - **Timed data snapshots.** The study grows month by month. Each snapshot builds on the one before it, so participants, sites and enrollment carry forward.
 - **Data pipelines.** The simulated tables can be extended via YAML workflows powered by `{workr}`. More on this in the next post in this series.
 
-I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). [JEREMY: 6] We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
+I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
 ## 20 tables and counting
 
-Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. [JEREMY: 4] The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
+Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
 
 That gets you more than 20 tables with the right columns and matching keys, and the next one is a spec plus a registry entry. Hand the package a spec with no entry at all, and it will take a best guess from the column names. What the registry can't give you is data that behaves like a trial. Clinical data is complicated and there are a million details to work out. Getting from tables with the right columns to realistic data takes real work, one domain at a time.
 
@@ -177,7 +167,7 @@ The next post in the series introduces [`{workr}`](https://github.com/Gilead-Pub
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
 
-[^agents]: Fortunately, this is exactly where coding agents excel. Making one domain realistic is slow, detail-heavy work: read the spec, work out what the metric expects, build the data, then check it a second way. Agents are great at that loop, as long as someone who knows the domain reviews what comes out. [JEREMY: 8]
+[^agents]: This is the kind of work coding agents are good at. Making one domain realistic means reading the spec, working out what each metric expects, building the data, and then checking it a second way. That loop is slow for a person and quick for an agent, as long as someone who knows the domain reviews what comes out.
 
 [^fork]: Claude did this on a branch! Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. The copy adds protocol-style visit schedules, treatment arms, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
