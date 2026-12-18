@@ -6,7 +6,9 @@ tags: ClinicalTrials OpenSource SafetyGraphics AI
 date: "2026-12-15"
 ---
 
-We're excited to announce that the Interactive Safety Graphics (ISG) working group is relaunching in early 2027, after a few quiet years. There's a brand new [working group website](https://safetygraphics.github.io/), and one big new focus: figuring out how AI can help with safety monitoring in clinical trials. **Want to be part of it? [Fill in the interest form](https://docs.google.com/forms/d/e/1FAIpQLScofrxZbzrkt1PrBVoPwTe0maraxJFFh21Yh8S4vZhuYFWfGw/viewform).**
+We're excited to announce that the Interactive Safety Graphics (ISG) working group is relaunching in early 2027, after a few quiet years. There's a brand new [working group website](https://safetygraphics.github.io/), and one big new focus: figuring out how AI can help with safety monitoring in clinical trials.
+
+<p><a class="cta-pill" href="https://docs.google.com/forms/d/e/1FAIpQLScofrxZbzrkt1PrBVoPwTe0maraxJFFh21Yh8S4vZhuYFWfGw/viewform"><span class="cta-tag">Join now</span><span>Want to be part of it? Fill in the interest form <span aria-hidden="true">&rarr;</span></span></a></p>
 
 <video src="https://jwildfire.github.io/keynote/assets/safety-viz-demo.mp4" controls muted playsinline width="100%"></video>
 

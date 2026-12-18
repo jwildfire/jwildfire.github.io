@@ -62,3 +62,12 @@ hr {
 .roadmap .rm-blk:hover .rm-tip,.roadmap .rm-blk:focus .rm-tip{display:block}
 .rm-key{font-size:.85em;color:var(--kn-soft);margin:0 0 1.2em}
 @media (max-width:640px){.roadmap{grid-template-columns:1fr 1fr}.roadmap .rm-stage::after{display:none}.roadmap .rm-blk{font-size:12px}.roadmap .rm-stage:nth-child(even) .rm-tip{left:auto;right:0}}
+
+/* Call-to-action pill (first used in the ISG relaunch post): a small tag and one line, the whole
+   pill a link. Blue, the same as the pill on the working group's own site. */
+.post-content a.cta-pill{--pill:#2473b8;--pill-deep:#17558c;--pill-soft:rgba(81,159,221,.12);display:inline-flex;flex-wrap:wrap;align-items:center;gap:.3rem .7rem;padding:.35rem .95rem .35rem .4rem;border:1px solid var(--pill);border-radius:1.15rem;background:var(--pill-soft);color:var(--pill-deep);font-size:.92em;line-height:1.5;text-decoration:none}
+.post-content a.cta-pill .cta-tag{font-family:var(--kn-mono);font-size:.78em;letter-spacing:.08em;text-transform:uppercase;background:var(--pill);color:var(--kn-bg);border-radius:999px;padding:.2rem .65rem}
+.post-content a.cta-pill:hover,.post-content a.cta-pill:focus-visible{background:var(--pill);color:var(--kn-bg);text-decoration:none}
+.post-content a.cta-pill:hover .cta-tag,.post-content a.cta-pill:focus-visible .cta-tag{background:var(--kn-bg);color:var(--pill)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .post-content a.cta-pill{--pill:#7cbcf0;--pill-deep:#b7d9f6;--pill-soft:rgba(81,159,221,.16)}}
+:root[data-theme="dark"] .post-content a.cta-pill{--pill:#7cbcf0;--pill-deep:#b7d9f6;--pill-soft:rgba(81,159,221,.16)}
