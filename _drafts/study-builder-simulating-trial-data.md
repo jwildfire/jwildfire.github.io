@@ -60,6 +60,9 @@ Also yours, the date above, and the AI note at the end.
 - 19 December, about 11:15 AM: after Jeremy's "more tweaks" edit, Claude filled his new markers: the list of
   ideas moved to a footnote, the early-prototype footnote with the repository link, the {workr} link and
   footnote in his new wording, the setup footnote. The kickoff prompt is still not pasted.
+- 19 December, about 11:30 AM: on Jeremy's answers that morning, Claude pasted the kickoff prompt word for word
+  in an expandable box with a one-line note about the rename (the note is Claude's wording), and replaced the
+  v1.0 mention with "still an early prototype, with more to come".
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
@@ -160,20 +163,18 @@ So, there's room for a ton of improvement.[^ideas]
 
 [`sim.data`](https://jwildfire.github.io/sim.data/)[^prototype] is a brand new package I'm building with obot[^setup] that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
 
-[TODO, Jeremy: the kickoff prompt goes in the card below. Claude has not pasted it: it needs the exact text you want public, checked for anything private first. The card is commented out until then.]
+<details markdown="1" class="kickoff-prompt">
+<summary>The prompt that started <code>sim.data</code>. <em>Click to expand.</em></summary>
 
-<!--
-<details markdown="1">
-<summary>The prompt that started sim.data</summary>
+*This is the prompt as I typed it, typos and all. The package was called `datasim` then; I renamed it `sim.data` a few days later.*
 
-> PROMPT TEXT HERE
+> Spawn a design/orchestartion agent to build jwildfire/datasim that implements the pipeline driving raw data simulation frameworl discussed above. first take a deep look at the current gsm.datasim build with a focus on the scripts doing domain creation. then propose a set of workflows that will re-engineer the existing framework using composable yaml pipelines. you can have fable orchestarte, but delegate agressively for component tasks. lean towards sql code as the core engine in the yaml, since it can be re-run in multiple frameworks using duckdb or other engines. Create a detailed interactive design document showing the workflows you build and how they fit together. Then make a new jwildfire/datasim repo that builds as much of the core engine and pipeline as you can. Use workr as the engine for now. Once the pipelines are in place. create a demo using study.builder components running with the new data.sim framework underneath. Home page should have home|demo|design pages. You can use the rest of the weekly allocation on this as a v0.1 release. Once we get this running, we'll build the typescript engine as well in v0.2.
 
 </details>
--->
 
 {gsm.datasim} enables a lot of visualizations, but the new {sim.data} opens up a whole lot more! I'm already having fun with making different views of how a study data is generated. Some are useful, some are silly. Here are a few examples:
 
-*I'll be updating this post with one new view per day leading up to a v1.0 release of the underlying package.*
+*I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
 
 [TODO, Jeremy: Claude's guess at "flow chart view" is both of Monday's pieces: the workflow map from the design page, then the Flow chart view. Cut either one. The heading, the captions and the two lead-in lines are Claude's words, not yours.]
 
