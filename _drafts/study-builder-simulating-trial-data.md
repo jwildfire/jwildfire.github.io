@@ -57,6 +57,9 @@ Also yours, the date above, and the AI note at the end.
 - 19 December, about 10 AM: the package was renamed sim.data that morning; Claude linked it and moved the two
   design page links to the new address. Later that morning the workflow map picture was swapped for the one
   redrawn with the sim.data title.
+- 19 December, about 11:15 AM: after Jeremy's "more tweaks" edit, Claude filled his new markers: the list of
+  ideas moved to a footnote, the early-prototype footnote with the repository link, the {workr} link and
+  footnote in his new wording, the setup footnote. The kickoff prompt is still not pasted.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
