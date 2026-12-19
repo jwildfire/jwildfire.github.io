@@ -67,11 +67,15 @@ Also yours, the date above, and the AI note at the end.
 - 19 December, about noon: on Jeremy's words that morning ("Let's add a subhead for "sim.study developer diary #2"
   on the post."), Claude added that line under the title, as a `subtitle` in the front matter, shown by two new lines in
   the post layout (a first line in the body became the home page's summary for the post).
+- 19 December, about 12:15 PM: on Jeremy's words that morning, the section heading became "CDISC Pilot: The one
+  study we all use", and the "(datasim, for short)" note came out. Claude then wrote {gsm.datasim} in the four
+  places that used the bare nickname (two captions, the gsm.kri sentence, the line above the comparison table),
+  so it is not read as the old name of sim.data. That follow-on is Claude's, for him to check.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
 
-## The one study we all use
+## CDISC Pilot: The one study we all use
 
 If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai]
 
@@ -89,7 +93,7 @@ While I do think `{clindata}` offered some useful improvements over the pilot, t
 
 ## {gsm.datasim}
 
-[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) (datasim, for short) is my team's current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
+[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) is my team's current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
 
 ```r
 study <- quick_longitudinal_study(
@@ -107,7 +111,7 @@ Here's a little data explorer with the raw tables from one simulated study. Clic
 
 {% include datasim-explorer.html %}
 
-<p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This is one snapshot of the shared test data that datasim builds for the <code>{gsm}</code> packages (test data release data-c8b16a00cb99, 7 December 2026): 1,000 participants at 150 sites, 19 raw tables. It shows the first 8 rows of each table, with the full row count beside each domain.</p>
+<p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This is one snapshot of the shared test data that <code>{gsm.datasim}</code> builds for the <code>{gsm}</code> packages (test data release data-c8b16a00cb99, 7 December 2026): 1,000 participants at 150 sites, 19 raw tables. It shows the first 8 rows of each table, with the full row count beside each domain.</p>
 
 
 
@@ -132,10 +136,10 @@ That gets you more than 20 tables with the right columns and matching keys, and 
 
 <figure style="margin:1.5em 0;">
   <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html"><img src="/assets/img/gsm-kri-repeat-measurements.gif" alt="The gsm.kri Repeat Measurements report, with Orange the cat captioning each step: the participant listing, where red tiles mark a vital sign repeated visit after visit; a click on participant S061, which filters the whole report; the measure listing, where S061's weight is 69.8 at all 8 visits; and the data table, with every visit and the repeated values in dark red." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
-  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">One participant, three levels down: the participant listing, then that participant's measures, then the raw visits. Recorded from the <code>{gsm.kri}</code> package site's <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html">example report</a>, which runs on datasim's test data, with Orange the cat captioning each step.</figcaption>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">One participant, three levels down: the participant listing, then that participant's measures, then the raw visits. Recorded from the <code>{gsm.kri}</code> package site's <a href="https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html">example report</a>, which runs on <code>{gsm.datasim}</code>'s test data, with Orange the cat captioning each step.</figcaption>
 </figure>
 
-Vital signs are a good example. The gif above shows the recently released [Repeat Measurements report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html) from `{gsm.kri}`, drawn on datasim data. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
+Vital signs are a good example. The gif above shows the recently released [Repeat Measurements report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html) from `{gsm.kri}`, drawn on `{gsm.datasim}` data. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
 
 </details>
 
@@ -149,7 +153,7 @@ I'd propose three high-level measures for evaluating the test data we use to dev
 2. **Realism.** Are the values within a realistic range? Are participants and sites consistent from visit to visit and domain to domain? Are the edge cases covered? Is the missing data realistic?
 3. **Extensibility.** Can I add new domains and columns? Can I change the shape of the data to match different kinds of studies?
 
-Here's how I'd compare the pilot and datasim:
+Here's how I'd compare the pilot and `{gsm.datasim}`:
 
 | | The pilot | gsm.datasim |
 |---|---|---|
