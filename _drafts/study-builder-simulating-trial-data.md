@@ -118,6 +118,8 @@ Vital signs are a good example. The gif above shows the recently released [Repea
 
 ## From random to realistic
 
+I think {gsm.datasim} is a great start. It's allowed us to test our monitoring framework on longitudinal clinical trial data with a realistic baseline set of valid tables and columns and the ability to add more as needed. That said, making realistic data is still a time-consuming process, and there's really no great way to have a lot of different scenarios that cover the breadth needed for a production level clinical trial framework.
+
 I'd propose three high-level measures for evaluating the test data we use to develop clinical trial tools:
 
 1. **Validity.** Is the data valid? Are the tables you need available? Are the columns what you expect? Do they have the correct types?
@@ -132,9 +134,13 @@ Here's how I'd compare the pilot and datasim:
 | **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[^agents] |
 | **Extensibility** | 🔴 Red. None. | 🟡 Yellow. New domains and study sizes are easy. Different kinds of studies, missing data and dynamic simulation are harder. |
 
-I think datasim is a great start. It's allowed us to test our monitoring framework on longitudinal clinical trial data with all of the correct tables and columns. When needed, we can go in and create highly custom domain-level data that is quite realistic, but it's a time-consuming process, and there's really no great way to have a lot of different scenarios.
 
-There's room for a ton of improvement. Things that I've at least thought about include:
+
+
+
+## sim.data
+
+So, there's room for a ton of improvement. [TODO do move the bulleted list to a Footnote: Things that I've at least thought about include:
 
 - Adding support for synthetic patients and sites
 - Custom hooks for adding detailed data issues
@@ -142,12 +148,8 @@ There's room for a ton of improvement. Things that I've at least thought about i
 - Adding an API or MCP server for more reactive applications
 - Adding support for study configuration via the M11 protocol model[^fork]
 - Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
-
-There's lots more to do, and the team should have some more details about the inner workings of datasim in the coming months.
-
-## sim.data
-
-`sim.data` is a brand new package I'm building with obot (TODO: current setup is fable 5.2 orchestration agent with opus/sonnet workers in claude code.) to address some of the items above and hopefully make a package that is green on all 3 criteria above. The biggest change is that the functional domain model described above has been moved to workr [todo: link] pipelines [footnote: you can read about workr here. It probably deserves it's own post]. Here's the prompt that started the new package:  
+]
+`sim.data` is a brand new package [Footnote: still a very early prototype. see repo here] I'm building with obot (TODO: current setup is fable 5.2 orchestration agent with opus/sonnet workers in claude code.) that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to workr [todo: link] pipelines [footnote: you can read about workr in the package. It'll also get it's own post in this series eventually]. Here's the prompt that started the new package:  
 
 [todo: expandable prompt from the initial kickoff prompt i sent]
 
