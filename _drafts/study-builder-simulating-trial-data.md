@@ -52,9 +52,10 @@ Also yours, the date above, and the AI note at the end.
 - 19 December, morning: Jeremy's commit "adding sim.data": the sim.data section, a rewritten "What's next", and
   five marks. Claude (Fable 5.2) then: the vital signs section as a click-to-expand card with a thumbnail; the
   Obot setup and {workr} footnotes; the first view (workflow map still and the Flow chart loop, files from the
-  Study Machine series); two "it's" typos. Left for Jeremy: the kickoff prompt text; the sim.data link (the
-  package's public address after the rename is not settled); whether the excerpt, the table header and the diagram
+  Study Machine series); two "it's" typos. Left for Jeremy: the kickoff prompt text; whether the excerpt, the table header and the diagram
   box should say sim.data; the date. Not pushed.
+- 19 December, about 10 AM: the package was renamed sim.data that morning; Claude linked it and moved the two
+  design page links to the new address.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
@@ -153,7 +154,7 @@ Here's how I'd compare the pilot and datasim:
 
 So, there's room for a ton of improvement.[^ideas]
 
-`sim.data`[^prototype] is a brand new package I'm building with obot[^setup] that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
+[`sim.data`](https://jwildfire.github.io/sim.data/)[^prototype] is a brand new package I'm building with obot[^setup] that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
 
 [TODO, Jeremy: the kickoff prompt goes in the card below. Claude has not pasted it: it needs the exact text you want public, checked for anything private first. The card is commented out until then.]
 
@@ -177,8 +178,8 @@ So, there's room for a ton of improvement.[^ideas]
 `sim.data` builds a study from small workflow files, and this is all of them on one page:
 
 <figure style="margin:1.5em 0;">
-  <a href="https://jwildfire.github.io/datasim/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
-  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">49 workflows and 53 calls between them, ending in 23 raw data tables. The <a href="https://jwildfire.github.io/datasim/design/">design page</a> has the version you can click around in, under "Workflow map".</figcaption>
+  <a href="https://jwildfire.github.io/sim.data/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">49 workflows and 53 calls between them, ending in 23 raw data tables. The <a href="https://jwildfire.github.io/sim.data/design/">design page</a> has the version you can click around in, under "Workflow map".</figcaption>
 </figure>
 
 Press Play and the same study runs day by day. This is the plain version:
