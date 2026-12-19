@@ -55,7 +55,8 @@ Also yours, the date above, and the AI note at the end.
   Study Machine series); two "it's" typos. Left for Jeremy: the kickoff prompt text; whether the excerpt, the table header and the diagram
   box should say sim.data; the date. Not pushed.
 - 19 December, about 10 AM: the package was renamed sim.data that morning; Claude linked it and moved the two
-  design page links to the new address.
+  design page links to the new address. Later that morning the workflow map picture was swapped for the one
+  redrawn with the sim.data title.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
