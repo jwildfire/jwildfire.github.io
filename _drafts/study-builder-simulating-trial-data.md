@@ -1,5 +1,5 @@
 ---
-title: "Why is it so hard to get decent fake clinical trial data?"
+title: "Why is it so hard to get decent simulated clinical trial data?"
 subtitle: "sim.study developer diary #2"
 author: "Jeremy Wildfire"
 excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. Here's how {gsm.datasim} simulates raw trial data instead, one snapshot at a time, and what it takes to make that data realistic."
@@ -71,6 +71,8 @@ Also yours, the date above, and the AI note at the end.
   study we all use", and the "(datasim, for short)" note came out. Claude then wrote {gsm.datasim} in the four
   places that used the bare nickname (two captions, the gsm.kri sentence, the line above the comparison table),
   so it is not read as the old name of sim.data. That follow-on is Claude's, for him to check.
+- 19 December, about 12:30 PM: on Jeremy's words that morning ("title: fake -> simulated"), the title now says
+  "simulated". Title only.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
