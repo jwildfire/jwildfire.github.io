@@ -49,6 +49,12 @@ Also yours, the date above, and the AI note at the end.
 - 15 December, evening: Jeremy settled the last five marked points by dialog: {clindata} described only as its README
   does; credits as he wrote them; "Our strategy so far" kept; the line on the Test Data Explorer dropped (its preview
   link died when the pull request merged); the coding agents footnote shortened.
+- 19 December, morning: Jeremy's commit "adding sim.data": the sim.data section, a rewritten "What's next", and
+  five marks. Claude (Fable 5.2) then: the vital signs section as a click-to-expand card with a thumbnail; the
+  Obot setup and {workr} footnotes; the first view (workflow map still and the Flow chart loop, files from the
+  Study Machine series); two "it's" typos. Left for Jeremy: the kickoff prompt text; the sim.data link (the
+  package's public address after the rename is not settled); whether the excerpt, the table header and the diagram
+  box should say sim.data; the date. Not pushed.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
@@ -102,9 +108,11 @@ The package adds a bunch of features that aren't available in the static anonymi
 
 I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
-## {gsm.datasim} Case Study: Vital Signs with Repeat measures
-
-[TODO: I want to collapse this into a "case study" card with just a thumbnail of the image and a short description. "click to expand"]
+<details markdown="1" class="case-study">
+<summary style="display:flex;align-items:center;gap:1rem;text-transform:none;letter-spacing:0;">
+  <img src="/assets/img/gsm-kri-repeat-measurements-thumb.jpg" alt="" width="180" style="flex:0 0 auto;width:180px;max-width:35%;border:1px solid rgba(128,128,128,0.35);border-radius:6px;">
+  <span><strong>{gsm.datasim} case study: vital signs with repeat measures.</strong> How the domain registry gets you 20 tables with the right columns, and what it took to make one of them behave like a trial. <em>Click to expand.</em></span>
+</summary>
 
 Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
 
@@ -117,6 +125,7 @@ That gets you more than 20 tables with the right columns and matching keys, and 
 
 Vital signs are a good example. The gif above shows the recently released [Repeat Measurements report](https://gilead-public.github.io/gsm.kri/examples/Example_RepeatMeasurements.html) from `{gsm.kri}`, drawn on datasim data. This year we started adding metrics to `{gsm}` that flag sites where the same blood pressure or weight shows up visit after visit. My [first vital signs simulator](https://github.com/Gilead-Public/gsm.datasim/pull/115) drew every value at random and copied about one in ten from an earlier visit. That wasn't enough: the metrics look for *consecutive* repeats, so every site looked the same. Jon Harmon [rebuilt it](https://github.com/Gilead-Public/gsm.datasim/pull/148) so that each site gets a risk band (red, amber or normal) that it keeps for the life of the study, with the repeated runs built on purpose at a set rate for each band. Now the metrics have something to find, at the same sites, month after month.
 
+</details>
 
 ## From random to realistic
 
@@ -142,29 +151,50 @@ Here's how I'd compare the pilot and datasim:
 
 ## sim.data
 
-So, there's room for a ton of improvement. [TODO do move the bulleted list to a Footnote: Things that I've at least thought about include:
+So, there's room for a ton of improvement.[^ideas]
 
-- Adding support for synthetic patients and sites
-- Custom hooks for adding detailed data issues
-- Visit-by-visit simulation
-- Adding an API or MCP server for more reactive applications
-- Adding support for study configuration via the M11 protocol model[^fork]
-- Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
-]
-`sim.data` is a brand new package [Footnote: still a very early prototype. see repo here] I'm building with obot (TODO: current setup is fable 5.2 orchestration agent with opus/sonnet workers in claude code.) that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to workr [todo: link] pipelines [footnote: you can read about workr in the package. It'll also get it's own post in this series eventually]. Here's the prompt that started the new package:  
+`sim.data`[^prototype] is a brand new package I'm building with obot[^setup] that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
 
-[todo: expandable prompt from the initial kickoff prompt i sent]
+[TODO, Jeremy: the kickoff prompt goes in the card below. Claude has not pasted it: it needs the exact text you want public, checked for anything private first. The card is commented out until then.]
+
+<!--
+<details markdown="1">
+<summary>The prompt that started sim.data</summary>
+
+> PROMPT TEXT HERE
+
+</details>
+-->
 
 {gsm.datasim} enables a lot of visualizations, but the new {sim.data} opens up a whole lot more! I'm already having fun with making different views of how a study data is generated. Some are useful, some are silly. Here are a few examples:
 
-<Note: I'll be updating this post with one new view per day leading up to a v1.0 release of the underlying package>
+*I'll be updating this post with one new view per day leading up to a v1.0 release of the underlying package.*
 
-<TODO: flow chart view>
-<TODO: add one new gif per day along with the linkedin post>
+[TODO, Jeremy: Claude's guess at "flow chart view" is both of Monday's pieces: the workflow map from the design page, then the Flow chart view. Cut either one. The heading, the captions and the two lead-in lines are Claude's words, not yours.]
+
+### View 1: the flow chart
+
+`sim.data` builds a study from small workflow files, and this is all of them on one page:
+
+<figure style="margin:1.5em 0;">
+  <a href="https://jwildfire.github.io/datasim/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">49 workflows and 53 calls between them, ending in 23 raw data tables. The <a href="https://jwildfire.github.io/datasim/design/">design page</a> has the version you can click around in, under "Workflow map".</figcaption>
+</figure>
+
+Press Play and the same study runs day by day. This is the plain version:
+
+<figure style="margin:1.5em 0;">
+  <video autoplay loop muted playsinline poster="/assets/img/study-machine-series/mon/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A plain chart of a simulated clinical trial: participants are small dots resting along a line from screening through enrollment and each visit, event counts sit in a row below, and one bar per raw data table fills as rows are entered, with small marks flying along thin lines from the step that wrote each row to its table. One participant is followed in yellow.">
+    <source src="/assets/img/study-machine-series/mon/loop.mp4" type="video/mp4">
+  </video>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">Dots are participants, resting at the step they have reached. One bar per raw table; on the day a row is entered, a mark flies from the step that wrote it into its bar. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=flow">Try it live</a>.</figcaption>
+</figure>
+
+<!-- One new view per day goes here, newest last: View 2 (Tuesday), View 3 (Wednesday), View 4 (Thursday), View 5 (Friday). -->
 
 ## What's next: from raw data to a full study
 
-The next release of `sim.study` will move it's data engine from `gsm.datasim` to `sim.data` and will depend on a new visualization engine for the main "simulation panel". With that refactor done, I'll plan to dig into some different aspects of the pipeline. 
+The next release of `sim.study` will move its data engine from `gsm.datasim` to `sim.data` and will depend on a new visualization engine for the main "simulation panel". With that refactor done, I'll plan to dig into some different aspects of the pipeline. 
 
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Protocol</strong><br>ICH M11</div>
@@ -190,4 +220,19 @@ I'm thinking that the next post in this series will introduce [`{workr}`](https:
 
 [^fork]: Claude did this on a branch! Sim Study gets its data from [study.builder](https://jwildfire.github.io/study.builder/), which runs a modified copy of `{gsm.datasim}` 2.1.0 in the browser. The copy adds protocol-style visit schedules, treatment arms, lab results with normal ranges, ECGs, and a phase and therapeutic area that shape the results. Those additions are not in the released package and have not been reviewed by its maintainers. They are kept at [jwildfire/gsm.datasim](https://github.com/jwildfire/gsm.datasim/tree/safety-results-2.1).
 
-[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report with Orange's captions, in the style of Sim Study's gif, built the table explorer from the package's shared test data, drafted the footnote on coding agents, checked the links and fixed a few typos. [Update this note before publishing to say what Jeremy changed after that.]
+[^setup]: Obot's current setup is a Claude Fable 5.2 agent that plans the work and checks it, with Opus and Sonnet workers writing the code, all in Claude Code.
+
+[^workr]: You can read about `{workr}` in the [package](https://github.com/Gilead-Public/workr). It'll also get its own post in this series eventually.
+
+[^prototype]: Still a very early prototype. See the repo [here](https://github.com/jwildfire/sim.data).
+
+[^ideas]: Things that I've at least thought about include:
+
+    - Adding support for synthetic patients and sites
+    - Custom hooks for adding detailed data issues
+    - Visit-by-visit simulation
+    - Adding an API or MCP server for more reactive applications
+    - Adding support for study configuration via the M11 protocol model[^fork]
+    - Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
+
+[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report with Orange's captions, in the style of Sim Study's gif, built the table explorer from the package's shared test data, drafted the footnote on coding agents, checked the links and fixed a few typos. On 19 December Jeremy added the `sim.data` section and rewrote "What's next" himself, and marked five things to do; Claude Code (using Fable 5.2) folded the vital signs example into a click-to-expand card, wrote the two footnotes on Obot's setup and `{workr}` from his notes, and added the first view with its captions. [Update this note before publishing to say what Jeremy changed after that.]
