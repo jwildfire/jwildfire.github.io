@@ -69,7 +69,7 @@ While I do think `{clindata}` offered some useful improvements over the pilot, t
 
 ## {gsm.datasim}
 
-[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) (datasim, for short) is our current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
+[`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) (datasim, for short) is my team's current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
 
 ```r
 study <- quick_longitudinal_study(
@@ -100,7 +100,9 @@ The package adds a bunch of features that aren't available in the static anonymi
 
 I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
-## 20 tables and counting
+## {gsm.datasim} Case Study: Vital Signs with Repeat measures
+
+[TODO: I want to collapse this into a "case study" card with just a thumbnail of the image and a short description. "click to expand"]
 
 Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
 
@@ -124,7 +126,7 @@ I'd propose three high-level measures for evaluating the test data we use to dev
 
 Here's how I'd compare the pilot and datasim:
 
-| | The pilot | datasim |
+| | The pilot | gsm.datasim |
 |---|---|---|
 | **Validity** | 🟡 Yellow. It's a real study and most of the core domains are there. But it's 20 years old with a fixed set of domains, so it won't work if you need more recent data standards or other domains. | 🟢 Green. The tables and columns come from the same specs our tools read. |
 | **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[^agents] |
@@ -143,9 +145,22 @@ There's room for a ton of improvement. Things that I've at least thought about i
 
 There's lots more to do, and the team should have some more details about the inner workings of datasim in the coming months.
 
+## sim.data
+
+`sim.data` is a brand new package I'm building with obot (TODO: current setup is fable 5.2 orchestration agent with opus/sonnet workers in claude code.) to address some of the items above and hopefully make a package that is green on all 3 criteria above. The biggest change is that the functional domain model described above has been moved to workr [todo: link] pipelines [footnote: you can read about workr here. It probably deserves it's own post]. Here's the prompt that started the new package:  
+
+[todo: expandable prompt from the initial kickoff prompt i sent]
+
+{gsm.datasim} enables a lot of visualizations, but the new {sim.data} opens up a whole lot more! I'm already having fun with making different views of how a study data is generated. Some are useful, some are silly. Here are a few examples:
+
+<Note: I'll be updating this post with one new view per day leading up to a v1.0 release of the underlying package>
+
+<TODO: flow chart view>
+<TODO: add one new gif per day along with the linkedin post>
+
 ## What's next: from raw data to a full study
 
-This post describes how {gsm.datasim} generates the raw data used in Sim Study. The next posts will describe how to create upstream and downstream data pipelines that are needed for an end-to-end trial simulation.
+The next release of `sim.study` will move it's data engine from `gsm.datasim` to `sim.data` and will depend on a new visualization engine for the main "simulation panel". With that refactor done, I'll plan to dig into some different aspects of the pipeline. 
 
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Protocol</strong><br>ICH M11</div>
@@ -157,7 +172,7 @@ This post describes how {gsm.datasim} generates the raw data used in Sim Study. 
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Results</strong><br>ARD</div>
 </div>
 
-The next post in the series introduces [`{workr}`](https://github.com/Gilead-Public/workr) and shows how a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline. Then we'll dig into more detail about how a simulated study can add data from other domains using these tools.
+I'm thinking that the next post in this series will introduce [`{workr}`](https://github.com/Gilead-Public/workr) and show how a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline. Then we'll dig into more detail about how a simulated study can add data from other domains using these tools.
 
 [^consent]: Participants consent to specific uses of their data, and research and data-protection rules generally restrict reusing identifiable data beyond what that consent covers (see [45 CFR 46.116](https://www.law.cornell.edu/cfr/text/45/46.116) in the US and [GDPR Article 5(1)(b)](https://gdpr-info.eu/art-5-gdpr/) in Europe). Developing new software typically isn't one of the uses a trial's consent covers, so most teams keep real participant data out of it.
 
