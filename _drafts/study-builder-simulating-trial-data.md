@@ -1,6 +1,6 @@
 ---
 title: "Why is it so hard to get decent simulated clinical trial data?"
-subtitle: "sim.study developer diary #2"
+eyebrow: "sim.study developer diary #2"
 author: "Jeremy Wildfire"
 excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. Here's how {gsm.datasim} simulates raw trial data instead, one snapshot at a time, and what it takes to make that data realistic."
 tags: ClinicalTrials OpenSource RBQM SimStudy AI
@@ -73,6 +73,9 @@ Also yours, the date above, and the AI note at the end.
   so it is not read as the old name of sim.data. That follow-on is Claude's, for him to check.
 - 19 December, about 12:30 PM: on Jeremy's words that morning ("title: fake -> simulated"), the title now says
   "simulated". Title only.
+- 19 December, about 12:40 PM: on Jeremy's words that morning ("sim.study developer diary #2 as an eyebrow instead
+  of a subhead"), the line moved above the title: `eyebrow` in the front matter, and the layout's subtitle
+  lines became eyebrow lines.
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 

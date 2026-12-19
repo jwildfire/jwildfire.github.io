@@ -5,10 +5,10 @@ layout: default
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    {%- if page.subtitle %}
-    <p class="post-subtitle" style="margin:-0.25em 0 0.5em; font-size:1.25em; font-weight:600; opacity:0.7;">{{ page.subtitle | escape }}</p>
+    {%- if page.eyebrow %}
+    <p class="post-eyebrow" style="margin:0 0 0.35em; font-size:0.85em; font-weight:600; letter-spacing:0.06em; opacity:0.65;">{{ page.eyebrow | escape }}</p>
     {%- endif %}
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
     <p class="post-meta">
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
         {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
