@@ -1,5 +1,6 @@
 ---
 title: "Why is it so hard to get decent fake clinical trial data?"
+subtitle: "sim.study developer diary #2"
 author: "Jeremy Wildfire"
 excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. Here's how {gsm.datasim} simulates raw trial data instead, one snapshot at a time, and what it takes to make that data realistic."
 tags: ClinicalTrials OpenSource RBQM SimStudy AI
@@ -7,8 +8,6 @@ series: "Sim Study, block by block"
 series_part: 2
 date: "2026-11-25"  # set to the actual publish date (and match the _posts/ filename) when publishing
 ---
-
-<p class="post-subhead" style="margin:-0.5em 0 1.5em; font-size:1.15em; font-weight:600; opacity:0.7;">sim.study developer diary #2</p>
 
 <!--
 DRAFT. Nothing here is published: it is in _drafts/ on a branch.
@@ -66,8 +65,8 @@ Also yours, the date above, and the AI note at the end.
   in an expandable box with a one-line note about the rename (the note is Claude's wording), and replaced the
   v1.0 mention with "still an early prototype, with more to come".
 - 19 December, about noon: on Jeremy's words that morning ("Let's add a subhead for "sim.study developer diary #2"
-  on the post."), Claude added that line under the title, as the first line of the post body (the layout has no
-  subhead slot).
+  on the post."), Claude added that line under the title, as a `subtitle` in the front matter, shown by two new lines in
+  the post layout (a first line in the body became the home page's summary for the post).
 -->
 
 This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, starting with the raw data layer. 
