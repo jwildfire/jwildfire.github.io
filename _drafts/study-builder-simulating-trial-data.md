@@ -61,20 +61,19 @@ Also yours, the date above, and the AI note at the end.
 - 19 December, about 11:15 AM: after Jeremy's "more tweaks" edit, Claude filled his new markers: the list of
   ideas moved to a footnote, the early-prototype footnote with the repository link, the {workr} link and
   footnote in his new wording, the setup footnote. The kickoff prompt is still not pasted.
-- 19 December, about 11:30 AM: on Jeremy's answers that morning, Claude pasted the kickoff prompt word for word
+- 19 December, about 11:30 AM: at Jeremy's request, Claude pasted the kickoff prompt word for word
   in an expandable box with a one-line note about the rename (the note is Claude's wording), and replaced the
   v1.0 mention with "still an early prototype, with more to come".
-- 19 December, about noon: on Jeremy's words that morning ("Let's add a subhead for "sim.study developer diary #2"
-  on the post."), Claude added that line under the title, as a `subtitle` in the front matter, shown by two new lines in
+- 19 December, about noon: at Jeremy's request, Claude added the line "sim.study developer diary #2"
+  under the title, as a `subtitle` in the front matter, shown by two new lines in
   the post layout (a first line in the body became the home page's summary for the post).
-- 19 December, about 12:15 PM: on Jeremy's words that morning, the section heading became "CDISC Pilot: The one
+- 19 December, about 12:15 PM: at Jeremy's request, the section heading became "CDISC Pilot: The one
   study we all use", and the "(datasim, for short)" note came out. Claude then wrote {gsm.datasim} in the four
   places that used the bare nickname (two captions, the gsm.kri sentence, the line above the comparison table),
   so it is not read as the old name of sim.data. That follow-on is Claude's, for him to check.
-- 19 December, about 12:30 PM: on Jeremy's words that morning ("title: fake -> simulated"), the title now says
+- 19 December, about 12:30 PM: at Jeremy's request, the title now says
   "simulated". Title only.
-- 19 December, about 12:40 PM: on Jeremy's words that morning ("sim.study developer diary #2 as an eyebrow instead
-  of a subhead"), the line moved above the title: `eyebrow` in the front matter, and the layout's subtitle
+- 19 December, about 12:40 PM: at Jeremy's request, the diary line moved above the title as an eyebrow: `eyebrow` in the front matter, and the layout's subtitle
   lines became eyebrow lines.
 -->
 
