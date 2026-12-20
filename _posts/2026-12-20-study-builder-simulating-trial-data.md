@@ -252,7 +252,19 @@ I'm thinking that the next post in this series will introduce [`{workr}`](https:
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
 
-[^others]: There are several other tools in this space, a few open source and a few commercial. Please share if there is an approach or tool that you like!
+[^others]: I certainly don't know everything about this space, so I had Obot research related tools and there are quite a few. It found 82 relevant links that mostly break into 9 categories:
+
+    1. **Static example studies.** The pilot and its descendants. SDTM and ADaM, one study, frozen in time.
+    2. **Random or recipe-based SDTM/ADaM generators.** `{random.cdisc.data}` and `{respectables}`. Analysis-ready tables with no raw layer and no time.
+    3. **Statistical design simulators.** `{simtrial}`, `{TrialSimulator}`, `{simstudy}`, Certara, Cytel. They simulate endpoints and operating characteristics, not databases.
+    4. **RBQM-focused simulators.** `{gsm.datasim}`, `{simaerep}` and `sim.data`. Site-level data for monitoring tools.
+    5. **General synthetic data engines.** SDV, synthcity, `{synthpop}`, MOSTLY AI, YData, Syntho, Gretel, Replica. All of them need real data to start from. Synthea is rule-based, but it makes health records, not trials.
+    6. **Commercial synthetic trial data and digital twins.** Medidata, Unlearn, IQVIA, Phesi, QuantHealth. Built from real trial archives, closed, and sold to sponsors.
+    7. **Real data sharing platforms.** Vivli, YODA, Project Data Sphere, CSDR, NCI, BioLINCC, TransCelerate. Real data, behind proposals, agreements and secure workspaces.
+    8. **EDC vendor test data features.** Veeva's CSV loader and REDCap's three-day test account. Places to put test data, not test data.
+    9. **Internal sponsor generators.** MSD, and Novartis with AWS. Not public.
+
+    Please share if there is an approach or tool that you like!
 
 [^agents]: This is the kind of work coding agents are good at. Making one domain realistic means reading the spec, working out what each metric expects, building the data, and then checking it a second way. That loop is slow for a person and quick for an agent, as long as someone who knows the domain reviews what comes out.
 
