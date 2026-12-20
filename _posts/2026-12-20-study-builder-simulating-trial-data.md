@@ -65,9 +65,13 @@ The package adds a bunch of features that aren't available in the static anonymi
 I helped design the framework, but didn't write much of the code here, so I want to give tons of credit to the amazing team behind the package, including Zelos Zhu and Laura Maxwell from [Atorus](https://www.atorusresearch.com). We've got documentation and worked examples on the [package site](https://gilead-public.github.io/gsm.datasim/).
 
 <details markdown="1" class="case-study">
-<summary style="display:flex;align-items:center;gap:1rem;text-transform:none;letter-spacing:0;">
-  <img src="/assets/img/gsm-kri-repeat-measurements-thumb.jpg" alt="" width="180" style="flex:0 0 auto;width:180px;max-width:35%;border:1px solid rgba(128,128,128,0.35);border-radius:6px;">
-  <span><strong>{gsm.datasim} case study: vital signs with repeat measures.</strong> How the domain registry gets you 20 tables with the right columns, and what it took to make one of them behave like a trial. <em>Click to expand.</em></span>
+<summary>
+  <img class="cs-thumb" src="/assets/img/gsm-kri-repeat-measurements-thumb.jpg" alt="" width="180">
+  <span class="cs-text">
+    <span class="cs-title">{gsm.datasim} case study: vital signs with repeat measures</span>
+    <span class="cs-desc">How the domain registry gets you 20 tables with the right columns, and what it took to make one of them behave like a trial.</span>
+    <span class="cs-expand"><span class="cs-when-closed">Click to expand</span><span class="cs-when-open">Click to collapse</span></span>
+  </span>
 </summary>
 
 Our strategy so far has been to start with a basic framework and then simulate the data one domain at a time. The framework is the [domain registry](https://gilead-public.github.io/gsm.datasim/articles/domain-registry.html): a list with one entry per table that says which spec defines its columns, which function generates its rows, and how many rows each snapshot should add. The core tables are built first (study, sites, participants, enrollment, visits), and every later table draws its participant and site IDs from those, so the tables agree with each other.
