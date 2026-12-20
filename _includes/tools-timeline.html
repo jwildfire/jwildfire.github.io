@@ -11,6 +11,9 @@
 .tt-year { display: block; font-size: 0.8rem; font-weight: 600; color: var(--kn-accent, #6c3270); }
 .tt-name { display: block; margin: 0.1rem 0 0.3rem; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .tt-desc { display: block; font-size: 0.85rem; color: var(--kn-soft, #5b6470); }
+@media (min-width: 1000px) {
+  .tt-wrap { width: min(60rem, calc(100vw - 4rem)); position: relative; left: 50%; transform: translateX(-50%); box-sizing: border-box; }
+}
 @media (max-width: 600px) {
   .tt-wrap { overflow-x: visible; }
   .tt-list { flex-direction: column; min-width: 0; gap: 0.6rem; padding-left: 1.4rem; }
