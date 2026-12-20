@@ -29,7 +29,30 @@ As the scope of our projects has grown, my teams have worked to expand the unive
 - **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot as an R package, so `{safetyGraphics}` had something to open on. Released in 2021.[^pharmaverse]
 - **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** provides anonymized clinical trial data along with operational data (e.g. queries) and metadata (e.g. site characteristics) that the pilot lacks and monitoring tools need.[^clindata] Released in 2022.
 
-While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.[^others]
+While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.
+
+<details markdown="1" class="case-study">
+<summary>
+  <span class="cs-text">
+    <span class="cs-title">Other tools</span>
+    <span class="cs-desc">There are <em>many</em> other tools in this space.</span>
+    <span class="cs-expand"><span class="cs-when-closed">Click to expand</span><span class="cs-when-open">Click to collapse</span></span>
+  </span>
+</summary>
+
+I had obot do a research spike and it found 82 relevant links that mostly break into 9 categories (summarized below). I don't think any of these approaches are a great fit for an agent-friendly trial platform like `sim.study`, but would be very open to other opinions!
+
+1. **Static example studies.** [The pilot](https://github.com/cdisc-org/sdtm-adam-pilot-project) and its descendants. SDTM and ADaM, one study, frozen in time.
+2. **Random or recipe-based SDTM/ADaM generators.** [`{random.cdisc.data}`](https://github.com/insightsengineering/random.cdisc.data) and [`{respectables}`](https://github.com/Roche/respectables). Analysis-ready tables with no raw layer and no time.
+3. **Statistical design simulators.** [`{simtrial}`](https://cran.r-project.org/package=simtrial), [`{TrialSimulator}`](https://cran.r-project.org/package=TrialSimulator), [`{simstudy}`](https://cran.r-project.org/package=simstudy), [Certara](https://www.certara.com/software/trial-simulator/), [Cytel](https://cytel.com/news-and-events/cytel-launches-east-horizon/). They simulate endpoints and operating characteristics, not databases.
+4. **RBQM-focused simulators.** [`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim), [`{simaerep}`](https://cran.r-project.org/package=simaerep) and [`sim.data`](https://github.com/jwildfire/sim.data). Site-level data for monitoring tools.
+5. **General synthetic data engines.** [SDV](https://github.com/sdv-dev/SDV), [synthcity](https://github.com/vanderschaarlab/synthcity), [`{synthpop}`](https://cran.r-project.org/package=synthpop), [MOSTLY AI](https://github.com/mostly-ai/mostlyai), [YData](https://github.com/ydataai/ydata-synthetic), [Syntho](https://www.syntho.ai/), [Gretel](https://techcrunch.com/2025/03/19/nvidia-reportedly-acquires-synthetic-data-startup-gretel), [Replica](https://phuse.global/Communications/PHUSE_Blog/data-synthesis-platform-available-for-phuse-members). All of them need real data to start from. [Synthea](https://github.com/synthetichealth/synthea) is rule-based, but it makes health records, not trials.
+6. **Commercial synthetic trial data and digital twins.** [Medidata](https://www.medidata.com/en/clinical-trial-products/medidata-ai/real-world-data/clinical-trial-design-software/), [Unlearn](https://unlearn.ai/faqs), [IQVIA](https://www.iqvia.com/solutions/innovative-models/artificial-intelligence-and-machine-learning/life-science-models), [Phesi](https://www.selectscience.net/article/how-data-and-ai-are-accelerating-cancer-clinical-trials), [QuantHealth](https://www.quanthealth.ai/). Built from real trial archives, closed, and sold to sponsors.
+7. **Real data sharing platforms.** [Vivli](https://vivli.org/), [YODA](https://yoda.yale.edu/), [Project Data Sphere](https://vivli.org/ourmember/project-data-sphere/), [CSDR](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095927), [NCI](https://www.cancer.gov/news-events/cancer-currents-blog/2017/nctn-ncorp-data-archive), [BioLINCC](https://biolincc.nhlbi.nih.gov/home/), [TransCelerate](https://www.transcelerate.org/initiatives/historical-trial-data-sharing). Real data, behind proposals, agreements and secure workspaces.
+8. **EDC vendor test data features.** [Veeva's CSV loader](https://clinicaldata.veevavault.help/en/lr/study-administrators/test-data/) and [REDCap's three-day test account](https://projectredcap.org/?p=37). Places to put test data, not test data.
+9. **Internal sponsor generators.** [MSD](https://www.cdisc.org/sites/default/files/interchange/presentations/public/3.2%20AI-Enabled%20Synthetic%20Data%20Generation%20for%20Clinical%20Trials.pdf), and [Novartis with AWS](https://www.cdisc.org/events/ai-innovation-challenge). Not public.
+
+</details>
 
 ## {gsm.datasim} {#gsm-datasim}
 
@@ -251,20 +274,6 @@ I'm thinking that the next post in this series will introduce [`{workr}`](https:
 [^pharmaverse]: These days [`{pharmaversesdtm}`](https://github.com/pharmaverse/pharmaversesdtm) and [`{pharmaverseadam}`](https://github.com/pharmaverse/pharmaverseadam), pharmaverse's test data packages, largely supersede `{safetyData}`. They are built on the pilot too.
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
-
-[^others]: I certainly don't know everything about this space, so I had Obot research related tools and there are quite a few. It found 82 relevant links that mostly break into 9 categories:
-
-    1. **Static example studies.** [The pilot](https://github.com/cdisc-org/sdtm-adam-pilot-project) and its descendants. SDTM and ADaM, one study, frozen in time.
-    2. **Random or recipe-based SDTM/ADaM generators.** [`{random.cdisc.data}`](https://github.com/insightsengineering/random.cdisc.data) and [`{respectables}`](https://github.com/Roche/respectables). Analysis-ready tables with no raw layer and no time.
-    3. **Statistical design simulators.** [`{simtrial}`](https://cran.r-project.org/package=simtrial), [`{TrialSimulator}`](https://cran.r-project.org/package=TrialSimulator), [`{simstudy}`](https://cran.r-project.org/package=simstudy), [Certara](https://www.certara.com/software/trial-simulator/), [Cytel](https://cytel.com/news-and-events/cytel-launches-east-horizon/). They simulate endpoints and operating characteristics, not databases.
-    4. **RBQM-focused simulators.** [`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim), [`{simaerep}`](https://cran.r-project.org/package=simaerep) and [`sim.data`](https://github.com/jwildfire/sim.data). Site-level data for monitoring tools.
-    5. **General synthetic data engines.** [SDV](https://github.com/sdv-dev/SDV), [synthcity](https://github.com/vanderschaarlab/synthcity), [`{synthpop}`](https://cran.r-project.org/package=synthpop), [MOSTLY AI](https://github.com/mostly-ai/mostlyai), [YData](https://github.com/ydataai/ydata-synthetic), [Syntho](https://www.syntho.ai/), [Gretel](https://techcrunch.com/2025/03/19/nvidia-reportedly-acquires-synthetic-data-startup-gretel), [Replica](https://phuse.global/Communications/PHUSE_Blog/data-synthesis-platform-available-for-phuse-members). All of them need real data to start from. [Synthea](https://github.com/synthetichealth/synthea) is rule-based, but it makes health records, not trials.
-    6. **Commercial synthetic trial data and digital twins.** [Medidata](https://www.medidata.com/en/clinical-trial-products/medidata-ai/real-world-data/clinical-trial-design-software/), [Unlearn](https://unlearn.ai/faqs), [IQVIA](https://www.iqvia.com/solutions/innovative-models/artificial-intelligence-and-machine-learning/life-science-models), [Phesi](https://www.selectscience.net/article/how-data-and-ai-are-accelerating-cancer-clinical-trials), [QuantHealth](https://www.quanthealth.ai/). Built from real trial archives, closed, and sold to sponsors.
-    7. **Real data sharing platforms.** [Vivli](https://vivli.org/), [YODA](https://yoda.yale.edu/), [Project Data Sphere](https://vivli.org/ourmember/project-data-sphere/), [CSDR](https://pmc.ncbi.nlm.nih.gov/articles/PMC12095927), [NCI](https://www.cancer.gov/news-events/cancer-currents-blog/2017/nctn-ncorp-data-archive), [BioLINCC](https://biolincc.nhlbi.nih.gov/home/), [TransCelerate](https://www.transcelerate.org/initiatives/historical-trial-data-sharing). Real data, behind proposals, agreements and secure workspaces.
-    8. **EDC vendor test data features.** [Veeva's CSV loader](https://clinicaldata.veevavault.help/en/lr/study-administrators/test-data/) and [REDCap's three-day test account](https://projectredcap.org/?p=37). Places to put test data, not test data.
-    9. **Internal sponsor generators.** [MSD](https://www.cdisc.org/sites/default/files/interchange/presentations/public/3.2%20AI-Enabled%20Synthetic%20Data%20Generation%20for%20Clinical%20Trials.pdf), and [Novartis with AWS](https://www.cdisc.org/events/ai-innovation-challenge). Not public.
-
-    Please share if there is an approach or tool that you like!
 
 [^agents]: This is the kind of work coding agents are good at. Making one domain realistic means reading the spec, working out what each metric expects, building the data, and then checking it a second way. That loop is slow for a person and quick for an agent, as long as someone who knows the domain reviews what comes out.
 
