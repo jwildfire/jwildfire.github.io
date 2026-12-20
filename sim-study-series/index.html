@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <!-- Theme before first paint: the reader's pick on the blog (js/theme-toggle.js), else the system setting. -->
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.setAttribute("data-theme",t)})();</script>
+  <title>Sim Study, block by block</title>
+  <meta name="description" content="A series of posts on how Sim Study, a simulated clinical trial you can play, is built, one block at a time. All on simulated data." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231f2328'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23f97316'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      /* Same base as the keynote page and the blog (see /css/site-theme.css), orange kept. */
+      --side-bg: #f3f4f1;
+      --side-ink: #1f2328;
+      --side-soft: #5b6470;
+      --bg: #fafaf8;
+      --ink: #1f2328;
+      --soft: #5b6470;
+      --faint: #98a0aa;
+      --accent: #f97316;
+      --accent-deep: #c2410c;
+      --card: #ffffff;
+      --rule: #e4e6e3;
+      --hex-mask: url("data:image/svg+xml;utf8,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' width%3D'6.928' height%3D'9.000' viewBox%3D'0 0 6.928 9.000'%3E%3Cg fill%3D'none' stroke%3D'%23000' stroke-width%3D'0.9'%3E%3Cpolygon points%3D'3.464%2C0.50 6.928%2C2.50 6.928%2C6.50 3.464%2C8.50 0.000%2C6.50 0.000%2C2.50'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+      --sans: "Instrument Sans", system-ui, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --shadow: rgba(31, 35, 40, 0.07);
+      color-scheme: light;
+    }
+    /* Dark: the blog's night base (see /css/site-theme.css), orange unchanged. */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --side-bg: #1a1d22;
+        --side-ink: #e7e9ec;
+        --side-soft: #a9b1bb;
+        --bg: #14161a;
+        --ink: #e7e9ec;
+        --soft: #a9b1bb;
+        --faint: #737c87;
+        --accent-deep: #fb923c;
+        --card: #1d2026;
+        --rule: #2e333a;
+        --shadow: rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --side-bg: #1a1d22;
+      --side-ink: #e7e9ec;
+      --side-soft: #a9b1bb;
+      --bg: #14161a;
+      --ink: #e7e9ec;
+      --soft: #a9b1bb;
+      --faint: #737c87;
+      --accent-deep: #fb923c;
+      --card: #1d2026;
+      --rule: #2e333a;
+      --shadow: rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1.04rem; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-deep); text-underline-offset: 0.2em; }
+    a:hover { color: var(--accent); }
+    .skip, .side-cta:hover { color: #fff; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .skip { position: absolute; left: -200vw; top: 0; background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 10; }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .layout { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; min-height: 100vh; }
+
+    aside.side {
+      background: var(--side-bg); color: var(--side-ink);
+      border-right: 1px solid var(--rule);
+      padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1.6rem, 3vw, 2.6rem);
+      position: sticky; top: 0; height: 100vh;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    /* Single row of hexes along the top edge, the same tile the blog uses, in orange. */
+    aside.side::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px;
+      background: var(--accent);
+      -webkit-mask-image: var(--hex-mask); mask-image: var(--hex-mask);
+      -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+      -webkit-mask-size: auto 9px; mask-size: auto 9px;
+    }
+    .side-label { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
+    aside.side h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 2.6vw, 2.5rem); line-height: 1.14; letter-spacing: -0.01em; margin: 0 0 0.8rem; }
+    aside.side h1 em { color: var(--accent-deep); font-style: italic; }
+    .side-desc { color: var(--side-soft); font-size: 0.96rem; margin: 0 0 1.2rem; }
+    .side-nav { display: flex; flex-direction: column; gap: 0.05rem; font-family: var(--mono); font-size: 0.82rem; }
+    .side-nav a { color: var(--side-ink); text-decoration: none; padding: 0.42rem 0.7rem; border-radius: 8px; display: flex; justify-content: space-between; }
+    .side-nav a:hover { background: rgba(249, 115, 22, 0.14); color: var(--ink); }
+    .side-nav a .arr { color: var(--accent); }
+    .side-cta {
+      margin-top: 1.1rem; display: inline-block; text-align: center;
+      font-family: var(--mono); font-size: 0.84rem; font-weight: 500; text-decoration: none;
+      background: var(--accent); color: #fff; padding: 0.85rem 1.2rem; border-radius: 10px;
+      transition: background 120ms ease;
+    }
+    .side-cta:hover { background: var(--accent-deep); color: #fff; }
+    main.feed { padding: clamp(2rem, 5vw, 4rem); max-width: 52rem; }
+    .feed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.8rem; margin-bottom: 1.2rem; }
+    .feed-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0; }
+    .feed-head .count { font-family: var(--mono); font-size: 0.76rem; color: var(--faint); }
+    .side-bottom { font-family: var(--mono); font-size: 0.72rem; color: var(--faint); margin: 1.6rem 0 0; }
+    @media (min-width: 861px) { aside.side { overflow-y: auto; } }
+    .intro { color: var(--soft); margin: 0 0 1.6rem; }
+    .intro .fact { color: var(--ink); }
+
+    /* A card: one post in the series, or one view inside part 2. */
+    .day { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 1.3rem 1.6rem 1.4rem; margin-bottom: 0.9rem; transition: border-color 140ms ease, box-shadow 140ms ease; }
+    .day:hover { border-color: var(--accent); box-shadow: 0 10px 30px var(--shadow); }
+    .day .date { font-family: var(--mono); font-size: 0.74rem; color: var(--accent-deep); margin: 0 0 0.4rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .day .state { color: var(--faint); }
+    .day h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.15; margin: 0 0 0.45rem; overflow-wrap: anywhere; }
+    .day p.excerpt { color: var(--soft); margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+    .day .links { font-family: var(--mono); font-size: 0.78rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0; }
+    .day .links a { text-decoration: none; }
+
+    #origin { margin-top: 2.6rem; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.8rem; margin-bottom: 1.2rem; }
+    .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0; }
+    .section-head .count { font-family: var(--mono); font-size: 0.76rem; color: var(--faint); }
+    #origin ul { padding-left: 1.2rem; margin: 0 0 1.4rem; }
+    #origin li { margin: 0 0 0.6rem; color: var(--soft); }
+    .ai-note { font-size: 0.88rem; color: var(--soft); border-top: 1px solid var(--rule); padding-top: 1rem; margin-top: 2.4rem; }
+    .foot { font-family: var(--mono); font-size: 0.74rem; color: var(--faint); margin: 1.2rem 0 0; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.side { position: static; height: auto; gap: 2rem; border-right: none; border-bottom: 1px solid var(--rule); }
+    }
+    @media (max-width: 520px) {
+      .section-head { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+      .day { padding: 1.1rem 1.1rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <div class="layout">
+    <aside class="side">
+      <div>
+        <p class="side-label">A series · Sim Study developer diary</p>
+        <h1>Sim Study, <em>block by block</em></h1>
+        <p class="side-desc">How Sim Study, a simulated clinical trial you can play, is built, one block at a time. All on simulated data.</p>
+        <nav class="side-nav" aria-label="Series">
+          <a href="#posts">The posts <span class="arr">→</span></a>
+          <a href="#views">The daily views <span class="arr">→</span></a>
+          <a href="#origin">Where it comes from <span class="arr">→</span></a>
+          <a href="https://jwildfire.github.io/study.machine/demo/">Live demo <span class="arr">↗</span></a>
+          <a href="https://jwildfire.github.io/sim.data/design/">sim.data design <span class="arr">↗</span></a>
+          <a href="https://jwildfire.github.io/sim.study/">Sim Study <span class="arr">↗</span></a>
+          <a href="/">Blog home <span class="arr">→</span></a>
+        </nav>
+      </div>
+      <p class="side-bottom">All data on this page's views is simulated.</p>
+    </aside>
+
+    <main class="feed" id="content">
+      <p class="intro">
+        <span class="fact">The home of the series. Each post takes one part of Sim Study and shows how it is built.</span>
+      </p>
+
+      <div class="section-head" id="posts">
+        <h2>The posts</h2>
+        <span class="count">2 so far</span>
+      </div>
+
+      <article class="day">
+        <p class="date">Part 1 · 29 November 2026</p>
+        <h3><a href="/2026/11/29/sim-study-press-play-on-a-clinical-trial.html">Sim Study: Press Play on a clinical trial</a></h3>
+        <p class="excerpt">A clinical trial you can play, pause and speed up, built from open-source blocks running in your browser.</p>
+        <p class="links"><a href="/2026/11/29/sim-study-press-play-on-a-clinical-trial.html">Read the post →</a><a href="https://jwildfire.github.io/sim.study/">Try Sim Study ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">Part 2 · 20 December 2026</p>
+        <h3><a href="/2026/12/20/study-builder-simulating-trial-data.html">Why is it so hard to get decent simulated clinical trial data?</a></h3>
+        <p class="excerpt">The raw data layer: the example studies everyone uses, <code>{gsm.datasim}</code>, and the new <code>sim.data</code> package. The post grows by one view a day, 21 to 25 December.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">Read the post →</a></p>
+      </article>
+
+      <div class="section-head" id="views">
+        <h2>The daily views</h2>
+        <span class="count">6 views</span>
+      </div>
+
+      <!-- Each view lives inside part 2; a new one shows there each day from 21 to 25 December. -->
+      <article class="day">
+        <p class="date">View 1 · In the post now</p>
+        <h3>The workflow map</h3>
+        <p class="excerpt">Every <code>sim.data</code> workflow on one page, ending in the raw data tables.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/sim.data/design/">Explore it on the design page ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">View 2 · Mon 21 December 2026</p>
+        <h3>The flow chart</h3>
+        <p class="excerpt">Press Play and the same study runs day by day, in the plain version.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/study.machine/demo/?view=flow">Open this view live ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">View 3 · Tue 22 December 2026</p>
+        <h3>Under the city</h3>
+        <p class="excerpt">A pixel-art cross-section: the sites above ground, and the pipes and table tanks below.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/study.machine/demo/?view=under-city">Open this view live ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">View 4 · Wed 23 December 2026</p>
+        <h3>The subway map</h3>
+        <p class="excerpt">A pixel-art transit map: participants ride the lines, and every row drops as a ticket onto its table's platform.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/study.machine/demo/?view=subway">Open this view live ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">View 5 · Thu 24 December 2026</p>
+        <h3>The Rube Goldberg machine</h3>
+        <p class="excerpt">The factory view: people ride through the study, and every row drops into its table's glass tank.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/study.machine/demo/?view=factory">Open this view live ↗</a></p>
+      </article>
+
+      <article class="day">
+        <p class="date">View 6 · Fri 25 December 2026</p>
+        <h3>The Christmas tree</h3>
+        <p class="excerpt">Each participant is a light stepping down the tree, and every row falls into a present.</p>
+        <p class="links"><a href="/2026/12/20/study-builder-simulating-trial-data.html">In the post →</a><a href="https://jwildfire.github.io/study.machine/demo/?view=tree">Open this view live ↗</a></p>
+      </article>
+
+      <section id="origin" aria-labelledby="origin-h">
+        <div class="section-head">
+          <h2 id="origin-h">Where it comes from</h2>
+        </div>
+        <ul>
+          <li>The views come from Study Machine. The project's own page describes it as views that replay a simulated clinical study day by day, behind one small contract. Try it in the <a href="https://jwildfire.github.io/study.machine/demo/">live demo</a>.</li>
+          <li>The study it plays is made by sim.data, which builds the raw data tables of a simulated trial from workflow files you can read, change and re-run. <a href="https://jwildfire.github.io/sim.data/design/">How sim.data builds a simulated study</a>.</li>
+        </ul>
+
+        <!-- AGENTS.md asks for an AI collaboration note on anything drafted with AI help. Update when Jeremy edits. -->
+        <p class="ai-note"><strong>AI collaboration note.</strong> Claude (Sonnet 5.5, in Claude Code) built this page by copying the layout of the keynote page and wrote its text from the public Study Machine and sim.data pages. On 20 December Claude Code (Opus 5.5) reworked it from a plan of five daily posts into the home of this series. Jeremy has not yet edited the wording.</p>
+      </section>
+      <p class="foot">Jeremy Wildfire · <a href="/">Wildfiring</a> · Modernizing clinical trials with AI and open source.</p>
+    </main>
+  </div>
+</body>
+</html>

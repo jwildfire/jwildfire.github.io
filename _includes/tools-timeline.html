@@ -1,0 +1,69 @@
+<style>
+.tt-wrap { margin: 1.5rem 0; overflow-x: auto; padding: 0.25rem 0.25rem 0.5rem; }
+.tt-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.75rem; min-width: 52rem; }
+.tt-item { flex: 1 1 0; min-width: 0; position: relative; padding-top: 1.4rem; margin: 0; }
+.tt-item::before { content: ""; position: absolute; top: 0.45rem; left: -0.75rem; right: 0; height: 2px; background: var(--kn-rule, #e4e6e3); }
+.tt-item:first-child::before { left: 0; }
+.tt-item::after { content: ""; position: absolute; top: 0; left: 0.9rem; width: 0.9rem; height: 0.9rem; border-radius: 50%; background: var(--kn-accent, #6c3270); border: 2px solid var(--kn-bg, #fafaf8); box-sizing: border-box; }
+.tt-card { display: block; height: 100%; box-sizing: border-box; padding: 0.7rem 0.8rem; background: var(--kn-card, #fff); border: 1px solid var(--kn-rule, #e4e6e3); border-radius: 8px; color: var(--kn-ink, #1f2328); text-decoration: none; line-height: 1.4; }
+.tt-card:hover { border-color: var(--kn-accent, #6c3270); background: var(--kn-accent-soft, rgba(108, 50, 112, 0.12)); }
+.tt-card:focus-visible { outline: 3px solid var(--kn-accent, #6c3270); outline-offset: 2px; }
+.tt-year { display: block; font-size: 0.8rem; font-weight: 600; color: var(--kn-accent, #6c3270); }
+.tt-name { display: block; margin: 0.1rem 0 0.3rem; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
+.tt-desc { display: block; font-size: 0.85rem; color: var(--kn-soft, #5b6470); }
+@media (max-width: 600px) {
+  .tt-wrap { overflow-x: visible; }
+  .tt-list { flex-direction: column; min-width: 0; gap: 0.6rem; padding-left: 1.4rem; }
+  .tt-item { padding-top: 0; }
+  .tt-item::before { top: 0; bottom: -0.6rem; left: -1.0rem; right: auto; width: 2px; height: auto; }
+  .tt-item:first-child::before { top: 1.1rem; }
+  .tt-item:last-child::before { bottom: auto; height: 1.1rem; }
+  .tt-item::after { top: 0.8rem; left: -1.45rem; }
+}
+</style>
+<div class="tt-wrap">
+<ol class="tt-list" aria-label="Test data tools for clinical trials, oldest first">
+  <li class="tt-item">
+    <a class="tt-card" href="https://github.com/cdisc-org/sdtm-adam-pilot-project">
+      <span class="tt-year">Mid-2000s</span>
+      <span class="tt-name">CDISC pilot study</span>
+      <span class="tt-desc">The one study we all use: a trial of xanomeline in Alzheimer's disease, with 254 participants.</span>
+    </a>
+  </li>
+  <li class="tt-item">
+    <a class="tt-card" href="https://rhoinc.github.io/data-library/">
+      <span class="tt-year">2018</span>
+      <span class="tt-name">Rho's data library</span>
+      <span class="tt-desc">Public datasets for testing graphics: simple simulations alongside pieces of the pilot.</span>
+    </a>
+  </li>
+  <li class="tt-item">
+    <a class="tt-card" href="https://github.com/SafetyGraphics/safetyData">
+      <span class="tt-year">2021</span>
+      <span class="tt-name">{safetyData}</span>
+      <span class="tt-desc">The pilot repackaged as an R package for {safetyGraphics}.</span>
+    </a>
+  </li>
+  <li class="tt-item">
+    <a class="tt-card" href="https://github.com/Gilead-Biostats/clindata">
+      <span class="tt-year">2022</span>
+      <span class="tt-name">{clindata}</span>
+      <span class="tt-desc">Anonymized trial data plus operational data and metadata that the pilot lacks.</span>
+    </a>
+  </li>
+  <li class="tt-item">
+    <a class="tt-card" href="https://github.com/Gilead-Public/gsm.datasim">
+      <span class="tt-year">2024</span>
+      <span class="tt-name">{gsm.datasim}</span>
+      <span class="tt-desc">Raw data simulation framework: ask for a study, get raw tables for each snapshot.</span>
+    </a>
+  </li>
+  <li class="tt-item">
+    <a class="tt-card" href="https://github.com/jwildfire/sim.data">
+      <span class="tt-year">December 2026</span>
+      <span class="tt-name">sim.data</span>
+      <span class="tt-desc">A brand new package that moves the domain model into {workr} pipelines.</span>
+    </a>
+  </li>
+</ol>
+</div>

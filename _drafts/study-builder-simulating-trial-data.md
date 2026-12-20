@@ -77,13 +77,13 @@ Also yours, the date above, and the AI note at the end.
   lines became eyebrow lines.
 -->
 
-This is the 2nd post in a series [TODO link to the landing page] about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, beginning with the raw data layer. 
+This is the 2nd post in [a series](/sim-study-series/) about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, beginning with the raw data layer. 
 
 # Why finding good data so hard? 
 
 If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai] This post describes how my teams and I have created test data for clinical trial tools over the past 10+ years, and where we are today with the data simulation framework in sim.study. 
 
-[TODO: make a little clickable timeline for the various tools I mention here. Should be wide and provide a brief description of the tool and link to the repo]
+{% include tools-timeline.html %}
 
 ## CDISC Pilot: The one study we all use
 
@@ -97,7 +97,7 @@ As the scope of our projects has grown, my teams have worked to expand the unive
 - **[`{safetyData}`](https://github.com/SafetyGraphics/safetyData)** repackaged the pilot as an R package, so `{safetyGraphics}` had something to open on. Released in 2021.[^pharmaverse]
 - **[`{clindata}`](https://github.com/Gilead-Biostats/clindata)** provides anonymized clinical trial data along with operational data (e.g. queries) and metadata (e.g. site characteristics) that the pilot lacks and monitoring tools need.[^clindata] Released in 2022.
 
-While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.[FOOTNOTE: there are several other tools in this space. a few open source and a few commercial. please share if there is an approach or tool that you like!]
+While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.[^others]
 
 ## {gsm.datasim}
 
@@ -188,9 +188,7 @@ So, there's room for a ton of improvement.[^ideas]
 
 *I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
 
-[TODO, Jeremy: Claude's guess at "flow chart view" is both of Monday's pieces: the workflow map from the design page, then the Flow chart view. Cut either one. The heading, the captions and the two lead-in lines are Claude's words, not yours.]
-
-### View 1: the flow chart
+### View 1: the workflow map
 
 `sim.data` builds a study from small workflow files, and this is all of them on one page:
 
@@ -199,16 +197,100 @@ So, there's room for a ton of improvement.[^ideas]
   <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">49 workflows and 53 calls between them, ending in 23 raw data tables. The <a href="https://jwildfire.github.io/sim.data/design/">design page</a> has the version you can click around in, under "Workflow map".</figcaption>
 </figure>
 
+<div class="daily-view" data-show-on="2026-12-21" markdown="1">
+
+### View 2: the flow chart
+
 Press Play and the same study runs day by day. This is the plain version:
 
 <figure style="margin:1.5em 0;">
-  <video autoplay loop muted playsinline poster="/assets/img/study-machine-series/mon/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A plain chart of a simulated clinical trial: participants are small dots resting along a line from screening through enrollment and each visit, event counts sit in a row below, and one bar per raw data table fills as rows are entered, with small marks flying along thin lines from the step that wrote each row to its table. One participant is followed in yellow.">
+  <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/mon/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A plain chart of a simulated clinical trial: participants are small dots resting along a line from screening through enrollment and each visit, event counts sit in a row below, and one bar per raw data table fills as rows are entered, with small marks flying along thin lines from the step that wrote each row to its table. One participant is followed in yellow.">
     <source src="/assets/img/study-machine-series/mon/loop.mp4" type="video/mp4">
   </video>
   <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">Dots are participants, resting at the step they have reached. One bar per raw table; on the day a row is entered, a mark flies from the step that wrote it into its bar. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=flow">Try it live</a>.</figcaption>
 </figure>
 
-<!-- One new view per day goes here, newest last: View 2 (Tuesday), View 3 (Wednesday), View 4 (Thursday), View 5 (Friday). -->
+</div>
+
+<div class="daily-view" data-show-on="2026-12-22" markdown="1">
+
+### View 3: under the city
+
+Same study, same data, but now it's a city. Sites are buildings, and the data runs through the pipes underneath.
+
+<figure style="margin:1.5em 0;">
+  <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/tue/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art cross-section of a simulated clinical trial as a city: site buildings above ground light their windows for the participants there, while below ground each new data row travels down pipes as a small cartridge and fills one of 23 tanks, one per raw table. One participant is followed and marked.">
+    <source src="/assets/img/study-machine-series/tue/loop.mp4" type="video/mp4">
+  </video>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">The same simulated study and the same data as the views above. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=under-city">Try it live</a>.</figcaption>
+</figure>
+
+- Above ground, one building per study site, ten in this simulated study, plus the sponsor, the lab and data management.
+- Below ground, one tank per raw data table, 23 in all. Each row travels down as its own cartridge on the day it is entered.
+- When a participant's outcome is final they walk to the park, which has an area each for screen failure, completed, withdrew and died.
+
+</div>
+
+<div class="daily-view" data-show-on="2026-12-23" markdown="1">
+
+### View 4: the subway map
+
+Here's the study as a subway map, with every participant riding the line from screening to their last stop.
+
+<figure style="margin:1.5em 0;">
+  <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/wed/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art subway map of a simulated clinical trial: dots for participants ride the lines from screening through their visits toward five end-of-line stops, while small colored tickets, one per data row, drop onto 23 platforms, one per raw table. One participant is followed, with their route lit in yellow.">
+    <source src="/assets/img/study-machine-series/wed/loop.mp4" type="video/mp4">
+  </video>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">The same simulated study and the same data as the views above. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=subway">Try it live</a>.</figcaption>
+</figure>
+
+- Each dot is a participant, riding from screening through their visits to one of five end-of-line stops.
+- Every row the study writes drops as its own ticket, on the day it is entered, from the station that wrote it, onto one of 23 platforms: one per raw data table.
+- By the end of the study the five stops are the final tally: 32 screen failures, 56 completed, 10 withdrew, 1 died and 1 still on study. That is all 100 participants.
+
+</div>
+
+<div class="daily-view" data-show-on="2026-12-24" markdown="1">
+
+### View 5: the Rube Goldberg machine
+
+This one's a factory, where each raw table fills its own tank in the basement.
+
+<figure style="margin:1.5em 0;">
+  <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/thu/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art factory of a simulated clinical trial, seen side-on like a marble run: little people come out of ten site gates, walk past a screening booth and a turnstile, ride a Ferris wheel for each visit, and visit a first-aid hut; colored cartridges drop down chutes into a row of glass tanks in the basement, one per raw data table, which fill as the study runs. Tall bins on the right collect people by outcome. One participant is followed, ringed in yellow.">
+    <source src="/assets/img/study-machine-series/thu/loop.mp4" type="video/mp4">
+  </video>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">The same simulated study and the same data as the views above. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=factory">Try it live</a>.</figcaption>
+</figure>
+
+- People come out of ten site gates, pass screening and a turnstile, and ride the Ferris wheel once for each visit.
+- Every row the study writes is a cartridge that drops from the station that wrote it into the basement: one glass tank per raw data table, the same 23 as every other day this week.
+- The first-aid hut's siren goes off only for a serious adverse event.
+- Each person ends in the bin for their outcome. When the study is over, the five bins are the disposition chart: 32 screen failures, 56 completed, 10 withdrew, 1 died and 1 still on study.
+
+</div>
+
+<div class="daily-view" data-show-on="2026-12-25" markdown="1">
+
+### View 6: the Christmas tree
+
+Last one for the week: the whole study as a tree, with a light for every participant.
+
+<figure style="margin:1.5em 0;">
+  <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/fri/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art Christmas tree on a snowy night that carries a simulated clinical trial: each participant is a small light that appears at the star and steps down one tier of the tree at each visit, with ornaments hung where they were when something happened to them. Screen failures drift off as snowflakes. Below the tree, a row of wrapped presents, one per raw data table, fills as rows fall into them. One participant is followed, ringed in yellow.">
+    <source src="/assets/img/study-machine-series/fri/loop.mp4" type="video/mp4">
+  </video>
+  <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">The same simulated study and the same data as the views above. All data is simulated. <a href="https://jwildfire.github.io/study.machine/demo/?view=tree">Try it live</a>.</figcaption>
+</figure>
+
+- Each participant is a light that starts at the star and steps down one tier at each visit.
+- Ornaments mark six kinds of event (adverse events, deviations, medications, labs, data entry, queries), hung where the participant was when it happened.
+- Every row the study writes falls into a present: one for each of the same 23 raw tables.
+- Screen failures drift off as snow. By the end the drift holds 32, and the foot of the tree reads 56 completed, 10 withdrew, 1 died and 1 still on study.
+
+</div>
+
+{% include daily-views.html %}
 
 ## What's next: from raw data to a full study
 
@@ -233,6 +315,8 @@ I'm thinking that the next post in this series will introduce [`{workr}`](https:
 [^pharmaverse]: These days [`{pharmaversesdtm}`](https://github.com/pharmaverse/pharmaversesdtm) and [`{pharmaverseadam}`](https://github.com/pharmaverse/pharmaverseadam), pharmaverse's test data packages, largely supersede `{safetyData}`. They are built on the pilot too.
 
 [^clindata]: We used `{clindata}` to test the first several iterations of `{gsm}`.
+
+[^others]: There are several other tools in this space, a few open source and a few commercial. Please share if there is an approach or tool that you like!
 
 [^agents]: This is the kind of work coding agents are good at. Making one domain realistic means reading the spec, working out what each metric expects, building the data, and then checking it a second way. That loop is slow for a person and quick for an agent, as long as someone who knows the domain reviews what comes out.
 
