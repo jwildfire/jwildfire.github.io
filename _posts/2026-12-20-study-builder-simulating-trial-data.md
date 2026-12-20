@@ -127,7 +127,7 @@ Here's how I'd compare the pilot and `{gsm.datasim}`:
 | **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[^agents] |
 | **Extensibility** | 🔴 Red. None. | 🟡 Yellow. New domains and study sizes are easy. Different kinds of studies, missing data and dynamic simulation are harder. |
 
-## sim.data {#sim-data}
+## {sim.data} {#sim-data}
 
 So, there's room for a ton of improvement.[^ideas]
 
@@ -142,13 +142,7 @@ So, there's room for a ton of improvement.[^ideas]
 
 </details>
 
-{gsm.datasim} enables a lot of visualizations, but the new {sim.data} opens up a whole lot more! I'm already having fun with making different views of how a study data is generated. Some are useful, some are silly. Here are a few examples:
-
-*I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
-
-### View 1: the workflow map
-
-`sim.data` builds a study from small workflow files, and this is all of them on one page:
+And here's how the initial set of workflows fit together: 
 
 <figure style="margin:1.5em 0;">
   <a href="https://jwildfire.github.io/sim.data/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
@@ -156,6 +150,12 @@ So, there's room for a ton of improvement.[^ideas]
 </figure>
 
 <div class="daily-view" data-show-on="2026-12-21" markdown="1">
+
+## {study.machine}
+
+My favorite thing so far about {sim.data} is that it opens up a lot of ways to visualize trial workflows! I'm already having fun making different views of how a study data is generated. Some are useful, some are silly. I'm saving them in a repo called `{study machine}` for now. Here are a few examples:
+
+*I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
 
 ### View 2: the flow chart
 
