@@ -2,84 +2,16 @@
 title: "Why is it so hard to get decent simulated clinical trial data?"
 eyebrow: "sim.study developer diary #2"
 author: "Jeremy Wildfire"
-excerpt: "Everyone building open-source clinical trial tools pulls from the same handful of example studies. Here's how {gsm.datasim} simulates raw trial data instead, one snapshot at a time, and what it takes to make that data realistic."
+excerpt: "Everyone building open-source clinical trial tools tests on the same handful of example studies. Here's how my teams have made test data over the past ten years, and where the new sim.data package is taking it."
 tags: ClinicalTrials OpenSource RBQM SimStudy AI
 series: "Sim Study, block by block"
 series_part: 2
-date: "2026-11-25"  # set to the actual publish date (and match the _posts/ filename) when publishing
+date: "2026-12-20"
 ---
-
-<!--
-DRAFT. Nothing here is published: it is in _drafts/ on a branch.
-REMOVE THIS COMMENT AND EVERY [JEREMY: ...] AND [TODO ...] MARK BEFORE PUBLISHING: comments show in a page's source.
-
-History
-- 24-25 November 2026: first draft by Claude from Jeremy's note: "Post is about how much of a pain it is to
-  simulate decent study data for development of oss clinical trial tools. everyone just pulls from a handful of
-  examples (the phuse example from eli lilly) my teams have built at least 4 packages to solve the problem
-  (safetydata, clindata and now gsm.datasim)." Updated 25 and 28 November and 7 December for study.builder
-  v0.3.1, v0.6.1 and v0.8.1; Rho's data library added and a copy edit on 7 December, at Jeremy's word.
-- 7 December, 11:36 PM: Jeremy rewrote the opening and the first half, narrowed the post to raw data generation,
-  outlined the rest as bullet points and TODOs, and asked for the rest to be moved out for later posts.
-- 7-8 December, overnight: Claude filled in the TODOs it could, wrote the {gsm.datasim} and vital signs sections
-  from Jeremy's bullet points after reading the package's code and history, added the diagram, and moved the
-  study.builder, protocol, snapshot viewer, {workr}, limits and embedding sections out of this file.
-- 8 December, 6:57 AM: Jeremy restructured it: tightened the pilot and package sections, added "20 tables and
-  counting" and "From random to realistic" with the three measures, the comparison and the list of improvements.
-- 8 December, morning: Claude filled that round's TODOs: the release years, the pharmaverse footnote, two
-  paragraphs on the domain registry, the vital signs example cut to one paragraph, the comparison as a table,
-  the diagram's colors, and typos.
-
-- 8 December, about 7:05 AM: Jeremy answered four questions. "datasim" is the nickname in running text; the vital
-  signs credit stays as written; four rewordings accepted (Lilly "provided the data", the consent footnote,
-  "the shared example data", the table's reasons) and their marks removed.
-- 8 December, 7:20 to 7:29 AM: Jeremy's two commits ("more tweaks", "add demo placeholders"), then a Claude Opus 5.5
-  worker at his word ("handoff to an opus 5.5 for the last tweaks"): the repeat measurements gif (recorded from the
-  public gsm.kri example page), the study.builder embed for the explorer placeholder, the link for the report,
-  his footnote stub made a footnote, typos, link check. Not built with Jekyll.
-
-- 8 December, 7:45 AM: Jeremy answered: keep the study.builder embed plus the line on Jon's explorer; fix Jon's link
-  after pull request 221 merges; Claude to draft the agents footnote; not pushed yet, he has changes.
-- 8 December, about 7:50 AM: b165764 pushed at his word. Then, at his word, the gif re-recorded as a drilldown
-  (participant listing, measure listing, data table) with orange captions, and the study.builder embed replaced by
-  a script-free table explorer. study.builder's webR demo is parked for a later post about study.builder.
-- 8 December, 7:59 AM: 0a1428e pushed at his word (about 7:53). Then, at his word ("I meant orange the cat. use his hexes
-  for the demo"), the gif re-recorded in the style of Sim Study's README gif: cursor, click rings, an outline, and
-  caption bubbles beside Orange's hex stickers (from keynote/assets/hex). The explorer's accent color now matches.
-Also yours, the date above, and the AI note at the end.
-- 15 December, evening: Jeremy settled the last five marked points by dialog: {clindata} described only as its README
-  does; credits as he wrote them; "Our strategy so far" kept; the line on the Test Data Explorer dropped (its preview
-  link died when the pull request merged); the coding agents footnote shortened.
-- 19 December, morning: Jeremy's commit "adding sim.data": the sim.data section, a rewritten "What's next", and
-  five marks. Claude (Fable 5.2) then: the vital signs section as a click-to-expand card with a thumbnail; the
-  Obot setup and {workr} footnotes; the first view (workflow map still and the Flow chart loop, files from the
-  Study Machine series); two "it's" typos. Left for Jeremy: the kickoff prompt text; whether the excerpt, the table header and the diagram
-  box should say sim.data; the date. Not pushed.
-- 19 December, about 10 AM: the package was renamed sim.data that morning; Claude linked it and moved the two
-  design page links to the new address. Later that morning the workflow map picture was swapped for the one
-  redrawn with the sim.data title.
-- 19 December, about 11:15 AM: after Jeremy's "more tweaks" edit, Claude filled his new markers: the list of
-  ideas moved to a footnote, the early-prototype footnote with the repository link, the {workr} link and
-  footnote in his new wording, the setup footnote. The kickoff prompt is still not pasted.
-- 19 December, about 11:30 AM: at Jeremy's request, Claude pasted the kickoff prompt word for word
-  in an expandable box with a one-line note about the rename (the note is Claude's wording), and replaced the
-  v1.0 mention with "still an early prototype, with more to come".
-- 19 December, about noon: at Jeremy's request, Claude added the line "sim.study developer diary #2"
-  under the title, as a `subtitle` in the front matter, shown by two new lines in
-  the post layout (a first line in the body became the home page's summary for the post).
-- 19 December, about 12:15 PM: at Jeremy's request, the section heading became "CDISC Pilot: The one
-  study we all use", and the "(datasim, for short)" note came out. Claude then wrote {gsm.datasim} in the four
-  places that used the bare nickname (two captions, the gsm.kri sentence, the line above the comparison table),
-  so it is not read as the old name of sim.data. That follow-on is Claude's, for him to check.
-- 19 December, about 12:30 PM: at Jeremy's request, the title now says
-  "simulated". Title only.
-- 19 December, about 12:40 PM: at Jeremy's request, the diary line moved above the title as an eyebrow: `eyebrow` in the front matter, and the layout's subtitle
-  lines became eyebrow lines.
--->
 
 This is the 2nd post in [a series](/sim-study-series/) about simulating clinical trials. [Last time]({% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}) I introduced [Sim Study](https://jwildfire.github.io/sim.study/). This post starts to break down how it's built, beginning with the raw data layer. 
 
-# Why finding good data so hard? 
+## Why is finding good data so hard?
 
 If you build tools for clinical trials, you know what a pain it is to find good test data. You need data to build against, and you can't use real data.[^consent] So you go looking for an example study, and you find the same one everybody else found. You start with that, and then you head down the rabbit hole ...[^ai] This post describes how my teams and I have created test data for clinical trial tools over the past 10+ years, and where we are today with the data simulation framework in sim.study. 
 
@@ -337,4 +269,4 @@ I'm thinking that the next post in this series will introduce [`{workr}`](https:
     - Adding support for study configuration via the M11 protocol model[^fork]
     - Performance improvements, so that the tool can simulate thousands of studies at a rate that could be used for reinforcement learning
 
-[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report with Orange's captions, in the style of Sim Study's gif, built the table explorer from the package's shared test data, drafted the footnote on coding agents, checked the links and fixed a few typos. On 19 December Jeremy added the `sim.data` section and rewrote "What's next" himself, and marked five things to do; Claude Code (using Fable 5.2) folded the vital signs example into a click-to-expand card, wrote the two footnotes on Obot's setup and `{workr}` from his notes, and added the first view with its captions. [Update this note before publishing to say what Jeremy changed after that.]
+[^ai]: **AI collaboration note** — Jeremy gave the idea for this post in a few lines of chat, and Claude Code (using Fable 5.2) wrote a first draft in November that was mostly about study.builder. On 7 and 8 December Jeremy rewrote the opening and the first half, narrowed the post to raw data, restructured it twice, and wrote the three measures, the comparison and the list of improvements. Between his edits Claude looked up the links, dates and footnotes, read the `{gsm.datasim}` code and its history, wrote the paragraphs on the domain registry and the vital signs example from his notes, turned his comparison into a table, and drew the diagram. Jeremy then did one more round of edits and asked for two demos; Claude Code (using Opus 5.5) recorded the gif from the `{gsm.kri}` example report with Orange's captions, in the style of Sim Study's gif, built the table explorer from the package's shared test data, drafted the footnote on coding agents, checked the links and fixed a few typos. On 19 December Jeremy added the `sim.data` section and rewrote "What's next" himself, and marked five things to do; Claude Code (using Fable 5.2) folded the vital signs example into a click-to-expand card, wrote the two footnotes on Obot's setup and `{workr}` from his notes, and added the first view with its captions. On 20 December Jeremy rewrote the introduction and asked for a timeline, a footnote on other tools, a series page and one new view a day; Claude Code built the timeline (Sonnet 5.5), the five later views with their captions and lead-in lines, the short script that shows one more view each day, and the series page (Opus 5.5), fixed one heading and rewrote the summary line. The view headings, captions and lead-in lines are Claude's words.
