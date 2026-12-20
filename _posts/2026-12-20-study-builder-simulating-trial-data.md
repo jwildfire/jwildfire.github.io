@@ -17,7 +17,7 @@ If you build tools for clinical trials, you know what a pain it is to find good 
 
 {% include tools-timeline.html %}
 
-## CDISC Pilot: The one study we all use
+## CDISC Pilot: The one study we all use {#cdisc-pilot}
 
 Most of the open-source clinical trial world runs on a single example: the CDISC pilot study,[^pilot] a trial of xanomeline in Alzheimer's disease. Eli Lilly provided the data for [CDISC's SDTM/ADaM pilot project](https://github.com/cdisc-org/sdtm-adam-pilot-project), and PHUSE has kept it in [usable shape](https://github.com/phuse-org/phuse-scripts/tree/master/data/sdtm/cdiscpilot01) for years. It's a *great* tool, and I've leaned on it for a decade.
 
@@ -31,7 +31,7 @@ As the scope of our projects has grown, my teams have worked to expand the unive
 
 While I do think `{clindata}` offered some useful improvements over the pilot, these were all stopgap solutions that we built so that we could build specific projects. None were close to serving as a dynamic source of test data that could be used as a general tool, and as the scope of `{gsm}` started to expand beyond our 12 core metrics, we outgrew `{clindata}` and moved towards a more flexible framework.[^others]
 
-## {gsm.datasim}
+## {gsm.datasim} {#gsm-datasim}
 
 [`{gsm.datasim}`](https://github.com/Gilead-Public/gsm.datasim) is my team's current attempt at a raw data simulation framework, created over the last 2 years and still in active development. You ask for a study, and you get back a set of raw tables, shaped like the extracts a clinical data system hands over, for each snapshot of the study:
 
@@ -101,7 +101,7 @@ Here's how I'd compare the pilot and `{gsm.datasim}`:
 | **Realism** | 🟢 Green. It's real data. You see real trends. | 🔴 Red. This is the hard part. We're in decent shape in some domains, but simulating realistic data is time consuming and detail oriented.[^agents] |
 | **Extensibility** | 🔴 Red. None. | 🟡 Yellow. New domains and study sizes are easy. Different kinds of studies, missing data and dynamic simulation are harder. |
 
-## sim.data
+## sim.data {#sim-data}
 
 So, there's room for a ton of improvement.[^ideas]
 
