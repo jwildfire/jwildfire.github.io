@@ -142,22 +142,22 @@ So, there's room for a ton of improvement.[^ideas]
 
 </details>
 
-And here's how the initial set of workflows fit together: 
+And here's how the initial set of workflows fit together:
 
 <figure style="margin:1.5em 0;">
   <a href="https://jwildfire.github.io/sim.data/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
   <figcaption style="font-size:0.8em; opacity:0.7; margin-top:4px;">49 workflows and 53 calls between them, ending in 23 raw data tables. The <a href="https://jwildfire.github.io/sim.data/design/">design page</a> has the version you can click around in, under "Workflow map".</figcaption>
 </figure>
 
-<div class="daily-view" data-show-on="2026-12-21" markdown="1">
+## {study.machine} {#study-machine}
 
-## {study.machine}
-
-My favorite thing so far about {sim.data} is that it opens up a lot of ways to visualize trial workflows! I'm already having fun making different views of how a study data is generated. Some are useful, some are silly. I'm saving them in a repo called `{study machine}` for now. Here are a few examples:
+My favorite thing so far about {sim.data} is that it opens up a lot of ways to visualize trial workflows! I'm already having fun making different views of how study data is generated. Some are useful, some are silly. I'm saving them in a repo called [`{study.machine}`](https://jwildfire.github.io/study.machine/) for now. Here are a few examples:
 
 *I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
 
-### View 2: the flow chart
+<div class="daily-view" data-show-on="2026-12-21" markdown="1">
+
+### View 1: the flow chart
 
 Press Play and the same study runs day by day. This is the plain version:
 
@@ -172,7 +172,7 @@ Press Play and the same study runs day by day. This is the plain version:
 
 <div class="daily-view" data-show-on="2026-12-22" markdown="1">
 
-### View 3: under the city
+### View 2: under the city
 
 Same study, same data, but now it's a city. Sites are buildings, and the data runs through the pipes underneath.
 
@@ -191,7 +191,7 @@ Same study, same data, but now it's a city. Sites are buildings, and the data ru
 
 <div class="daily-view" data-show-on="2026-12-23" markdown="1">
 
-### View 4: the subway map
+### View 3: the subway map
 
 Here's the study as a subway map, with every participant riding the line from screening to their last stop.
 
@@ -210,7 +210,7 @@ Here's the study as a subway map, with every participant riding the line from sc
 
 <div class="daily-view" data-show-on="2026-12-24" markdown="1">
 
-### View 5: the Rube Goldberg machine
+### View 4: the Rube Goldberg machine
 
 This one's a factory, where each raw table fills its own tank in the basement.
 
@@ -230,7 +230,7 @@ This one's a factory, where each raw table fills its own tank in the basement.
 
 <div class="daily-view" data-show-on="2026-12-25" markdown="1">
 
-### View 6: the Christmas tree
+### View 5: the Christmas tree
 
 Last one for the week: the whole study as a tree, with a light for every participant.
 
