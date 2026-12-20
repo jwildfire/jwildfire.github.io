@@ -1,0 +1,23 @@
+[
+  {
+    "group": "Clinical trial stack",
+    "packages": [
+      { "package": "safety.viz", "repo": "jwildfire/safety.viz", "demo": "https://jwildfire.github.io/safety.viz/", "what": "Interactive charts for monitoring clinical trial safety." },
+      { "package": "gsm.safety", "repo": "jwildfire/gsm.safety", "demo": "https://jwildfire.github.io/gsm.safety/", "what": "R htmlwidgets for the safety.viz charts, for Good Statistical Monitoring workflows." },
+      { "package": "sim.data", "repo": "jwildfire/sim.data", "demo": "https://jwildfire.github.io/sim.data/", "since": "2026-12-17", "what": "Simulates clinical trial raw data from composable YAML and SQL workflows." },
+      { "package": "study.builder", "repo": "jwildfire/study.builder", "demo": "https://jwildfire.github.io/study.builder/", "since": "2026-12-17", "what": "Simulate a clinical trial in the browser and look at every domain." },
+      { "package": "study.viz", "repo": "jwildfire/study.viz", "demo": "https://jwildfire.github.io/study.viz/", "since": "2026-11-28", "what": "Demo app for reviewing a clinical study in safety.viz and bio.viz charts." },
+      { "package": "bio.viz", "repo": "jwildfire/bio.viz", "demo": "https://jwildfire.github.io/bio.viz/", "since": "2026-11-27", "what": "Chart.js charts for comparing groups in biomarker data, with R-computed tests." },
+      { "package": "gsm.bio", "repo": "jwildfire/gsm.bio", "demo": "https://jwildfire.github.io/gsm.bio/", "since": "2026-10-09", "what": "R statistics and figures behind the bio.viz biomarker charts." },
+      { "package": "study.machine", "title": "Study Machine", "repo": "jwildfire/study.machine", "demo": "https://jwildfire.github.io/study.machine/", "what": "Views that replay a simulated clinical study day by day." },
+      { "package": "sim.study", "title": "Sim Study", "repo": "jwildfire/sim.study", "demo": "https://jwildfire.github.io/sim.study/", "since": "2026-12-08", "what": "A simulated clinical trial you can play, pause and speed up." }
+    ]
+  },
+  {
+    "group": "Weird mode and Hex Machine",
+    "packages": [
+      { "package": "weirdmode", "repo": "jwildfire/weirdmode", "demo": "https://jwildfire.github.io/weirdmode/", "what": "A Light, Dark and Weird switch with animated page backgrounds." },
+      { "package": "hexmachine", "repo": "jwildfire/hexmachine", "demo": "https://jwildfire.github.io/hexmachine/", "since": "2026-12-17", "what": "A gallery and asset library of pixel-art Orange, a ginger cat." }
+    ]
+  }
+]

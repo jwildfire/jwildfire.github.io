@@ -38,6 +38,38 @@
     - label: "Evidence"
       url: "https://jwildfire.github.io/safety.viz/histogram/evidence.html"
 
+- name: "Sim Study"
+  url: "https://jwildfire.github.io/sim.study/"
+  thumb: "/assets/img/projects/sim-study.jpg"
+  alt: "Sim Study playing a pilot study: an isometric city of sites around a sponsor campus, with a site risk table and Orange the cat explaining the monitoring step"
+  role: "Creator · 2026 · JavaScript"
+  blurb: >-
+    A clinical trial you can play, pause and speed up: press Play and sites open,
+    participants enroll, data arrives, risk reviews flag sites and the analysis comes
+    out. It puts a clock on study.builder, gsm and safety.viz, drawn as a small city,
+    and every row is synthetic.
+  links:
+    - label: "Try it"
+      url: "https://jwildfire.github.io/sim.study/"
+    - label: "GitHub"
+      url: "https://github.com/jwildfire/sim.study"
+    - label: "Blog post"
+      url: "/2026/11/29/sim-study-press-play-on-a-clinical-trial.html"
+
+- name: "Weird mode"
+  url: "https://jwildfire.github.io/weirdmode/"
+  thumb: "/assets/img/projects/weird-mode.jpg"
+  alt: "The weirdmode demo page in Weird: a card with the weirdmode logo and a Light, Dark and Weird switch, over a dark animated background of glowing pink and green lines"
+  role: "Creator · 2026 · JavaScript"
+  blurb: >-
+    A Light, Dark and Weird switch you add to any web page with one line of script. In
+    Weird, animated backgrounds run behind the page.
+  links:
+    - label: "Demo"
+      url: "https://jwildfire.github.io/weirdmode/"
+    - label: "GitHub"
+      url: "https://github.com/jwildfire/weirdmode"
+
 - name: "{safetyGraphics}"
   url: "https://jwildfire.shinyapps.io/safetyGraphics/"
   thumb: "/assets/img/projects/safetygraphics.jpg"

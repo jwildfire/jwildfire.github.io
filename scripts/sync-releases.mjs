@@ -2,7 +2,7 @@
 /*
  * Sync the homepage release feed (_data/releases.yml) with GitHub releases.
  *
- * Run by .github/workflows/sync-releases.yml on a schedule. For every tracked
+ * Tracked packages come from _data/packages.json. Run by .github/workflows/sync-releases.yml on a schedule. For every tracked
  * package it lists the published releases on GitHub, and appends any tag the
  * data file does not already carry: date from the release, a draft blurb from
  * the first sentence of the release notes, a Notes link to the release page, a
@@ -27,14 +27,17 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
-const TRACKED = [
-  { package: "safety.viz", repo: "jwildfire/safety.viz", demo: "https://jwildfire.github.io/safety.viz/" },
-  { package: "gsm.safety", repo: "jwildfire/gsm.safety", demo: "https://jwildfire.github.io/gsm.safety/" },
-];
-
 const BLURB_MAX = 110;
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+// Tracked packages live in _data/packages.json (also read by the Projects page).
+// An entry with no repo is listed on the page but has no releases to sync. An
+// optional `since` (YYYY-MM-DD) skips releases published before that day, so a
+// newly tracked package does not backfill its whole history into the feed.
+const TRACKED = JSON.parse(readFileSync(resolve(here, "..", "_data", "packages.json"), "utf8"))
+  .flatMap((g) => g.packages)
+  .filter((p) => p.repo);
 const DATA_FILE = resolve(here, "..", "_data", "releases.yml");
 const dryRun = process.argv.includes("--dry-run");
 
@@ -44,9 +47,14 @@ const yaml = readFileSync(DATA_FILE, "utf8");
 
 function knownVersions(text) {
   const known = new Set();
-  const re = /^- package:\s*(\S+)\s*\n\s+version:\s*(\S+)/gm;
+  // Versions may be bare (older entries) or double-quoted (written by this script).
+  const re = /^- package:\s*(\S+)\s*\n\s+version:\s*("(?:[^"\\]|\\.)*"|\S+)/gm;
   let m;
-  while ((m = re.exec(text))) known.add(`${m[1]}@${m[2]}`);
+  while ((m = re.exec(text))) {
+    let v = m[2];
+    if (v.startsWith('"') && v.endsWith('"') && v.length >= 2) v = v.slice(1, -1).replace(/\\(["\\])/g, "$1");
+    known.add(`${m[1]}@${v}`);
+  }
   return known;
 }
 
@@ -117,7 +125,8 @@ function draftBlurb(body) {
 
 function walkthroughLink(body) {
   const m = /\*\*see it move:?\*\*[^\n]*?\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/i.exec(body || "");
-  return m ? m[1] : null;
+  // Keep the link only when it points at this site; anything else is dropped.
+  return m && m[1].startsWith("https://jwildfire.github.io/") ? m[1] : null;
 }
 
 // --- Build and insert YAML entries -------------------------------------------
@@ -129,12 +138,12 @@ function yamlString(s) {
 function entryYaml(e) {
   const lines = [
     `- package: ${e.package}`,
-    `  version: ${e.version}`,
+    `  version: ${yamlString(e.version)}`,
     `  date: ${e.date}`,
     `  blurb: ${yamlString(e.blurb)}`,
     `  links:`,
   ];
-  for (const l of e.links) lines.push(`    - label: ${l.label}`, `      url: ${l.url}`);
+  for (const l of e.links) lines.push(`    - label: ${l.label}`, `      url: ${yamlString(l.url)}`);
   return lines.join("\n") + "\n";
 }
 
@@ -165,6 +174,7 @@ for (const t of TRACKED) {
   const releases = await fetchReleases(t.repo);
   const fresh = releases
     .filter((r) => !r.draft && !r.prerelease && r.published_at)
+    .filter((r) => !t.since || r.published_at.slice(0, 10) >= t.since)
     .filter((r) => !known.has(`${t.package}@${r.tag_name}`))
     .sort((a, b) => (a.published_at < b.published_at ? 1 : -1)); // newest first
   const entries = fresh.map((r) => {

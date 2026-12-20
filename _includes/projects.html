@@ -18,6 +18,46 @@
   {%- endfor -%}
 </div>
 
+<section class="card-section pkg-section" id="packages">
+  <h2>Packages</h2>
+  <p class="projects-intro">The pieces behind these projects, with the latest release of each.</p>
+
+  {%- for group in site.data.packages -%}
+  <h3 class="pkg-group">{{ group.group | escape }}</h3>
+  <table class="pkg-table">
+    <caption class="sr-only">{{ group.group | escape }}: latest release, release date and links for each package</caption>
+    <thead>
+      <tr>
+        <th scope="col">Package</th>
+        <th scope="col">Latest</th>
+        <th scope="col">Released</th>
+        <th scope="col">Links</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for pkg in group.packages -%}
+      {%- assign latest = site.data.releases | where: "package", pkg.package | sort: "date" | last -%}
+      {%- assign notes = latest.links | where: "label", "Notes" | first -%}
+      <tr>
+        <th scope="row" class="pkg-name"><a href="{{ pkg.demo | escape }}" rel="noopener">{{ pkg.title | default: pkg.package | escape }}</a><span class="pkg-what">{{ pkg.what | escape }}</span></th>
+        {%- if latest -%}
+        <td class="pkg-ver" data-label="Latest">{{ latest.version | escape }}</td>
+        <td class="pkg-date" data-label="Released"><time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{{ latest.date | date: "%b %-d, %Y" }}</time></td>
+        {%- else -%}
+        <td class="pkg-none" data-label="Latest" colspan="2">no release yet</td>
+        {%- endif -%}
+        <td class="pkg-links card-links">
+          {%- if pkg.demo -%}<a href="{{ pkg.demo | escape }}" rel="noopener">Demo</a>{%- endif -%}
+          {%- if pkg.repo -%}<a href="https://github.com/{{ pkg.repo | escape }}" rel="noopener">GitHub</a>{%- endif -%}
+          {%- if notes -%}<a href="{{ notes.url | escape }}" rel="noopener">Notes</a>{%- endif -%}
+        </td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+  {%- endfor -%}
+</section>
+
 <section class="card-section" id="games">
   <h2>Games</h2>
   <p class="projects-intro">Sometimes I make games with my kids using AI. Here are our favorites.</p>

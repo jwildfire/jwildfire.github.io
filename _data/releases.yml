@@ -12,8 +12,9 @@
 #   links    label + url; first two are conventionally Notes and Demo, a third
 #            (e.g. an annotated walkthrough) is fine but keep it to three
 #
-# Currently limited to safety.viz and gsm.safety. Other obot packages can be
-# added later without touching the layout.
+# Packages come from _data/packages.json (the same list drives the Packages table
+# on the Projects section). A package's "since" date there keeps older releases out
+# of this feed, so a newly tracked package starts with its latest release only.
 
 # safety.viz ------------------------------------------------------------------
 
@@ -320,3 +321,97 @@
   links:
     - label: Notes
       url: https://github.com/jwildfire/gsm.safety/releases/tag/v0.1.0
+
+# sim.data -------------------------------------------------------------------
+
+- package: sim.data
+  version: v0.1.0
+  date: 2026-12-17
+  blurb: "First release: raw trial data from YAML and SQL workflows, repeatable from a seed"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/sim.data/releases/tag/v0.1.0
+    - label: Demo
+      url: https://jwildfire.github.io/sim.data/
+
+# study.builder --------------------------------------------------------------
+
+- package: study.builder
+  version: v0.9.0
+  date: 2026-12-17
+  blurb: "A redesign of the site and of the three modules: Studies, Builder and Viewer"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/study.builder/releases/tag/v0.9.0
+    - label: Demo
+      url: https://jwildfire.github.io/study.builder/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/study.builder/
+
+# study.viz ------------------------------------------------------------------
+
+- package: study.viz
+  version: v0.1.0
+  date: 2026-11-28
+  blurb: "The study.viz demo app, now built from its own repository"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/study.viz/releases/tag/v0.1.0
+    - label: Demo
+      url: https://jwildfire.github.io/study.viz/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.1.0-demo/
+
+# bio.viz --------------------------------------------------------------------
+
+- package: bio.viz
+  version: v0.4.1
+  date: 2026-11-27
+  blurb: "Anyone may now use, change and share bio.viz, under the Apache License 2.0"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/bio.viz/releases/tag/v0.4.1
+    - label: Demo
+      url: https://jwildfire.github.io/bio.viz/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/obot.roadmap/reports/biomarker-v0.4-demo/
+
+# gsm.bio --------------------------------------------------------------------
+
+- package: gsm.bio
+  version: v0.4.0
+  date: 2026-10-09
+  blurb: "The six bio.viz charts as one Shiny app that reads a study from your own files"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/gsm.bio/releases/tag/v0.4.0
+    - label: Demo
+      url: https://jwildfire.github.io/gsm.bio/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/obot.roadmap/reports/biomarker-v0.4-demo/
+
+# sim.study ------------------------------------------------------------------
+
+- package: sim.study
+  version: v0.7.2
+  date: 2026-12-08
+  blurb: "Seven more guided cases on the pilot study make eleven in all"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/sim.study/releases/tag/v0.7.2
+    - label: Demo
+      url: https://jwildfire.github.io/sim.study/
+    - label: Walkthrough
+      url: https://jwildfire.github.io/sim.study/#training
+
+# hexmachine -----------------------------------------------------------------
+
+- package: hexmachine
+  version: v0.8.0
+  date: 2026-12-17
+  blurb: "A Christmas and winter pack: scenes, banners, backdrops, patterns and moving backgrounds"
+  links:
+    - label: Notes
+      url: https://github.com/jwildfire/hexmachine/releases/tag/v0.8.0
+    - label: Demo
+      url: https://jwildfire.github.io/hexmachine/
