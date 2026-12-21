@@ -325,6 +325,26 @@
 # sim.data -------------------------------------------------------------------
 
 - package: sim.data
+  version: "v0.2.0"
+  date: 2026-12-19
+  blurb: "datasim is now sim.data"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.2.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
+  version: "v0.1.1"
+  date: 2026-12-19
+  blurb: "A patch release for the site only"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.1.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
   version: v0.1.0
   date: 2026-12-17
   blurb: "First release: raw trial data from YAML and SQL workflows, repeatable from a seed"
@@ -393,6 +413,30 @@
 # sim.study ------------------------------------------------------------------
 
 - package: sim.study
+  version: "v0.9.0"
+  date: 2026-12-21
+  blurb: "The readout in the top bar is now a day bar: \"Day X of N\" over a bar of the run gone by, with a handle to…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.9.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
+  version: "v0.8.0"
+  date: 2026-12-21
+  blurb: "study.machine's six views now draw the study you are playing, in the city's place, on the page's own clock"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.8.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/sim.study/#tree-view"
+
+- package: sim.study
   version: v0.7.2
   date: 2026-12-08
   blurb: "Seven more guided cases on the pilot study make eleven in all"
@@ -407,6 +451,36 @@
 # hexmachine -----------------------------------------------------------------
 
 - package: hexmachine
+  version: "v1.0.2"
+  date: 2026-12-19
+  blurb: "The site now carries weird mode 1.0.0"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/hexmachine/releases/tag/v1.0.2"
+    - label: Demo
+      url: "https://jwildfire.github.io/hexmachine/"
+
+- package: hexmachine
+  version: "v1.0.1"
+  date: 2026-12-19
+  blurb: "A small patch: every page now has a GitHub icon at the right end of its header, linking back to this…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/hexmachine/releases/tag/v1.0.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/hexmachine/"
+
+- package: hexmachine
+  version: "v1.0.0"
+  date: 2026-12-19
+  blurb: "Version 1 of the Hex Machine: the catalog, the characters file, the backgrounds file and the frame data…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/hexmachine/releases/tag/v1.0.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/hexmachine/"
+
+- package: hexmachine
   version: v0.8.0
   date: 2026-12-17
   blurb: "A Christmas and winter pack: scenes, banners, backdrops, patterns and moving backgrounds"
@@ -415,3 +489,47 @@
       url: https://github.com/jwildfire/hexmachine/releases/tag/v0.8.0
     - label: Demo
       url: https://jwildfire.github.io/hexmachine/
+
+# study.machine --------------------------------------------------------------
+
+- package: study.machine
+  version: "v0.2.1"
+  date: 2026-12-21
+  blurb: "Checked: node --test test/*.test.js passes, with new tests that every non-empty table's bar is full on the…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.2.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+- package: study.machine
+  version: "v0.2.0"
+  date: 2026-12-20
+  blurb: "New: adapter/studybuilder.js, fromStudyBuilder(opened, options)"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.2.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+- package: study.machine
+  version: "v0.1.0"
+  date: 2026-12-20
+  blurb: "First tagged release"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.1.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+# weirdmode ------------------------------------------------------------------
+
+- package: weirdmode
+  version: "v1.0.0"
+  date: 2026-12-19
+  blurb: "The first release. weird mode gives any web page a Light | Dark | Weird switch"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/weirdmode/releases/tag/v1.0.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/weirdmode/"
