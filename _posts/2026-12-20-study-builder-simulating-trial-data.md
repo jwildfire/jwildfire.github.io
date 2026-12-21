@@ -252,7 +252,7 @@ Last one for the week: the whole study as a tree, with a light for every partici
 
 ## What's next: from raw data to a full study
 
-The next release of `sim.study` will move its data engine from `gsm.datasim` to `sim.data` and will depend on a new visualization engine for the main "simulation panel". With that refactor done, I'll plan to dig into some different aspects of the pipeline. 
+Witha a raw data engine in place, I'll plan to dig into some different aspects of the pipeline next. 
 
 <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0.5rem;margin:1.5rem 0;font-size:0.9rem;line-height:1.3;text-align:center;">
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Protocol</strong><br>ICH M11</div>
@@ -264,7 +264,7 @@ The next release of `sim.study` will move its data engine from `gsm.datasim` to 
   <div style="flex:1 1 8rem;border:1px solid currentColor;border-radius:6px;padding:0.6rem;opacity:0.7;"><strong>Results</strong><br>ARD</div>
 </div>
 
-I'm thinking that the next post in this series will introduce [`{workr}`](https://github.com/Gilead-Public/workr) and show how a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline. Then we'll dig into more detail about how a simulated study can add data from other domains using these tools.
+ The next post in this series will introduce [`{workr}`](https://github.com/Gilead-Public/workr) and show how a folder of simple YAML files transforms our raw data into a reproducible clinical trial pipeline. Then we'll dig into more detail about how a simulated study can add data from other domains using these tools.
 
 [^consent]: Participants consent to specific uses of their data, and research and data-protection rules generally restrict reusing identifiable data beyond what that consent covers (see [45 CFR 46.116](https://www.law.cornell.edu/cfr/text/45/46.116) in the US and [GDPR Article 5(1)(b)](https://gdpr-info.eu/art-5-gdpr/) in Europe). Developing new software typically isn't one of the uses a trial's consent covers, so most teams keep real participant data out of it.
 
