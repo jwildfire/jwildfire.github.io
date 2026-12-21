@@ -75,8 +75,6 @@ Here's a little data explorer with the raw tables from one simulated study. Clic
 
 <p style="font-size:0.8em; opacity:0.7; margin-top:4px;">This is one snapshot of the shared test data that <code>{gsm.datasim}</code> builds for the <code>{gsm}</code> packages (test data release data-c8b16a00cb99, 7 December 2026): 1,000 participants at 150 sites, 19 raw tables. It shows the first 8 rows of each table, with the full row count beside each domain.</p>
 
-
-
 The package adds a bunch of features that aren't available in the static anonymized studies above:
 
 - **A study the size you want.** You pick the number of participants and sites, how many snapshots there are, how far apart they are, and which domains to include.
@@ -129,9 +127,7 @@ Here's how I'd compare the pilot and `{gsm.datasim}`:
 
 ## {sim.data} {#sim-data}
 
-So, there's room for a ton of improvement.[^ideas]
-
-[`sim.data`](https://jwildfire.github.io/sim.data/)[^prototype] is a brand new package I'm building with obot[^setup] that will attempt to balance all 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
+So, there's room for a ton of improvement.[^ideas] [`sim.data`](https://jwildfire.github.io/sim.data/)[^prototype] is a brand new package I'm building with obot[^setup] that attempts to balance the 3 criteria above. The biggest change from {gsm.datasim} is that the functional domain model described above has been moved to [`{workr}`](https://github.com/Gilead-Public/workr) pipelines.[^workr] Here's the prompt that started the new package:
 
 <details markdown="1" class="kickoff-prompt">
 <summary>The prompt that started <code>sim.data</code>. <em>Click to expand.</em></summary>
@@ -142,7 +138,7 @@ So, there's room for a ton of improvement.[^ideas]
 
 </details>
 
-And here's how the initial set of workflows fit together:
+Here's how the initial set of workflows fit together:
 
 <figure style="margin:1.5em 0;">
   <a href="https://jwildfire.github.io/sim.data/design/"><img src="/assets/img/study-machine-series/mon/workflow-map-light-1600.png" alt="A tree diagram of the package's workflows: study calls site, site calls participant, and a participant record fans out to the events of a participant's life (screening, enrollment, deviations, visits, lab panels, adverse events, treatment end, anticancer therapy, study end, death, then data entry and queries); each event's line ends at the raw data tables it writes, drawn as 23 green chips on the right. A separate box shows the snapshot workflows that run afterward." style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" loading="lazy"></a>
@@ -151,15 +147,15 @@ And here's how the initial set of workflows fit together:
 
 ## {study.machine} {#study-machine}
 
-My favorite thing so far about {sim.data} is that it opens up a lot of ways to visualize trial workflows! I'm already having fun making different views of how study data is generated. Some are useful, some are silly. I'm saving them in a repo called [`{study.machine}`](https://jwildfire.github.io/study.machine/) for now. Here are a few examples:
+My favorite thing so far about {sim.data} is that it opens up a lot of ways to visualize trial workflows! I'm already having fun making different views of how study data is generated. Some my be genuinely useful; some are silly. I'm saving them in a repo called [`{study.machine}`](https://jwildfire.github.io/study.machine/) for now. Here are a few examples:
 
-*I'll be updating this post with one new view per day this week. `sim.data` is still an early prototype, with more to come.*
+*I'll be updating this post with one new view per day this week.*
 
 <div class="daily-view" data-show-on="2026-12-21" markdown="1">
 
 ### View 1: the flow chart
 
-Press Play and the same study runs day by day. This is the plain version:
+Press Play and the same study runs day by day. This version uses fairly vanilla data visualizations. 
 
 <figure style="margin:1.5em 0;">
   <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/mon/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A plain chart of a simulated clinical trial: participants are small dots resting along a line from screening through enrollment and each visit, event counts sit in a row below, and one bar per raw data table fills as rows are entered, with small marks flying along thin lines from the step that wrote each row to its table. One participant is followed in yellow.">
@@ -174,7 +170,7 @@ Press Play and the same study runs day by day. This is the plain version:
 
 ### View 2: under the city
 
-Same study, same data, but now it's a city. Sites are buildings, and the data runs through the pipes underneath.
+Same study, same data, but now we're hitting the city theme. Sites are buildings, and the data runs through the pipes underneath.
 
 <figure style="margin:1.5em 0;">
   <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/tue/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art cross-section of a simulated clinical trial as a city: site buildings above ground light their windows for the participants there, while below ground each new data row travels down pipes as a small cartridge and fills one of 23 tanks, one per raw table. One participant is followed and marked.">
@@ -193,7 +189,7 @@ Same study, same data, but now it's a city. Sites are buildings, and the data ru
 
 ### View 3: the subway map
 
-Here's the study as a subway map, with every participant riding the line from screening to their last stop.
+Here's the study as a subway map, with every participant riding the line from screening to their last stop. I feel like there's potential for some nice "participant journey" visualizations with something like this. 
 
 <figure style="margin:1.5em 0;">
   <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/wed/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art subway map of a simulated clinical trial: dots for participants ride the lines from screening through their visits toward five end-of-line stops, while small colored tickets, one per data row, drop onto 23 platforms, one per raw table. One participant is followed, with their route lit in yellow.">
@@ -212,7 +208,7 @@ Here's the study as a subway map, with every participant riding the line from sc
 
 ### View 4: the Rube Goldberg machine
 
-This one's a factory, where each raw table fills its own tank in the basement.
+OK, heading into slightly sillier territoty. This one's a factory, where each raw table fills its own tank in the basement. 
 
 <figure style="margin:1.5em 0;">
   <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/thu/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art factory of a simulated clinical trial, seen side-on like a marble run: little people come out of ten site gates, walk past a screening booth and a turnstile, ride a Ferris wheel for each visit, and visit a first-aid hut; colored cartridges drop down chutes into a row of glass tanks in the basement, one per raw data table, which fill as the study runs. Tall bins on the right collect people by outcome. One participant is followed, ringed in yellow.">
@@ -226,13 +222,15 @@ This one's a factory, where each raw table fills its own tank in the basement.
 - The first-aid hut's siren goes off only for a serious adverse event.
 - Each person ends in the bin for their outcome. When the study is over, the five bins are the disposition chart: 32 screen failures, 56 completed, 10 withdrew, 1 died and 1 still on study.
 
+I'm very tempted to have obot go full rube goldberg here, which brings us to ... 
+
 </div>
 
 <div class="daily-view" data-show-on="2026-12-25" markdown="1">
 
 ### View 5: the Christmas tree
 
-Last one for the week: the whole study as a tree, with a light for every participant.
+Last one for now: the whole study as a tree, with a light for every participant.
 
 <figure style="margin:1.5em 0;">
   <video autoplay loop muted playsinline preload="none" poster="/assets/img/study-machine-series/fri/poster.png" style="width:100%; border:1px solid rgba(128,128,128,0.35); border-radius:8px;" aria-label="A pixel-art Christmas tree on a snowy night that carries a simulated clinical trial: each participant is a small light that appears at the star and steps down one tier of the tree at each visit, with ornaments hung where they were when something happened to them. Screen failures drift off as snowflakes. Below the tree, a row of wrapped presents, one per raw data table, fills as rows fall into them. One participant is followed, ringed in yellow.">
@@ -246,6 +244,7 @@ Last one for the week: the whole study as a tree, with a light for every partici
 - Every row the study writes falls into a present: one for each of the same 23 raw tables.
 - Screen failures drift off as snow. By the end the drift holds 32, and the foot of the tree reads 56 completed, 10 withdrew, 1 died and 1 still on study.
 
+Happy Holidays! 
 </div>
 
 {% include daily-views.html %}
