@@ -265,6 +265,27 @@ table th, table td { border-color: var(--kn-rule); }
 }
 .post-content summary:hover { color: var(--kn-accent); }
 
+/* Case study card: thumbnail beside a title, a description and an expand cue. */
+.post-content details.case-study > summary {
+  display: flex; align-items: center; gap: 1.1rem; list-style: none;
+  font-family: var(--kn-sans); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none;
+}
+.post-content details.case-study > summary::-webkit-details-marker { display: none; }
+.post-content details.case-study > summary:hover { color: inherit; }
+.case-study .cs-thumb { flex: 0 0 auto; width: 180px; max-width: 35%; border: 1px solid var(--kn-rule); border-radius: 6px; }
+.case-study .cs-text { display: block; min-width: 0; }
+.case-study .cs-title { display: block; font-family: var(--kn-serif); font-size: 1.35rem; line-height: 1.2; color: var(--kn-ink); }
+.case-study .cs-desc { display: block; margin-top: 0.35rem; font-size: 0.95rem; line-height: 1.45; color: var(--kn-soft); }
+.case-study .cs-expand { display: block; margin-top: 0.6rem; font-family: var(--kn-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kn-accent); }
+.case-study > summary:hover .cs-expand { text-decoration: underline; }
+.case-study .cs-when-open, .case-study[open] .cs-when-closed { display: none; }
+.case-study[open] .cs-when-open { display: inline; }
+.case-study[open] > summary { margin-bottom: 1rem; }
+@media (max-width: 600px) {
+  .post-content details.case-study > summary { flex-direction: column; align-items: flex-start; }
+  .case-study .cs-thumb { width: 100%; max-width: 100%; }
+}
+
 /* Footnotes --------------------------------------------------------------------*/
 
 .footnotes {
