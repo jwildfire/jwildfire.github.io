@@ -746,6 +746,47 @@ a.footnote:hover { color: var(--kn-accent-deep); }
 .wf-rel-links a { text-decoration: none; margin-left: 0.55rem; }
 .wf-rel-links a:hover { text-decoration: underline; }
 
+/* Neighbouring releases collapse to one line (_includes/release-run.html) that opens
+   to a row per project; a project's older releases sit behind "N earlier". */
+.wf-posts li.wf-rel-group { display: block; padding: 0; }
+.wf-rel-group summary { cursor: pointer; list-style: none; }
+.wf-rel-group summary::-webkit-details-marker { display: none; }
+.wf-rel-group summary::after {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-0.15em) rotate(45deg);
+}
+.wf-rel-group details[open] > summary::after { transform: translateY(0.1em) rotate(225deg); }
+.wf-rel-run > summary {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  gap: 0.1rem 1.2rem;
+  align-items: baseline;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.8rem;
+  color: var(--kn-soft);
+}
+.wf-rel-n { color: var(--kn-ink); margin-right: 0.6rem; }
+.wf-rel-names { font-family: var(--kn-mono); font-size: 0.74rem; }
+.wf-rel-group summary:hover, .wf-rel-run > summary:hover .wf-rel-n { color: var(--kn-accent); }
+.wf-rel-group ul { list-style: none; margin: 0; padding: 0; }
+.wf-rel-run > ul { border-top: 1px dotted var(--kn-rule); padding-bottom: 0.4rem; }
+.wf-rel-older { grid-column: 2; min-width: 0; }
+.wf-rel-older > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--kn-mono);
+  font-size: 0.68rem;
+  color: var(--kn-soft);
+}
+.wf-posts .wf-rel-older li.wf-item-rel { grid-template-columns: 4rem minmax(0, 1fr); padding-left: 0; padding-right: 0; }
+.wf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Quick-hit rows (_links/): lighter than a post panel, heavier than a release line.
    The title links out to the page shared; "Note" goes to the quick hit's own page. */
 .wf-posts li.wf-item-link {
@@ -802,6 +843,11 @@ a.footnote:hover { color: var(--kn-accent-deep); }
   .wf-sechead { flex-wrap: wrap; row-gap: 0.5rem; }
   .wf-posts li.wf-item-post { padding: 0.9rem 1rem; }
   .wf-posts li.wf-item-rel { padding: 0.45rem 0.25rem; }
+  .wf-posts li.wf-rel-group { padding: 0; }
+  .wf-rel-run > summary { grid-template-columns: minmax(0, 1fr) auto; padding: 0.55rem 0.25rem; }
+  .wf-rel-run > summary .wf-post-date { grid-column: 1 / -1; }
+  .wf-rel-older { grid-column: 1; }
+  .wf-posts .wf-rel-older li.wf-item-rel { grid-template-columns: 1fr; }
   .wf-posts li.wf-item-link { padding: 0.55rem 0.8rem; }
   .wf-toggle { margin-left: 0; order: 3; flex-basis: 100%; }
 

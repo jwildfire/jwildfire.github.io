@@ -5,7 +5,8 @@
  * switched off: posts, links, releases), which the CSS uses to hide those
  * items, then hides any month that has nothing left to show, both in the list
  * and in the "By month" rail, and rewrites the month counts. Without
- * JavaScript everything stays visible. The choice is remembered per browser in
+ * JavaScript everything stays visible. Collapsed runs of releases open when
+ * Releases is the only kind shown, and close again when that ends. The choice is remembered per browser in
  * localStorage and can be preset with ?show=writing|links|releases|all (or a
  * comma-separated mix such as ?show=writing,links).
  */
@@ -19,6 +20,8 @@
   var NOUN = { posts: 'post', links: 'link', releases: 'release' };
   var state = { posts: true, links: true, releases: true };
 
+  var releasesOnly = false;
+
   function shown() {
     return KINDS.filter(function (k) { return state[k]; });
   }
@@ -28,6 +31,13 @@
     buttons.forEach(function (b) {
       b.setAttribute('aria-pressed', state[b.getAttribute('data-kind')] ? 'true' : 'false');
     });
+
+    // Only on a change of mode, so runs the reader opened or closed stay that way.
+    var only = state.releases && shown().length === 1;
+    if (only !== releasesOnly) {
+      releasesOnly = only;
+      wrap.querySelectorAll('.wf-rel-run').forEach(function (d) { d.open = only; });
+    }
 
     // Hide months left empty by the current filter, in the list and the rail.
     wrap.querySelectorAll('.wf-month').forEach(function (sec) {

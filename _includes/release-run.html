@@ -1,0 +1,44 @@
+{%- comment -%}
+  A run of releases with no post or link between them. Param: rels (array of rows
+  of _data/releases.yml, newest first). One release is a plain row. Two or more
+  collapse to a line naming the projects; it opens to one row per project (its
+  newest release in the run), with older ones behind "N earlier".
+{%- endcomment -%}
+{%- assign rels = include.rels -%}
+{%- if rels.size == 1 -%}
+{%- assign newest = rels | first -%}
+<li class="wf-item-rel">{% include release-row.html rel=newest %}</li>
+{%- else -%}
+{%- assign pkgs = rels | map: "package" | uniq -%}
+{%- assign newest = rels | first -%}
+{%- assign oldest = rels | last -%}
+{%- assign d1 = oldest.date | date: "%-d" -%}
+{%- assign d2 = newest.date | date: "%-d" -%}
+<li class="wf-item-rel wf-rel-group">
+  <details class="wf-rel-run">
+    <summary>
+      <span class="wf-post-date"><span class="wf-ico wf-ico-rel" aria-hidden="true"></span>{{ newest.date | date: "%b" }} {% if d1 != d2 %}{{ d1 }}&ndash;{% endif %}{{ d2 }}</span>
+      <span class="wf-rel-sum"><span class="wf-rel-n">{{ rels.size }} releases</span> <span class="wf-rel-names">{{ pkgs | join: ", " | escape }}</span></span>
+    </summary>
+    <ul>
+      {%- for pkg in pkgs -%}
+      {%- assign mine = rels | where: "package", pkg -%}
+      {%- assign top = mine | first -%}
+      <li class="wf-item-rel">
+        {% include release-row.html rel=top %}
+        {%- if mine.size > 1 -%}
+        <details class="wf-rel-older">
+          <summary>{{ mine.size | minus: 1 }} earlier<span class="wf-sr"> {{ pkg | escape }} release{% if mine.size > 2 %}s{% endif %}</span></summary>
+          <ul>
+            {%- for rel in mine offset: 1 -%}
+            <li class="wf-item-rel">{% include release-row.html rel=rel %}</li>
+            {%- endfor -%}
+          </ul>
+        </details>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </details>
+</li>
+{%- endif -%}

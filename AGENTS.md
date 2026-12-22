@@ -21,6 +21,7 @@ These notes apply to this repository unless a more-specific `AGENTS.md` override
 ## Homepage release feed
 
 - `_data/releases.yml` drives the release entries in the homepage News timeline (`_layouts/home.html`), interleaved with posts by date and filterable with the Writing / Releases toggles (`js/news-filter.js`).
+- Releases with no post or link between them collapse into one line that opens to one row per project, with that project's older releases behind "N earlier" (`_includes/release-run.html`). A lone release stays a plain row. To make a release stand out, write a post about it.
 - New releases arrive automatically: `.github/workflows/sync-releases.yml` runs `scripts/sync-releases.mjs` nightly, which adds any GitHub release the file is missing and commits the new entries straight to main. The blurb posts as drafted from the first sentence of the release notes; edit `_data/releases.yml` on main to change one.
 - To add an entry by hand: package, version (with the leading `v`), date, a one-sentence blurb that says what a user can now do, and links to the GitHub release notes and a live demo page. Keep blurbs under about 90 characters so a row stays close to one line.
 - Tracked packages are listed in `_data/packages.json`, which also drives the Packages table on the Projects section. To track another package, add it there (with a `since` date, YYYY-MM-DD, so only releases from that day on enter the feed); the layout and the sync script need no change. An entry with `repo: null` is shown in the table with links only.

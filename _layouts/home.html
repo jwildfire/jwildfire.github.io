@@ -70,6 +70,8 @@
             wf-hue-N class (N = position mod 7) that colours its hex marker; the same
             index is used in the "By month" rail so the two stay in step. The Writing /
             Links / Releases buttons above filter the list client-side (js/news-filter.js).
+            Releases that sit next to each other collapse into one line
+            (_includes/release-run.html).
           {%- endcomment -%}
           {%- assign n_posts = site.posts | size -%}
           {%- assign n_releases = site.data.releases | size -%}
@@ -114,6 +116,7 @@
                   <span class="wf-month-n">{{ parts_n | join: " &middot; " }}</span>
                 </h3>
                 <ul class="wf-posts">
+                  {%- assign run = "" | split: "" -%}
                   {%- for k in month.items -%}
                   {%- assign parts = k | split: "|" -%}
                   {%- if parts[1] == "p" -%}
@@ -144,19 +147,13 @@
                   {%- else -%}
                   {%- assign ri = n_releases | minus: 1 | minus: parts[2] -%}
                   {%- assign rel = site.data.releases[ri] -%}
-                  <li class="wf-item-rel">
-                    <span class="wf-post-date"><span class="wf-ico wf-ico-rel" aria-hidden="true"></span>{{ rel.date | date: "%b %-d" }}</span>
-                    <span class="wf-rel-body">
-                      <span class="wf-rel-pkg">{{ rel.package | escape }} <span class="wf-rel-ver">{{ rel.version | escape }}</span></span>
-                      <span class="wf-rel-blurb">{{ rel.blurb | escape }}
-                        {%- if rel.links %} <span class="wf-rel-links">
-                          {%- for link in rel.links -%}
-                          <a href="{{ link.url | escape }}" rel="noopener">{{ link.label | escape }}</a>
-                          {%- endfor -%}
-                        </span>{% endif -%}
-                      </span>
-                    </span>
-                  </li>
+                  {%- assign run = run | push: rel -%}
+                  {%- comment -%} Hold releases until the next item is a post or link, or the month ends. {%- endcomment -%}
+                  {%- assign next_k = month.items[forloop.index] -%}
+                  {%- unless next_k contains "|r|" -%}
+                  {% include release-run.html rels=run %}
+                  {%- assign run = "" | split: "" -%}
+                  {%- endunless -%}
                   {%- endif -%}
                   {%- endfor -%}
                 </ul>
