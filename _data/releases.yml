@@ -413,6 +413,26 @@
 # sim.study ------------------------------------------------------------------
 
 - package: sim.study
+  version: "v0.10.1"
+  date: 2026-12-22
+  blurb: "See it: Sim Study: on the HQ tab, press \"Open the full study view\""
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
+  version: "v0.10.0"
+  date: 2026-12-22
+  blurb: "Open the portfolio map and press Play"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
   version: "v0.9.0"
   date: 2026-12-21
   blurb: "The readout in the top bar is now a day bar: \"Day X of N\" over a bar of the run gone by, with a handle to…"
@@ -491,6 +511,46 @@
       url: https://jwildfire.github.io/hexmachine/
 
 # study.machine --------------------------------------------------------------
+
+- package: study.machine
+  version: "v0.3.3"
+  date: 2026-12-22
+  blurb: "Checked: node --test test/*.test.js passes"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.3"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+- package: study.machine
+  version: "v0.3.2"
+  date: 2026-12-22
+  blurb: "Checked: node --test test/*.test.js passes"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.2"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+- package: study.machine
+  version: "v0.3.1"
+  date: 2026-12-22
+  blurb: "Checked: node --test test/*.test.js passes"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
+
+- package: study.machine
+  version: "v0.3.0"
+  date: 2026-12-22
+  blurb: "The new portfolio entry point lets hosts put several simulated studies on one calendar"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
 
 - package: study.machine
   version: "v0.2.1"
