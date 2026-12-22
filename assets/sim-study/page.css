@@ -1,0 +1,36 @@
+/* sim-study.html. Colors and type are the site's (css/site-theme.css); the names below add the map's four hues. */
+.sl{--sl-bg:var(--kn-bg);--sl-card:var(--kn-card);--sl-ink:var(--kn-ink);--sl-soft:var(--kn-soft);--sl-rule:var(--kn-rule);--sl-green:#33502f;
+--sl-s2:var(--spec-2);--sl-s5:var(--spec-5);--sl-s4:var(--spec-4);--sl-s1:var(--spec-1);--sl-m2:#4e7e31;--sl-m5:#6a5cab;--sl-m4:#2170a8;--sl-m1:#8f5a00;--sl-wash:14%;color:var(--sl-ink)}
+:root[data-theme=dark] .sl{--sl-green:#22371f;--sl-m2:#9cc97f;--sl-m5:#b0a5ea;--sl-m4:#7dbbee;--sl-m1:#e0b469;--sl-wash:20%}
+/* The page's bands run the full width; the header and footer widen to line up with them. */
+body:has(.sl) .page-content{padding:0}body:has(.sl) .page-content>.wrapper{max-width:none;padding:0}
+body:has(.sl) .site-header .wrapper,body:has(.sl) .site-footer .wrapper{max-width:1160px;width:calc(100% - 2rem);padding-left:0;padding-right:0}
+.sl *{box-sizing:border-box;min-width:0}
+.sl .w{width:min(100% - 2rem,1160px);margin-inline:auto}
+.sl h1,.sl h2{font-family:var(--kn-serif);font-weight:400;line-height:1.08;margin:0;text-wrap:balance;color:inherit}
+.sl h1{font-size:clamp(2.4rem,5.4vw,4rem);letter-spacing:-.01em}.sl h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.sl p{margin:.6rem 0;max-width:68ch}.sl .lede{font-size:1.12rem}
+.sl video,.sl img{display:block;max-width:100%}
+.sl :focus-visible{outline:3px solid var(--sl-s4);outline-offset:2px}
+.sl .go{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.5rem 1.4rem;background:#fff;color:#1d4a22;font-weight:600;text-decoration:none;border-radius:4px}
+.sl .go:hover{background:#e6f0e2}.sl .go::before{content:"";border:solid transparent;border-width:7px 0 7px 12px;border-left-color:#1d4a22}
+.sl .b{padding:clamp(2.2rem,5vw,4rem) 0}.sl .rail{background:var(--kn-rail-bg)}.sl .end{margin-top:2.2rem;color:var(--sl-soft)}
+.sl .hero{background:var(--sl-green);color:#fff;padding:clamp(1.6rem,3.5vw,2.8rem) 0 0}
+.sl .say{display:grid;grid-template-columns:1.1fr 1fr;gap:.6rem 3rem;align-items:end;margin-bottom:1.6rem}.sl .say p{margin:0 0 1rem}
+.sl .hero video{width:100%;aspect-ratio:16/9;background:#14161a;object-fit:contain}
+.sl .tabs{display:flex;flex-wrap:wrap;gap:2px;padding:.5rem 0 1.4rem}
+.sl .tabs button{font:500 .95rem var(--kn-sans);min-height:44px;padding:.4rem .9rem;border:0;background:transparent;color:#fff;cursor:pointer;border-radius:4px}
+.sl .tabs button:hover{background:#ffffff22}.sl .tabs button[aria-pressed=true]{background:#fff;color:#1d3a1c}
+.sl .two{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3.5rem;align-items:start}
+.sl .list{list-style:none;padding:0;margin:1rem 0 0}.sl .list li{border-top:1px solid var(--sl-rule);padding:.8rem 0}.sl .list a{font-weight:600}.sl .list span{display:block;color:var(--sl-soft)}
+.sl .map{background:var(--sl-card);border:1px solid var(--sl-rule);border-radius:8px;margin-top:1.3rem}
+.sl .map svg{display:block;width:100%;height:auto;padding:.6rem}
+.sl .map text{font-family:var(--kn-sans);fill:var(--sl-ink)}.sl .map .n{cursor:pointer;outline:0}.sl .map .n rect{fill:color-mix(in srgb,var(--sl-c) var(--sl-wash),var(--sl-card));stroke:var(--sl-t);stroke-width:1.5}
+.sl .map .n:hover rect,.sl .map .n:focus-visible rect{stroke-width:3}.sl .map .n.on rect{stroke-width:3.5}.sl .map .box rect{fill:color-mix(in srgb,var(--sl-c) 6%,var(--sl-card));stroke-dasharray:none}
+.sl .map path{fill:none;stroke:var(--sl-soft);stroke-width:1.8}.sl .map path.dash{stroke-dasharray:6 5}.sl .map .lit{stroke:var(--sl-ink);stroke-width:3.5}.sl .map .sm{fill:var(--sl-soft)}
+.sl .det{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 2.5rem;border-top:1px solid var(--sl-rule);padding:1.3rem;min-height:17rem}
+.sl .det img{width:100%;border:1px solid var(--sl-rule);aspect-ratio:16/10;object-fit:cover;object-position:top}
+.sl .det dl{display:grid;grid-template-columns:6.5rem 1fr;gap:.3rem .8rem;margin:.8rem 0}.sl .det dt{color:var(--sl-soft)}.sl .det dd{margin:0}
+.sl .ch{width:100%;height:auto;margin:.3rem 0}.sl .ch text{font:13px var(--kn-sans);fill:var(--sl-ink)}.sl .ch .g{fill:var(--sl-soft)}
+.sl .c2{--sl-c:var(--sl-s2);--sl-t:var(--sl-m2)}.sl .c5{--sl-c:var(--sl-s5);--sl-t:var(--sl-m5)}.sl .c4{--sl-c:var(--sl-s4);--sl-t:var(--sl-m4)}.sl .c1{--sl-c:var(--sl-s1);--sl-t:var(--sl-m1)}
+@media(max-width:760px){.sl .say,.sl .two,.sl .det{grid-template-columns:minmax(0,1fr)}.sl .ch text{font-size:18px}}
