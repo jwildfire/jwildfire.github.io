@@ -19,6 +19,18 @@
 # safety.viz ------------------------------------------------------------------
 
 - package: safety.viz
+  version: "v1.15.0"
+  date: 2026-12-23
+  blurb: "A link to the docs site now shows a picture when it is pasted into a chat or a post"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/safety.viz/releases/tag/v1.15.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/safety.viz/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/obot.roadmap/reports/sv-v1.15.0-demo/"
+
+- package: safety.viz
   version: v1.14.0
   date: 2026-11-30
   blurb: "The demo app has moved to study.viz, and safety.viz now holds the charts alone"
@@ -357,6 +369,26 @@
 # study.builder --------------------------------------------------------------
 
 - package: study.builder
+  version: "v0.10.0"
+  date: 2026-12-23
+  blurb: "Fixes to the phone layout and to two page faults, a picture for shared links, and a clearer failure for a…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.builder/releases/tag/v0.10.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.builder/"
+
+- package: study.builder
+  version: "v0.9.1"
+  date: 2026-12-23
+  blurb: "The header's link to the repository is now a GitHub icon at the right end of the header on every page that…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.builder/releases/tag/v0.9.1"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.builder/"
+
+- package: study.builder
   version: v0.9.0
   date: 2026-12-17
   blurb: "A redesign of the site and of the three modules: Studies, Builder and Viewer"
@@ -371,6 +403,18 @@
 # study.viz ------------------------------------------------------------------
 
 - package: study.viz
+  version: "v0.2.0"
+  date: 2026-12-23
+  blurb: "Run all twelve of gsm's site metrics on a ready-made monitoring study in the RBQM tab"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.viz/releases/tag/v0.2.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.viz/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.2.0-demo/"
+
+- package: study.viz
   version: v0.1.0
   date: 2026-11-28
   blurb: "The study.viz demo app, now built from its own repository"
@@ -383,6 +427,18 @@
       url: https://jwildfire.github.io/obot.roadmap/reports/study-viz-v0.1.0-demo/
 
 # bio.viz --------------------------------------------------------------------
+
+- package: bio.viz
+  version: "v0.4.2"
+  date: 2026-12-23
+  blurb: "A link to any page of the site now shows a picture when it is pasted into a chat or a post"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/bio.viz/releases/tag/v0.4.2"
+    - label: Demo
+      url: "https://jwildfire.github.io/bio.viz/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/obot.roadmap/reports/bio-viz-v0.4.2-demo/"
 
 - package: bio.viz
   version: v0.4.1
@@ -411,6 +467,46 @@
       url: https://jwildfire.github.io/obot.roadmap/reports/biomarker-v0.4-demo/
 
 # sim.study ------------------------------------------------------------------
+
+- package: sim.study
+  version: "v0.10.5"
+  date: 2026-12-23
+  blurb: "See it: Sim Study: in the Study list, pick \"CDISC pilot protocol, for monitoring\", press Play and open Data…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.5"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
+  version: "v0.10.4"
+  date: 2026-12-23
+  blurb: "See it: Sim Study: press the info icon beside the title"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.4"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
+  version: "v0.10.3"
+  date: 2026-12-23
+  blurb: "See it: Sim Study's portfolio map: turn on a layer and use a screen reader on a town"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.3"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
+
+- package: sim.study
+  version: "v0.10.2"
+  date: 2026-12-22
+  blurb: "See it: Sim Study's portfolio map: press Play"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.10.2"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
 
 - package: sim.study
   version: "v0.10.1"
@@ -511,6 +607,16 @@
       url: https://jwildfire.github.io/hexmachine/
 
 # study.machine --------------------------------------------------------------
+
+- package: study.machine
+  version: "v0.3.4"
+  date: 2026-12-23
+  blurb: "Risk colors are back on site roofs in the classic city"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.4"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
 
 - package: study.machine
   version: "v0.3.3"
