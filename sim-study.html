@@ -1,0 +1,29 @@
+---
+layout: default
+title: "Sim Study: press Play on a clinical trial"
+description: "A simulated clinical trial you can play in your browser, one day at a time, and a diagram of the open-source packages behind it."
+permalink: /sim-study/
+image: /assets/img/sim-study-share.png
+---
+{%- comment -%}
+  Landing page for Sim Study. The simulator itself is at jwildfire.github.io/sim.study/.
+  The package diagram and the player's view buttons are drawn by assets/sim-study/page.js; the
+  videos other than the city tour are the ones the study.machine posts use.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ "/assets/sim-study/page.css" | relative_url }}">
+<div class="sl">
+<div class="hero"><div class="w"><div class="say"><div class="txt"><h1>Press Play on a clinical trial</h1><p class="lede">Sim Study is a simulated clinical trial you can play in your browser. Press Play and the trial runs one day at a time: sites open, participants enroll, data arrives and risk reviews flag sites. It is a prototype built from open-source packages, and every row of data is synthetic.</p><a class="go" href="https://jwildfire.github.io/sim.study/">Play the pilot study</a></div>
+<div class="media"><video id="sl-vid" controls muted loop playsinline preload="metadata" poster="{{ "/assets/sim-study/tour.jpg" | relative_url }}" src="{{ "/assets/sim-study/tour.mp4" | relative_url }}" aria-label="Sim Study playing a simulated trial"></video>
+<div class="tabs" id="sl-tabs" role="group" aria-label="Choose a view of the trial"></div></div></div></div></div>
+
+<section class="b" id="posts"><div class="w"><h2>Read how it is built</h2><p>A blog series takes the simulator apart, one block at a time.</p>
+<ul class="posts">
+<li><a href="{% post_url 2026-11-29-sim-study-press-play-on-a-clinical-trial %}"><span class="part">Part 1</span><strong>Sim Study: Press Play on a clinical trial</strong><span class="d">Sim Study puts a clock on a simulated clinical trial: press Play and watch sites open, data arrive and risk reviews flag sites.</span></a></li>
+<li><a href="{% post_url 2026-12-20-study-builder-simulating-trial-data %}"><span class="part">Part 2</span><strong>Why is it so hard to get decent simulated clinical trial data?</strong><span class="d">How test data for clinical trial tools has been made over the past ten years, and where the new sim.data package is taking it.</span></a></li></ul></div></section>
+
+<section class="b rail" id="map"><div class="w"><h2>The packages behind it</h2><p>Sim Study is built from open-source packages. Each arrow names what one package hands to the next. Pick a package to see its part.</p>
+<div class="map"><div id="sl-chart"></div><div class="det" id="sl-det" aria-live="polite"></div></div>
+<noscript><p>The diagram needs JavaScript. In short: gsm.datasim simulates raw tables, study.builder turns them into analysis data and site risk results, study.machine, safety.viz and gsm.viz draw them, and Sim Study plays it all.</p></noscript>
+<p class="end">Sim Study is a prototype. The source is on <a href="https://github.com/jwildfire/sim.study">GitHub</a>.</p></div></section>
+</div>
+<script src="{{ "/assets/sim-study/page.js" | relative_url }}"></script>
