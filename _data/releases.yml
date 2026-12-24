@@ -337,6 +337,36 @@
 # sim.data -------------------------------------------------------------------
 
 - package: sim.data
+  version: "v0.5.0"
+  date: 2026-12-24
+  blurb: "Simulated clinical trial data can now follow a protocol, and a whole study fits in one file"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.5.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
+  version: "v0.4.0"
+  date: 2026-12-24
+  blurb: "Snapshots now say when each participant left the study, when treatment ended, and how the site worded each…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.4.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
+  version: "v0.3.0"
+  date: 2026-12-24
+  blurb: "The raw tables now look like the ones gsm.datasim writes, and medications can be given again or entered…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.3.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
   version: "v0.2.0"
   date: 2026-12-19
   blurb: "datasim is now sim.data"
@@ -467,6 +497,16 @@
       url: https://jwildfire.github.io/obot.roadmap/reports/biomarker-v0.4-demo/
 
 # sim.study ------------------------------------------------------------------
+
+- package: sim.study
+  version: "v0.11.0"
+  date: 2026-12-24
+  blurb: "See it: Sim Study: press Play and watch the site roofs"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.study/releases/tag/v0.11.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.study/"
 
 - package: sim.study
   version: "v0.10.5"
@@ -607,6 +647,16 @@
       url: https://jwildfire.github.io/hexmachine/
 
 # study.machine --------------------------------------------------------------
+
+- package: study.machine
+  version: "v0.3.5"
+  date: 2026-12-24
+  blurb: "Classic city: a site with far more participants than its share is whole again"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.3.5"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
 
 - package: study.machine
   version: "v0.3.4"
