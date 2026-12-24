@@ -12,9 +12,9 @@ image: /assets/img/sim-study-share.png
 {%- endcomment -%}
 <link rel="stylesheet" href="{{ "/assets/sim-study/page.css" | relative_url }}">
 <div class="sl">
-<div class="hero"><div class="w"><div class="say"><h1>Press Play on a clinical trial</h1><div><p class="lede">Sim Study runs a simulated trial in your browser, one day at a time. Sites open, participants enroll, data arrives and risk reviews flag sites.</p><a class="go" href="https://jwildfire.github.io/sim.study/">Play the pilot study</a></div></div>
-<video id="sl-vid" controls muted loop playsinline preload="metadata" poster="{{ "/assets/sim-study/tour.jpg" | relative_url }}" src="{{ "/assets/sim-study/tour.mp4" | relative_url }}" aria-label="Sim Study playing a simulated trial"></video>
-<div class="tabs" id="sl-tabs" role="group" aria-label="Choose a view of the trial"></div></div></div>
+<div class="hero"><div class="w"><div class="say"><div class="txt"><h1>Press Play on a clinical trial</h1><p class="lede">Sim Study is a simulated clinical trial you can play in your browser. Press Play and the trial runs one day at a time: sites open, participants enroll, data arrives and risk reviews flag sites. It is a prototype built from open-source packages, and every row of data is synthetic.</p><a class="go" href="https://jwildfire.github.io/sim.study/">Play the pilot study</a></div>
+<div class="media"><video id="sl-vid" controls muted loop playsinline preload="metadata" poster="{{ "/assets/sim-study/tour.jpg" | relative_url }}" src="{{ "/assets/sim-study/tour.mp4" | relative_url }}" aria-label="Sim Study playing a simulated trial"></video>
+<div class="tabs" id="sl-tabs" role="group" aria-label="Choose a view of the trial"></div></div></div></div></div>
 
 <section class="b" id="posts"><div class="w"><h2>Read how it is built</h2><p>A blog series takes the simulator apart, one block at a time.</p>
 <ul class="posts">
@@ -23,12 +23,7 @@ image: /assets/img/sim-study-share.png
 
 <section class="b rail" id="map"><div class="w"><h2>The packages behind it</h2><p>Sim Study is built from open-source packages. Each arrow names what one package hands to the next. Pick a package to see its part.</p>
 <div class="map"><div id="sl-chart"></div><div class="det" id="sl-det" aria-live="polite"></div></div>
-<noscript><p>The diagram needs JavaScript. In short: gsm.datasim simulates raw tables, study.builder turns them into analysis data and site risk results, study.machine, safety.viz and gsm.viz draw them, and Sim Study plays it all.</p></noscript></div></section>
-
-<section class="b"><div class="w"><h2>Learn to read the charts</h2><p>Short guided cases stop the clock and ask what you see.</p><ul class="list">
-<li><a href="https://jwildfire.github.io/sim.study/#scenario=read-the-chart">How to read a risk chart</a><span>What a point, a curve and a flag each mean</span></li>
-<li><a href="https://jwildfire.github.io/sim.study/#scenario=quiet-site">A quiet site</a><span>A site reports fewer adverse events than expected</span></li>
-<li><a href="https://jwildfire.github.io/sim.study/#scenario=hys-law-first-look">First look at a liver signal</a><span>You are the safety reviewer after the fourth monthly review</span></li></ul>
-<p class="end">Every row is synthetic. Sim Study is a prototype. The source is on <a href="https://github.com/jwildfire/sim.study">GitHub</a>.</p></div></section>
+<noscript><p>The diagram needs JavaScript. In short: gsm.datasim simulates raw tables, study.builder turns them into analysis data and site risk results, study.machine, safety.viz and gsm.viz draw them, and Sim Study plays it all.</p></noscript>
+<p class="end">Sim Study is a prototype. The source is on <a href="https://github.com/jwildfire/sim.study">GitHub</a>.</p></div></section>
 </div>
 <script src="{{ "/assets/sim-study/page.js" | relative_url }}"></script>
