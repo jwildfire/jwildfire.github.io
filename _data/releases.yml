@@ -337,6 +337,36 @@
 # sim.data -------------------------------------------------------------------
 
 - package: sim.data
+  version: "v0.8.0"
+  date: 2026-12-25
+  blurb: "You can now see everything a study file sets in one list, next to what its protocol says and what the study…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.8.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
+  version: "v0.7.0"
+  date: 2026-12-24
+  blurb: "A study can now have ECGs and questionnaire scores, arms that differ, and sites that are picked to stand out"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.7.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
+  version: "v0.6.0"
+  date: 2026-12-24
+  blurb: "You can now make single sites stand out and plant a few known signals in a study, to see whether a…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/sim.data/releases/tag/v0.6.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/sim.data/"
+
+- package: sim.data
   version: "v0.5.0"
   date: 2026-12-24
   blurb: "Simulated clinical trial data can now follow a protocol, and a whole study fits in one file"
@@ -399,6 +429,16 @@
 # study.builder --------------------------------------------------------------
 
 - package: study.builder
+  version: "v0.11.0"
+  date: 2026-12-25
+  blurb: "Three things: gsm's full set of metrics (by country, by participant and for the study, and the site risk…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.builder/releases/tag/v0.11.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.builder/"
+
+- package: study.builder
   version: "v0.10.0"
   date: 2026-12-23
   blurb: "Fixes to the phone layout and to two page faults, a picture for shared links, and a clearer failure for a…"
@@ -431,6 +471,18 @@
       url: https://jwildfire.github.io/study.builder/
 
 # study.viz ------------------------------------------------------------------
+
+- package: study.viz
+  version: "v0.5.0"
+  date: 2026-12-24
+  blurb: "Open a folder study and see its charts drawn from its analysis tables, placed by a fixed rule on their names"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.viz/releases/tag/v0.5.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.viz/"
+    - label: Walkthrough
+      url: "https://jwildfire.github.io/study.viz/#studies"
 
 - package: study.viz
   version: "v0.2.0"
@@ -647,6 +699,16 @@
       url: https://jwildfire.github.io/hexmachine/
 
 # study.machine --------------------------------------------------------------
+
+- package: study.machine
+  version: "v0.4.0"
+  date: 2026-12-25
+  blurb: "Study Machine can draw a study that study.portfolio keeps as a folder of tables. readPortfolioStudy in…"
+  links:
+    - label: Notes
+      url: "https://github.com/jwildfire/study.machine/releases/tag/v0.4.0"
+    - label: Demo
+      url: "https://jwildfire.github.io/study.machine/"
 
 - package: study.machine
   version: "v0.3.5"
